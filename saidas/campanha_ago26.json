@@ -1,0 +1,717 @@
+{
+ "n": 14120,
+ "janela": "10/08 a 30/09/2026 (51 dias)",
+ "regra": "D-038, intenção de tratar",
+ "balanco": [
+  {
+   "grupo": "conteudo",
+   "n": 3554,
+   "pct_mensal": 0.412,
+   "pct_ja_anunciado": 0.168
+  },
+  {
+   "grupo": "controle",
+   "n": 3579,
+   "pct_mensal": 0.402,
+   "pct_ja_anunciado": 0.166
+  },
+  {
+   "grupo": "cupom",
+   "n": 3472,
+   "pct_mensal": 0.409,
+   "pct_ja_anunciado": 0.165
+  },
+  {
+   "grupo": "desafio",
+   "n": 3515,
+   "pct_mensal": 0.414,
+   "pct_ja_anunciado": 0.168
+  }
+ ],
+ "atencao": [
+  {
+   "grupo": "conteudo",
+   "abriu_push": 0.32,
+   "abriu_email": 0.18,
+   "clicou": 0.149
+  },
+  {
+   "grupo": "cupom",
+   "abriu_push": 0.316,
+   "abriu_email": 0.19,
+   "clicou": 0.164
+  },
+  {
+   "grupo": "desafio",
+   "abriu_push": 0.306,
+   "abriu_email": 0.184,
+   "clicou": 0.143
+  }
+ ],
+ "total": {
+  "saiu": [
+   {
+    "grupo": "controle",
+    "n": 3579,
+    "taxa": 0.0975
+   },
+   {
+    "grupo": "desafio",
+    "n": 3515,
+    "taxa": 0.0868,
+    "efeito_pp": -1.07,
+    "ic95_pp": [
+     -2.42,
+     0.27
+    ],
+    "p": 0.1179
+   },
+   {
+    "grupo": "cupom",
+    "n": 3472,
+    "taxa": 0.0783,
+    "efeito_pp": -1.92,
+    "ic95_pp": [
+     -3.24,
+     -0.6
+    ],
+    "p": 0.0045
+   },
+   {
+    "grupo": "conteudo",
+    "n": 3554,
+    "taxa": 0.0914,
+    "efeito_pp": -0.61,
+    "ic95_pp": [
+     -1.96,
+     0.75
+    ],
+    "p": 0.3811
+   }
+  ],
+  "anunciou": [
+   {
+    "grupo": "controle",
+    "n": 2984,
+    "taxa": 0.1059
+   },
+   {
+    "grupo": "desafio",
+    "n": 2923,
+    "taxa": 0.077,
+    "efeito_pp": -2.89,
+    "ic95_pp": [
+     -4.36,
+     -1.43
+    ],
+    "p": 0.0001
+   },
+   {
+    "grupo": "cupom",
+    "n": 2898,
+    "taxa": 0.0942,
+    "efeito_pp": -1.17,
+    "ic95_pp": [
+     -2.7,
+     0.36
+    ],
+    "p": 0.1352
+   },
+   {
+    "grupo": "conteudo",
+    "n": 2956,
+    "taxa": 0.1025,
+    "efeito_pp": -0.34,
+    "ic95_pp": [
+     -1.89,
+     1.21
+    ],
+    "p": 0.6685
+   }
+  ]
+ },
+ "plano": {
+  "mensal": {
+   "saiu": [
+    {
+     "grupo": "controle",
+     "n": 1440,
+     "taxa": 0.1451
+    },
+    {
+     "grupo": "desafio",
+     "n": 1456,
+     "taxa": 0.1113,
+     "efeito_pp": -3.39,
+     "ic95_pp": [
+      -5.82,
+      -0.95
+     ],
+     "p": 0.0064
+    },
+    {
+     "grupo": "cupom",
+     "n": 1420,
+     "taxa": 0.088,
+     "efeito_pp": -5.71,
+     "ic95_pp": [
+      -8.05,
+      -3.37
+     ],
+     "p": 0.0
+    },
+    {
+     "grupo": "conteudo",
+     "n": 1463,
+     "taxa": 0.1353,
+     "efeito_pp": -0.98,
+     "ic95_pp": [
+      -3.51,
+      1.55
+     ],
+     "p": 0.447
+    }
+   ],
+   "anunciou": [
+    {
+     "grupo": "controle",
+     "n": 1392,
+     "taxa": 0.1343
+    },
+    {
+     "grupo": "desafio",
+     "n": 1397,
+     "taxa": 0.0752,
+     "efeito_pp": -5.92,
+     "ic95_pp": [
+      -8.18,
+      -3.65
+     ],
+     "p": 0.0
+    },
+    {
+     "grupo": "cupom",
+     "n": 1370,
+     "taxa": 0.0599,
+     "efeito_pp": -7.45,
+     "ic95_pp": [
+      -9.64,
+      -5.26
+     ],
+     "p": 0.0
+    },
+    {
+     "grupo": "conteudo",
+     "n": 1386,
+     "taxa": 0.0952,
+     "efeito_pp": -3.91,
+     "ic95_pp": [
+      -6.28,
+      -1.54
+     ],
+     "p": 0.0012
+    }
+   ]
+  },
+  "anual": {
+   "saiu": [
+    {
+     "grupo": "controle",
+     "n": 2139,
+     "taxa": 0.0655
+    },
+    {
+     "grupo": "desafio",
+     "n": 2059,
+     "taxa": 0.0695,
+     "efeito_pp": 0.4,
+     "ic95_pp": [
+      -1.12,
+      1.92
+     ],
+     "p": 0.6053
+    },
+    {
+     "grupo": "cupom",
+     "n": 2052,
+     "taxa": 0.0716,
+     "efeito_pp": 0.62,
+     "ic95_pp": [
+      -0.91,
+      2.15
+     ],
+     "p": 0.428
+    },
+    {
+     "grupo": "conteudo",
+     "n": 2091,
+     "taxa": 0.0607,
+     "efeito_pp": -0.47,
+     "ic95_pp": [
+      -1.94,
+      0.99
+     ],
+     "p": 0.5284
+    }
+   ],
+   "anunciou": [
+    {
+     "grupo": "controle",
+     "n": 1592,
+     "taxa": 0.081
+    },
+    {
+     "grupo": "desafio",
+     "n": 1526,
+     "taxa": 0.0786,
+     "efeito_pp": -0.24,
+     "ic95_pp": [
+      -2.14,
+      1.66
+     ],
+     "p": 0.8053
+    },
+    {
+     "grupo": "cupom",
+     "n": 1528,
+     "taxa": 0.125,
+     "efeito_pp": 4.4,
+     "ic95_pp": [
+      2.26,
+      6.53
+     ],
+     "p": 0.0001
+    },
+    {
+     "grupo": "conteudo",
+     "n": 1570,
+     "taxa": 0.1089,
+     "efeito_pp": 2.79,
+     "ic95_pp": [
+      0.75,
+      4.83
+     ],
+     "p": 0.0075
+    }
+   ]
+  }
+ },
+ "persona": {
+  "O novato": {
+   "n": 2568,
+   "saiu": [
+    {
+     "grupo": "controle",
+     "n": 667,
+     "taxa": 0.1049
+    },
+    {
+     "grupo": "desafio",
+     "n": 621,
+     "taxa": 0.0821,
+     "efeito_pp": -2.28,
+     "ic95_pp": [
+      -5.46,
+      0.89
+     ],
+     "p": 0.1607
+    },
+    {
+     "grupo": "cupom",
+     "n": 624,
+     "taxa": 0.0689,
+     "efeito_pp": -3.6,
+     "ic95_pp": [
+      -6.66,
+      -0.54
+     ],
+     "p": 0.022
+    },
+    {
+     "grupo": "conteudo",
+     "n": 656,
+     "taxa": 0.1052,
+     "efeito_pp": 0.02,
+     "ic95_pp": [
+      -3.28,
+      3.33
+     ],
+     "p": 0.9889
+    }
+   ],
+   "anunciou": [
+    {
+     "grupo": "controle",
+     "n": 574,
+     "taxa": 0.1481
+    },
+    {
+     "grupo": "desafio",
+     "n": 540,
+     "taxa": 0.0796,
+     "efeito_pp": -6.85,
+     "ic95_pp": [
+      -10.54,
+      -3.15
+     ],
+     "p": 0.0003
+    },
+    {
+     "grupo": "cupom",
+     "n": 550,
+     "taxa": 0.12,
+     "efeito_pp": -2.81,
+     "ic95_pp": [
+      -6.79,
+      1.17
+     ],
+     "p": 0.1675
+    },
+    {
+     "grupo": "conteudo",
+     "n": 573,
+     "taxa": 0.1169,
+     "efeito_pp": -3.12,
+     "ic95_pp": [
+      -7.04,
+      0.8
+     ],
+     "p": 0.1197
+    }
+   ]
+  },
+  "O atleta": {
+   "n": 2923,
+   "saiu": [
+    {
+     "grupo": "controle",
+     "n": 755,
+     "taxa": 0.0834
+    },
+    {
+     "grupo": "desafio",
+     "n": 733,
+     "taxa": 0.0655,
+     "efeito_pp": -1.8,
+     "ic95_pp": [
+      -4.46,
+      0.87
+     ],
+     "p": 0.1874
+    },
+    {
+     "grupo": "cupom",
+     "n": 693,
+     "taxa": 0.075,
+     "efeito_pp": -0.84,
+     "ic95_pp": [
+      -3.62,
+      1.94
+     ],
+     "p": 0.5545
+    },
+    {
+     "grupo": "conteudo",
+     "n": 742,
+     "taxa": 0.0849,
+     "efeito_pp": 0.15,
+     "ic95_pp": [
+      -2.67,
+      2.96
+     ],
+     "p": 0.9189
+    }
+   ],
+   "anunciou": [
+    {
+     "grupo": "controle",
+     "n": 666,
+     "taxa": 0.1096
+    },
+    {
+     "grupo": "desafio",
+     "n": 647,
+     "taxa": 0.0587,
+     "efeito_pp": -5.09,
+     "ic95_pp": [
+      -8.07,
+      -2.1
+     ],
+     "p": 0.0009
+    },
+    {
+     "grupo": "cupom",
+     "n": 614,
+     "taxa": 0.0945,
+     "efeito_pp": -1.51,
+     "ic95_pp": [
+      -4.83,
+      1.8
+     ],
+     "p": 0.3717
+    },
+    {
+     "grupo": "conteudo",
+     "n": 632,
+     "taxa": 0.1076,
+     "efeito_pp": -0.2,
+     "ic95_pp": [
+      -3.59,
+      3.18
+     ],
+     "p": 0.9072
+    }
+   ]
+  },
+  "O corredor de rua": {
+   "n": 4132,
+   "saiu": [
+    {
+     "grupo": "controle",
+     "n": 1046,
+     "taxa": 0.1157
+    },
+    {
+     "grupo": "desafio",
+     "n": 1020,
+     "taxa": 0.1265,
+     "efeito_pp": 1.08,
+     "ic95_pp": [
+      -1.73,
+      3.89
+     ],
+     "p": 0.4521
+    },
+    {
+     "grupo": "cupom",
+     "n": 1045,
+     "taxa": 0.0909,
+     "efeito_pp": -2.48,
+     "ic95_pp": [
+      -5.08,
+      0.13
+     ],
+     "p": 0.0628
+    },
+    {
+     "grupo": "conteudo",
+     "n": 1021,
+     "taxa": 0.0921,
+     "efeito_pp": -2.36,
+     "ic95_pp": [
+      -4.99,
+      0.27
+     ],
+     "p": 0.0787
+    }
+   ],
+   "anunciou": [
+    {
+     "grupo": "controle",
+     "n": 771,
+     "taxa": 0.096
+    },
+    {
+     "grupo": "desafio",
+     "n": 763,
+     "taxa": 0.1114,
+     "efeito_pp": 1.54,
+     "ic95_pp": [
+      -1.51,
+      4.59
+     ],
+     "p": 0.3217
+    },
+    {
+     "grupo": "cupom",
+     "n": 782,
+     "taxa": 0.1176,
+     "efeito_pp": 2.17,
+     "ic95_pp": [
+      -0.9,
+      5.24
+     ],
+     "p": 0.167
+    },
+    {
+     "grupo": "conteudo",
+     "n": 788,
+     "taxa": 0.1155,
+     "efeito_pp": 1.95,
+     "ic95_pp": [
+      -1.1,
+      5.0
+     ],
+     "p": 0.2107
+    }
+   ]
+  },
+  "Quem treina em casa": {
+   "n": 4155,
+   "saiu": [
+    {
+     "grupo": "controle",
+     "n": 1029,
+     "taxa": 0.0836
+    },
+    {
+     "grupo": "desafio",
+     "n": 1064,
+     "taxa": 0.0695,
+     "efeito_pp": -1.4,
+     "ic95_pp": [
+      -3.68,
+      0.88
+     ],
+     "p": 0.2273
+    },
+    {
+     "grupo": "cupom",
+     "n": 1019,
+     "taxa": 0.0785,
+     "efeito_pp": -0.51,
+     "ic95_pp": [
+      -2.87,
+      1.86
+     ],
+     "p": 0.6744
+    },
+    {
+     "grupo": "conteudo",
+     "n": 1043,
+     "taxa": 0.0911,
+     "efeito_pp": 0.75,
+     "ic95_pp": [
+      -1.68,
+      3.18
+     ],
+     "p": 0.5451
+    }
+   ],
+   "anunciou": [
+    {
+     "grupo": "controle",
+     "n": 891,
+     "taxa": 0.0819
+    },
+    {
+     "grupo": "desafio",
+     "n": 896,
+     "taxa": 0.0614,
+     "efeito_pp": -2.05,
+     "ic95_pp": [
+      -4.44,
+      0.34
+     ],
+     "p": 0.0922
+    },
+    {
+     "grupo": "cupom",
+     "n": 861,
+     "taxa": 0.0616,
+     "efeito_pp": -2.04,
+     "ic95_pp": [
+      -4.45,
+      0.38
+     ],
+     "p": 0.0989
+    },
+    {
+     "grupo": "conteudo",
+     "n": 872,
+     "taxa": 0.078,
+     "efeito_pp": -0.39,
+     "ic95_pp": [
+      -2.93,
+      2.14
+     ],
+     "p": 0.7599
+    }
+   ]
+  }
+ },
+ "cupom_oferta": {},
+ "sem_persona": 342,
+ "conferencia_sem_teste": {
+  "saiu": [
+   {
+    "grupo": "controle",
+    "n": 3569,
+    "taxa": 0.0978
+   },
+   {
+    "grupo": "desafio",
+    "n": 3506,
+    "taxa": 0.0867,
+    "efeito_pp": -1.11,
+    "ic95_pp": [
+     -2.46,
+     0.24
+    ],
+    "p": 0.1075
+   },
+   {
+    "grupo": "cupom",
+    "n": 3456,
+    "taxa": 0.0787,
+    "efeito_pp": -1.91,
+    "ic95_pp": [
+     -3.23,
+     -0.58
+    ],
+    "p": 0.0049
+   },
+   {
+    "grupo": "conteudo",
+    "n": 3541,
+    "taxa": 0.0918,
+    "efeito_pp": -0.6,
+    "ic95_pp": [
+     -1.96,
+     0.76
+    ],
+    "p": 0.3875
+   }
+  ],
+  "anunciou": [
+   {
+    "grupo": "controle",
+    "n": 2977,
+    "taxa": 0.1061
+   },
+   {
+    "grupo": "desafio",
+    "n": 2915,
+    "taxa": 0.0772,
+    "efeito_pp": -2.9,
+    "ic95_pp": [
+     -4.37,
+     -1.43
+    ],
+    "p": 0.0001
+   },
+   {
+    "grupo": "cupom",
+    "n": 2885,
+    "taxa": 0.0943,
+    "efeito_pp": -1.19,
+    "ic95_pp": [
+     -2.72,
+     0.35
+    ],
+    "p": 0.1305
+   },
+   {
+    "grupo": "conteudo",
+    "n": 2943,
+    "taxa": 0.1026,
+    "efeito_pp": -0.35,
+    "ic95_pp": [
+     -1.91,
+     1.2
+    ],
+    "p": 0.6569
+   }
+  ]
+ }
+}

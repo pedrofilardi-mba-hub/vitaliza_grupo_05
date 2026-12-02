@@ -568,3 +568,16 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Alternativas consideradas: manter 5 personas (passa do pedido e uma teria 5,7% da base); juntar Treino em casa e Rua no ritmo leve (perderia a diferença de lugar de treino, de saída e de gatilho).
 - Efeito na contagem: 14.753 assinantes → 4 personas (3.002 / 3.194 / 4.165 / 4.392). Gatilhos de hoje (30/09, sem saída anunciada): 182 + 308 + 365 + 194 = 1.049 pessoas, dentro do teto de 1.500 WhatsApps por mês; os 2.250 com saída anunciada seguem a D-052.
 - Impacto: objetivo 3 (entrega de 15/11) e objetivos 6 a 8 (mensagem, oferta e canal por persona).
+## D-056: efeito da campanha de 10/08 · mensal responde, anual pode piorar
+- Data: 2026-12-01 · Responsável: Pedro Filardi · Status: aceita
+- Dimensão: — (efeito das mensagens, objetivo 6)
+- Contexto: a campanha sorteou os 14.120 pagantes de 10/08 em desafio, cupom, conteúdo e controle (D-036, D-038). Medimos de 10/08 a 30/09, com todos os sorteados (intenção de tratar). A medida principal é "anunciou a saída": desligou a renovação ou cancelou pelo site, sem religar até 30/09, entre quem ainda não tinha anunciado (mesma lógica da D-053). A medida secundária é "saiu" (assinatura expirada). A persona de cada sorteado vem da régua da D-054 aplicada ao que se sabia em 31/07, antes do envio. Os grupos são equilibrados: 40% a 41% de mensais e 17% com saída já anunciada em cada um.
+- Decisão: usar estes efeitos (grupo menos controle, IC de 95%) como o efeito de cada mensagem na regra de contato e no retorno em reais.
+  - Total, anunciou: desafio −2,9 pp [−4,4; −1,4]; cupom −1,2 pp; conteúdo −0,3 pp (controle 10,6%).
+  - Mensal, anunciou: desafio −5,9 pp; cupom −7,5 pp; conteúdo −3,9 pp (controle 13,4%).
+  - Anual, anunciou: desafio −0,2 pp; cupom +4,4 pp [+2,3; +6,5]; conteúdo +2,8 pp [+0,8; +4,8] (controle 8,1%).
+  - Os efeitos por persona e plano são indicativos (230 a 500 pessoas por célula no controle); detalhe em saidas/campanha_ago26.md.
+- Motivo: é o único experimento sorteado da base, e só ele mede causa. O efeito positivo no anual indica clientes do tipo "não perturbe": o lembrete leva o anual parado a desligar a renovação.
+- Alternativas consideradas: medir por abertura ou clique (não mede retenção, D-038); medir só "saiu" (ignora o anual, que só sai na renovação); usar a persona de 30/09 (poderia ter sido mudada pela própria campanha).
+- Efeito na contagem: 14.120 sorteados, 11.761 sem saída anunciada antes do envio; 342 sem persona em 31/07. Sem os 48 que estavam em teste no envio (D-036), os efeitos ficam iguais até a primeira casa decimal.
+- Impacto: objetivo 6 (no mensal, desafio ou cupom; no anual, não mandar cupom nem conteúdo em massa, e desafio só no novato) e objetivo 7 (o retorno usa estes efeitos, nunca 100%).
