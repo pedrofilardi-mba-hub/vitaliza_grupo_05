@@ -581,3 +581,30 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Alternativas consideradas: medir por abertura ou clique (não mede retenção, D-038); medir só "saiu" (ignora o anual, que só sai na renovação); usar a persona de 30/09 (poderia ter sido mudada pela própria campanha).
 - Efeito na contagem: 14.120 sorteados, 11.761 sem saída anunciada antes do envio; 342 sem persona em 31/07. Sem os 48 que estavam em teste no envio (D-036), os efeitos ficam iguais até a primeira casa decimal.
 - Impacto: objetivo 6 (no mensal, desafio ou cupom; no anual, não mandar cupom nem conteúdo em massa, e desafio só no novato) e objetivo 7 (o retorno usa estes efeitos, nunca 100%).
+## D-057: variáveis dos mapas de calor · regras de cor e o sinal "sem mapa"
+- Data: 2026-12-01 · Responsável: Pedro Filardi · Status: substituída em parte por D-058 (as regras de cor valem; a conclusão de que a forma da rota não paga o esforço estava errada)
+- Dimensão: — (variáveis do modelo, objetivos 4 e 5)
+- Contexto: os mapas de calor (12.426 em 31/07 e 13.047 em 30/09, 192 × 192 px, corridas ao ar livre dos últimos 90 dias) nunca tinham sido usados. A aula 5 de tecnologia propõe tirar variáveis por regra de cor, conferindo os mapas a olho.
+- Decisão: criar, por regra de cor (src/features_mapas.py), 7 variáveis por mapa: volume de rota, % no parque, % na orla, % em avenida, alcance, concentração e intensidade. A conferência a olho levou a três ajustes na regra do slide:
+  1. incluir o amarelo forte do trecho mais repetido (r > 240, g ≥ 200, b < 160);
+  2. excluir o contorno fixo dos lagos, cor (214, 150, 120);
+  3. contar a faixa de areia, cor (240, 228, 196), como orla.
+  Só o mapa de 31/07 entra no modelo. A variável que segue para o modelo é `sem_mapa` (não tem mapa em 31/07). As variáveis de forma e os 4 tipos de rota (K-means com k = 4: rua e avenidas, pouca rota, voltas no parque, beira-rio) ficam para descrever as personas e orientar o tom da mensagem.
+- Motivo: na base de 31/07 sem saída anunciada (11.688; rótulo da D-053, 10,8%), as variáveis de forma quase não separam quem sai (AUC de 0,500 a 0,521; tipos de rota com saída de 9,3% a 10,7%). Já "não tem mapa" separa: 20,6% contra 9,9% (anual 21,7% contra 8,5%). Ela é parecida com o sinal de treino (65% dos sem mapa não treinaram em 4 semanas), mas ainda acrescenta (AUC de 0,626 para 0,639 numa logística com uso e plano).
+- Alternativas consideradas: a regra do slide sem ajustes (perdia mil mapas cuja rota era só amarela e contava o contorno dos lagos como corrida); embeddings de imagem (CLIP), não feitos por exigirem baixar um modelo de imagem; levar todas as 7 variáveis ao modelo (só acrescentariam ruído).
+- Efeito na contagem: 25.473 mapas → dados/processados/features_mapas.parquet (uma linha por user_id e data); mapas de 31/07 com rota: de 11.360 para 12.420 depois dos ajustes; 10.667 da base do modelo têm mapa e 1.021 não têm.
+- Impacto: objetivo 4 (`sem_mapa` entra no modelo de churn) e objetivo 5 (valor das imagens: a forma da rota não paga o esforço; a presença do mapa, sim). Relatório em saidas/features_mapas.md.
+
+## D-058: grupos de mapa e as medidas de forma vão para o modelo
+- Data: 2026-12-02 · Responsável: Pedro Filardi · Status: aceita
+- Dimensão: — (variáveis do modelo, objetivos 4 e 5)
+- Contexto: a D-057 concluiu, olhando cada medida sozinha (AUC de 0,50 a 0,52), que a forma da rota não dizia quem sai. O grupo questionou, e a análise foi aprofundada: medidas combinadas, cruzamento com persona e plano, e agrupamento só pela forma.
+- Decisão: (1) somar duas medidas por mapa em src/features_mapas.py: `n_trechos` (pedaços de rota separados) e `cobertura` (fração da grade 16 × 16 que a rota toca); (2) criar 5 grupos de mapa por K-means (k = 5, sobre 8 medidas de forma padronizadas, sem a posição da rota), com nome pelo perfil: Explorador, Rua curta, Parque, Orla e Avenida, mais o grupo Sem mapa; (3) levar ao modelo de churn `sem_mapa`, as 9 medidas e o grupo de mapa.
+- Motivo: na base de 31/07 sem saída anunciada (11.688; rótulo da D-053, 10,8%):
+  1. o LightGBM com uso e contrato vai de AUC 0,671 para 0,684 com o mapa (+0,014; IC 95% de +0,009 a +0,018; positivo em 18 de 20 rodadas pareadas);
+  2. dentro da persona, o grupo muda a saída: corredor de rua no Parque 7,0% contra 14,5% em Rua curta; atleta Explorador 9,2% contra 14,4% em Rua curta;
+  3. o parque tem efeito em U: 6,1% de saída com 70% a 90% da rota no parque e 12,2% acima de 90%, o que uma medida isolada não capta;
+  4. os grupos são estáveis (ARI 1,00 com outro sorteio inicial), embora se toquem nas bordas (silhueta 0,24).
+- Alternativas consideradas: os 6 grupos escolhidos a olho (instáveis, ARI 0,56 com k = 6); agrupar pela posição da rota numa grade 16 × 16 (juntava mapas pelo lugar, não pela forma); k = 4 (junta Orla e Avenida, que saem diferente); só `sem_mapa` (perde o ganho acima).
+- Efeito na contagem: 25.473 mapas reprocessados; base do modelo 11.688 = Explorador 4.029 + Rua curta 2.729 + Parque 2.426 + Orla 804 + Avenida 676 + Sem mapa 1.024 (três mapas sem nenhum pixel de rota passaram para Sem mapa). Grupos em dados/processados/grupo_rota_2026-07-31.parquet.
+- Impacto: objetivo 4 (mais variáveis no modelo de churn), objetivo 5 (valor das imagens: pequeno, consistente e sem custo) e mensagem (o grupo dá o tom; Rua curta é alerta para atleta e corredor de rua). Relatório em saidas/features_mapas.md.

@@ -1,5 +1,5 @@
 {
- "gerado_em": "01/12/2026 21:34",
+ "gerado_em": "02/12/2026 23:05",
  "churn_mensal": [
   {
    "mes": "2025-01",
@@ -440,8 +440,8 @@
  ],
  "desligamentos": 6624,
  "decisoes": {
-  "total": 56,
-  "substituidas": 2,
+  "total": 58,
+  "substituidas": 3,
   "acoes": {
    "marcar": 20,
    "corrigir": 19,

@@ -1,0 +1,388 @@
+{
+ "n": 11688,
+ "taxa_base": 0.1083,
+ "corte": "31/07/2026",
+ "rotulo": "D-053 (desligou em 60 dias)",
+ "qualidade": {
+  "silhueta": 0.236,
+  "estabilidade_ari": 1.0
+ },
+ "grupos": [
+  {
+   "grupo": "Explorador",
+   "descricao": "muita rota, em 2 ou mais trechos, misturando rua e parque",
+   "n": 4029,
+   "saida": 0.0975,
+   "ic95": 0.0092,
+   "pct_base": 0.3447,
+   "mensal": 0.495,
+   "mediana": {
+    "rota_px": 2236.0,
+    "pct_parque": 0.327,
+    "pct_orla": 0.0,
+    "pct_avenida": 0.044,
+    "alcance": 56.602,
+    "concentracao": 0.174,
+    "intensidade": 149.05,
+    "n_trechos": 2.0,
+    "cobertura": 0.254
+   }
+  },
+  {
+   "grupo": "Rua curta",
+   "descricao": "uma rota só, curta, na rua, quase sem parque",
+   "n": 2729,
+   "saida": 0.1015,
+   "ic95": 0.0113,
+   "pct_base": 0.2335,
+   "mensal": 0.51,
+   "mediana": {
+    "rota_px": 545.0,
+    "pct_parque": 0.099,
+    "pct_orla": 0.0,
+    "pct_avenida": 0.035,
+    "alcance": 32.75,
+    "concentracao": 0.368,
+    "intensidade": 152.206,
+    "n_trechos": 1.0,
+    "cobertura": 0.082
+   }
+  },
+  {
+   "grupo": "Parque",
+   "descricao": "voltas em torno do lago, quase tudo no parque",
+   "n": 2426,
+   "saida": 0.0948,
+   "ic95": 0.0117,
+   "pct_base": 0.2076,
+   "mensal": 0.497,
+   "mediana": {
+    "rota_px": 1011.0,
+    "pct_parque": 0.785,
+    "pct_orla": 0.0,
+    "pct_avenida": 0.006,
+    "alcance": 30.276,
+    "concentracao": 0.351,
+    "intensidade": 154.823,
+    "n_trechos": 1.0,
+    "cobertura": 0.105
+   }
+  },
+  {
+   "grupo": "Orla",
+   "descricao": "rota colada à água ou na faixa de areia",
+   "n": 804,
+   "saida": 0.097,
+   "ic95": 0.0205,
+   "pct_base": 0.0688,
+   "mensal": 0.495,
+   "mediana": {
+    "rota_px": 607.5,
+    "pct_parque": 0.089,
+    "pct_orla": 0.426,
+    "pct_avenida": 0.029,
+    "alcance": 37.777,
+    "concentracao": 0.297,
+    "intensidade": 151.623,
+    "n_trechos": 1.0,
+    "cobertura": 0.086
+   }
+  },
+  {
+   "grupo": "Avenida",
+   "descricao": "rota curta seguindo as avenidas",
+   "n": 676,
+   "saida": 0.1154,
+   "ic95": 0.0241,
+   "pct_base": 0.0578,
+   "mensal": 0.507,
+   "mediana": {
+    "rota_px": 584.0,
+    "pct_parque": 0.101,
+    "pct_orla": 0.0,
+    "pct_avenida": 0.243,
+    "alcance": 35.583,
+    "concentracao": 0.327,
+    "intensidade": 155.327,
+    "n_trechos": 1.0,
+    "cobertura": 0.094
+   }
+  },
+  {
+   "grupo": "Sem mapa",
+   "descricao": "não correu ao ar livre com GPS nos 90 dias",
+   "n": 1024,
+   "saida": 0.2051,
+   "ic95": 0.0247,
+   "pct_base": 0.0876,
+   "mensal": 0.175
+  }
+ ],
+ "por_plano": {
+  "Explorador": {
+   "mensal": {
+    "n": 1994,
+    "saida": 0.1123,
+    "ic95": 0.0139
+   },
+   "anual": {
+    "n": 2035,
+    "saida": 0.083,
+    "ic95": 0.012
+   }
+  },
+  "Rua curta": {
+   "mensal": {
+    "n": 1391,
+    "saida": 0.11,
+    "ic95": 0.0164
+   },
+   "anual": {
+    "n": 1338,
+    "saida": 0.0927,
+    "ic95": 0.0155
+   }
+  },
+  "Parque": {
+   "mensal": {
+    "n": 1206,
+    "saida": 0.1119,
+    "ic95": 0.0178
+   },
+   "anual": {
+    "n": 1220,
+    "saida": 0.0779,
+    "ic95": 0.015
+   }
+  },
+  "Orla": {
+   "mensal": {
+    "n": 398,
+    "saida": 0.1181,
+    "ic95": 0.0317
+   },
+   "anual": {
+    "n": 406,
+    "saida": 0.0764,
+    "ic95": 0.0258
+   }
+  },
+  "Avenida": {
+   "mensal": {
+    "n": 343,
+    "saida": 0.1312,
+    "ic95": 0.0357
+   },
+   "anual": {
+    "n": 333,
+    "saida": 0.0991,
+    "ic95": 0.0321
+   }
+  },
+  "Sem mapa": {
+   "mensal": {
+    "n": 179,
+    "saida": 0.1508,
+    "ic95": 0.0524
+   },
+   "anual": {
+    "n": 845,
+    "saida": 0.2166,
+    "ic95": 0.0278
+   }
+  }
+ },
+ "por_persona": {
+  "Explorador": {
+   "O novato": {
+    "n": 721,
+    "saida": 0.1387,
+    "ic95": 0.0252
+   },
+   "O atleta": {
+    "n": 1567,
+    "saida": 0.0919,
+    "ic95": 0.0143
+   },
+   "O corredor de rua": {
+    "n": 1483,
+    "saida": 0.087,
+    "ic95": 0.0143
+   },
+   "Quem treina em casa": {
+    "n": 258,
+    "saida": 0.0775,
+    "ic95": 0.0326
+   }
+  },
+  "Rua curta": {
+   "O novato": {
+    "n": 536,
+    "saida": 0.1493,
+    "ic95": 0.0302
+   },
+   "O atleta": {
+    "n": 195,
+    "saida": 0.1436,
+    "ic95": 0.0492
+   },
+   "O corredor de rua": {
+    "n": 124,
+    "saida": 0.1452,
+    "ic95": 0.062
+   },
+   "Quem treina em casa": {
+    "n": 1874,
+    "saida": 0.0806,
+    "ic95": 0.0123
+   }
+  },
+  "Parque": {
+   "O novato": {
+    "n": 542,
+    "saida": 0.1292,
+    "ic95": 0.0282
+   },
+   "O atleta": {
+    "n": 641,
+    "saida": 0.1154,
+    "ic95": 0.0247
+   },
+   "O corredor de rua": {
+    "n": 968,
+    "saida": 0.0702,
+    "ic95": 0.0161
+   },
+   "Quem treina em casa": {
+    "n": 275,
+    "saida": 0.0655,
+    "ic95": 0.0292
+   }
+  },
+  "Orla": {
+   "O novato": {
+    "n": 181,
+    "saida": 0.1547,
+    "ic95": 0.0527
+   },
+   "O atleta": {
+    "n": 101,
+    "saida": 0.1485,
+    "ic95": 0.0694
+   },
+   "O corredor de rua": {
+    "n": 69,
+    "saida": 0.0725,
+    "ic95": 0.0612
+   },
+   "Quem treina em casa": {
+    "n": 453,
+    "saida": 0.0662,
+    "ic95": 0.0229
+   }
+  },
+  "Avenida": {
+   "O novato": {
+    "n": 145,
+    "saida": 0.1586,
+    "ic95": 0.0595
+   },
+   "O atleta": {
+    "n": 44,
+    "saida": 0.2045,
+    "ic95": 0.1192
+   },
+   "O corredor de rua": {
+    "n": 29,
+    "saida": 0.1379,
+    "ic95": 0.1255
+   },
+   "Quem treina em casa": {
+    "n": 458,
+    "saida": 0.0917,
+    "ic95": 0.0264
+   }
+  },
+  "Sem mapa": {
+   "O novato": {
+    "n": 193,
+    "saida": 0.1244,
+    "ic95": 0.0466
+   },
+   "O atleta": {
+    "n": 78,
+    "saida": 0.1795,
+    "ic95": 0.0852
+   },
+   "O corredor de rua": {
+    "n": 481,
+    "saida": 0.2682,
+    "ic95": 0.0396
+   },
+   "Quem treina em casa": {
+    "n": 272,
+    "saida": 0.1581,
+    "ic95": 0.0434
+   }
+  }
+ },
+ "parque_faixas": [
+  {
+   "faixa": "até 10%",
+   "n": 2499,
+   "saida": 0.1048,
+   "ic95": 0.012
+  },
+  {
+   "faixa": "10% a 30%",
+   "n": 2657,
+   "saida": 0.1058,
+   "ic95": 0.0117
+  },
+  {
+   "faixa": "30% a 50%",
+   "n": 2356,
+   "saida": 0.1014,
+   "ic95": 0.0122
+  },
+  {
+   "faixa": "50% a 70%",
+   "n": 1474,
+   "saida": 0.0834,
+   "ic95": 0.0141
+  },
+  {
+   "faixa": "70% a 90%",
+   "n": 873,
+   "saida": 0.0607,
+   "ic95": 0.0158
+  },
+  {
+   "faixa": "90% a 100%",
+   "n": 805,
+   "saida": 0.1217,
+   "ic95": 0.0226
+  }
+ ],
+ "auc_variaveis": {
+  "rota_px": 0.505,
+  "pct_parque": 0.519,
+  "pct_orla": 0.5,
+  "pct_avenida": 0.521,
+  "alcance": 0.503,
+  "concentracao": 0.507,
+  "intensidade": 0.518,
+  "n_trechos": 0.509,
+  "cobertura": 0.502
+ },
+ "ganho_modelo": {
+  "auc_sem_mapa": 0.671,
+  "auc_com_mapa": 0.684,
+  "ganho": 0.0138,
+  "ic95": [
+   0.0091,
+   0.0184
+  ],
+  "positivo_em": "18 de 20"
+ }
+}

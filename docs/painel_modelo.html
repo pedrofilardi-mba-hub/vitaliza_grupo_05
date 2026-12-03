@@ -772,6 +772,25 @@ details.deep[open]>summary::before{content:"－"}
   <div class="biz"><p><b>Por que o modelo vem agora.</b> As personas dizem <b>qual mensagem</b> mandar; o modelo diz <b>em quem</b>. Com 14.753 assinantes e só 1.500 WhatsApps por mês, contatar as pessoas erradas desperdiça o canal. Exemplo: entre os 2.026 novatos no 1º ou 2º mês, o modelo separa os que têm risco alto dos que vão ficar de qualquer jeito, e só os primeiros recebem o contato caro.</p></div>
 
   <div class="rx-step">
+    <h3>Etapa 1 · variáveis novas: o que já saiu</h3>
+    <div class="two">
+      <div class="card"><h3>Mapas de calor · feito (D-057 e D-058)</h3><ul>
+        <li><b>25.473 mapas lidos por regra de cor</b>, conferidos a olho como a aula pede, com 9 medidas por mapa (volume, % no parque, na orla, em avenida, trechos, cobertura e outras).</li>
+        <li><b>5 grupos de mapa, estáveis:</b> Explorador (34% da base), Rua curta (23%), Parque (21%), Orla (7%), Avenida (6%), e Sem mapa (9%).</li>
+        <li><b>O mapa diz algo dentro da persona.</b> Exemplo: o corredor de rua que dá voltas no parque desliga a renovação em 7,0% dos casos; o que só faz uma rota curta na rua, em 14,5%, o dobro. No atleta, explorador 9,2% contra rota curta 14,4%.</li>
+        <li><b>Não ter mapa é o sinal mais forte:</b> 20,5% de saída contra 10% de quem tem mapa.</li>
+        <li><b>No modelo:</b> o mapa melhora o acerto de 0,671 para 0,684 (AUC), em 18 de 20 rodadas. Ganho pequeno, firme e sem custo.</li>
+        <li>Relatório: <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/saidas/features_mapas.md" target="_blank" rel="noopener">saidas/features_mapas.md ↗</a></li>
+      </ul></div>
+      <div class="card"><h3>Tema do objetivo pelo Claude · aguardando chave de API</h3><ul>
+        <li>A aula pede classificar uma amostra de 200 objetivos com o Claude, mostrar o custo e só então rodar nos 44.694.</li>
+        <li><b>Falta:</b> uma chave de API da Anthropic no arquivo <code>.env</code> do projeto (fora do git) e a biblioteca <code>anthropic</code> no ambiente. Alguém do grupo precisa criar a chave no console da Anthropic.</li>
+        <li>Enquanto isso, o modelo usa o tema por palavras-chave que já temos.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="rx-step">
     <h3>O caminho até 18/12</h3>
     <div class="tbl"><table><thead><tr><th>Etapa</th><th>O que responde</th><th>O que sai</th><th>Situação</th></tr></thead><tbody>
       <tr><td><b>1 · Modelo de churn</b> (objetivo 4)</td><td>Quem vai desligar a renovação nos próximos 60 dias?</td><td>Uma nota de risco para cada assinante de 30/09, com métricas e explicação</td><td><span class="pill now">agora</span></td></tr>
