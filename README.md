@@ -17,7 +17,7 @@ git clone https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05.git
 cd vitaliza_grupo_05
 ```
 
-**2. Copie os arquivos do case.** Eles não ficam no GitHub porque são grandes e têm dados pessoais.
+**2. Copie os arquivos do case (só se for refazer a limpeza ou ler os mapas de calor).** Eles não ficam no GitHub porque são o material original do curso. Para trabalhar com a base tratada, pule para o passo 3.
 
 - **Os dados** vão para `dados/brutos/`. **Tire o número do fim do nome**: `usuarios_9730.csv` vira `usuarios.csv`, `atividades_9938.parquet` vira `atividades.parquet`, e assim por diante. O código do grupo usa os nomes sem número.
 - **Os mapas de calor** vão para `dados/brutos/heatmap/`. Descompacte os dois zips ali: devem surgir as pastas `2026-07-31/` (12.431 imagens) e `2026-09-30/` (13.047 imagens).
@@ -39,14 +39,14 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-**4. Gere a cópia limpa e a base integrada.** Elas não ficam no GitHub (D-050): cada um recria rodando dois scripts, que leem `dados/brutos/`, aplicam as decisões do `DECISOES.md` e gravam em `dados/processados/`. Leva alguns minutos.
+**4. A base tratada já vem pronta** em `dados/processados/` (D-066): as tabelas limpas, a base integrada e as fotos da base usadas pelo modelo. Não é preciso rodar nada para começar.
+
+Só se uma decisão de limpeza mudar, recrie a base com os scripts abaixo e confira em `saidas/limpeza_conferencia.md` se os números batem. A base nova entra no repositório por PR, com revisão de um colega.
 
 ```
 python src/limpeza.py
 python src/base_integrada.py
 ```
-
-No fim, confira em `saidas/limpeza_conferencia.md` se os números batem com os do GitHub.
 
 **5. Abra os notebooks:**
 ```

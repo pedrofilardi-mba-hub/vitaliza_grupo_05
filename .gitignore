@@ -2,9 +2,8 @@
 dados/brutos/*
 !dados/brutos/.gitkeep
 
-# Dados processados: arquivos grandes, recriados pelos scripts de src/ (ver D-050)
-dados/processados/*
-!dados/processados/.gitkeep
+# Dados processados: sobem para o repositório (D-066). Fica fora só o que vem de um ramo ainda em revisão
+dados/processados/regua_*.parquet
 
 # Material do case (enunciado e dicionário em PDF): fica só na máquina de cada um
 docs/case/
