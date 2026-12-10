@@ -140,7 +140,17 @@ O AUC subiu de 0,668 para 0,693. Refazendo a conta mil vezes com sorteios do tes
 
 ### Por que o nosso AUC é menor que o da aula (0,88)
 
-O exemplo da aula deixa no modelo quem já desligou a renovação, que é fácil de acertar, e sorteia o teste no mesmo período do treino. Nós tiramos quem já decidiu (D-052) e testamos no futuro, no grupo controle. O número é menor, mas é o que a Vitaliza vai ver na prática.
+O exemplo da aula deixa no modelo quem já desligou a renovação. Medimos o efeito disso rodando o nosso XGBoost com e sem essas pessoas (`src/comparar_auc_aula.py`):
+
+| Como medimos | AUC |
+|---|---|
+| O nosso jeito (sem quem já anunciou a saída) | 0,693 |
+| O nosso, sorteando treino e teste na mesma data | 0,664 |
+| **O nosso, mantendo quem já anunciou a saída** | **0,883** |
+
+**Só esse motivo leva o nosso modelo ao mesmo número da aula.** Exemplo: a Ana desligou a renovação em julho. O modelo vê "renovação desligada", dá nota máxima e "acerta", mas esse acerto não ajuda: não precisávamos de modelo para saber que ela vai sair. Testar no futuro e só no grupo controle não baixa o número; deixa o teste mais próximo do uso real.
+
+**Frase para a apresentação:** "Com quem já anunciou a saída, o nosso modelo chega a 0,88, igual ao da aula. Tiramos essas pessoas porque o modelo precisa achar quem ainda não decidiu. Para isso, o número honesto é 0,69."
 
 ---
 

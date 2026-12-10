@@ -95,13 +95,21 @@ Testamos três refinos no mesmo teste limpo:
 
 ## Comparação com o exemplo da Aula 8
 
-O exemplo do professor chegou a AUC de 0,866 (Random Forest) e 0,883 (XGBoost). A diferença tem três motivos:
+O exemplo do professor chegou a AUC de 0,866 (Random Forest) e 0,883 (XGBoost). Para saber de onde vem a diferença, rodamos o nosso XGBoost mudando uma coisa de cada vez (`src/comparar_auc_aula.py`):
 
-- **Ele manteve quem já tinha anunciado a saída.** Exemplo: quem desligou a renovação em julho é facílimo de "prever". Nós tiramos essas pessoas (D-052), porque não adianta mandar mensagem para quem já decidiu.
-- **Ele sorteou treino e teste na mesma data.** Nós testamos no futuro, o que é mais difícil e mais próximo do uso real.
-- **Ele mediu no teste inteiro.** Nós medimos no grupo controle, sem o efeito da campanha.
+| Como medimos | AUC | Assinantes no teste | Taxa de saída |
+|---|---|---|---|
+| Nosso jeito: sem quem já anunciou, teste no futuro (31/07), só o grupo controle | **0,693** | 2.949 | 11,3% |
+| Nosso, medindo no teste inteiro | 0,632 | 11.688 | 10,8% |
+| Nosso, sorteando treino e teste em 31/07 (70/30) | 0,664 | 3.507 | 10,8% |
+| **Nosso, mas mantendo quem já anunciou a saída** | **0,883** | 3.497 | 25,2% |
+| Tudo do jeito do exemplo (com quem anunciou, sorteio, teste inteiro) | 0,878 | 4.210 | 25,7% |
 
-Nosso número é menor, mas é o que vale para decidir em quem agir.
+**A diferença vem quase toda de um motivo: manter quem já anunciou a saída.** Exemplo: a Ana desligou a renovação em julho. Na foto de 31/07, o modelo vê "renovação desligada", dá nota máxima e "acerta". Esses casos viram um quarto da base (a taxa de saída sobe de 11% para 25%) e empurram o AUC para 0,88. Nós tiramos essas pessoas (D-052), porque não adianta mandar mensagem para quem já decidiu: elas seguem uma regra à parte.
+
+As outras duas diferenças não aumentam o AUC. Sortear o teste na mesma data dá 0,664, e medir no teste inteiro dá 0,632, porque a campanha de agosto mudou quem saiu. Elas deixam o nosso teste mais próximo do uso real, mas não explicam o número maior do exemplo.
+
+Com quem já anunciou, o nosso modelo chega a 0,88, igual ao da aula. Sem essas pessoas, 0,69 é o número que vale para decidir em quem agir.
 
 ## Limites
 
