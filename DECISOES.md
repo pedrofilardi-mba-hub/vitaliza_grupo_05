@@ -652,6 +652,36 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Efeito na contagem: 4 fotos novas em dados/processados (base_corte_2026-03-31, -04-15, -04-30 e -05-15). Nota nova para os 12.503 assinantes de 30/09: os 10% de maior risco são 1.250 (nota de 0,291 ou mais; 78% mensal), dos quais 125 estão parados há mais de 30 dias e saem da lista de contato. Os 1.500 primeiros sem os parados têm nota de 0,267 ou mais (83% mensal).
 - Impacto: objetivo 4 (modelo mais estável no tempo); D-058 (o grupo de mapa segue para descrever e para o tom da mensagem, mas sai do modelo); Board Deck (Slide 6: retreinar com fotos frequentes é a defesa contra o envelhecimento).
 
+## D-061: régua de contato e ROI · desafio para os ativos, sem cupom, sem acordar os parados
+- Data: 2026-12-09 · Responsável: Pedro Filardi · Status: proposta (a conciliar com D-064 e D-065 na revisão do PR)
+- Participantes: proposta de Pedro Filardi, preparada com o Claude; revisão: Henrique Barbosa (pendente)
+- Dimensão: — (objetivos 6 e 7, decisão e retorno)
+- Contexto: o modelo (D-060) diz quem tem mais risco. O sorteio de 10/08 (D-056) diz quem a mensagem segura. A régua junta os dois com os custos e os tetos da seção 03 do enunciado. Complementa a régua do Henrique (D-064 e D-065, de 01/12), que chega às mesmas conclusões principais (desafio sem cupom; WhatsApp e CS só com teste). O que esta decisão acrescenta: não acordar quem está parado há mais de 30 dias e o valor do anual por um ano de renovação. As duas precisam virar uma só no Slide 5, e a escolha entre elas fica para a revisão do PR.
+- Decisão:
+  1. Segmentos: plano × atividade (parado há mais de 30 dias) × faixa de risco. As faixas são os 10% do topo, os 20% seguintes e os 70% restantes. Mensal de risco médio e alto ficam juntos, porque o efeito é parecido e o controle de cada um é pequeno.
+  2. Desafio por push e e-mail para todos os ativos: mensal de risco médio ou alto, mensal de risco baixo e anual.
+  3. Não acordar os parados há mais de 30 dias (741 em 30/09).
+  4. Sem cupom.
+  5. WhatsApp para os 1.500 mensais de maior nota, com 300 sorteados como controle.
+  6. CS só em piloto de 100 atendimentos, também com controle.
+- Valor de quem fica (premissa):
+  - mensal: (mensalidade líquida − R$ 4,20) × 3 meses;
+  - anual: anuidade líquida − 12 × R$ 4,20.
+  - Cenário base: efeito medido. Cenário pessimista: limite do IC 95% mais perto de zero.
+- Motivo:
+  - O desafio reduziu a saída no mensal de maior risco (−9,4 pontos, ±4,2) e no anual (−2,8, ±1,9).
+  - O cupom aumentou a saída no anual (+1,6). No mensal, segurou só 49 pessoas a mais que o desafio, a um custo de R$ 86.870 em desconto.
+  - Nos parados, qualquer mensagem aumentou a saída em cerca de 23 pontos.
+  - Resultado por onda: R$ 718 de custo, 192 a 488 assinantes a mais e lucro de R$ 23.491 a R$ 64.311.
+  - Repetir agosto (cupom para todos) custaria R$ 343 mil de desconto, mais de 8 vezes o orçamento.
+- Alternativas consideradas:
+  - Cupom no mensal de maior risco: o desconto vai a quem ficaria de qualquer jeito.
+  - Conteúdo: efeito menor que o do desafio em todos os segmentos.
+  - Deixar o mensal de risco baixo sem contato: o custo é de R$ 0,01 e o efeito estimado é negativo, então no pior caso não perde.
+  - CS para o topo: precisaria de 19 pontos de efeito para se pagar.
+- Efeito na contagem: lista em dados/processados/regua_2026-09-30.parquet (user_id, segmento, acao) para os 12.503 assinantes de 30/09.
+- Impacto: Slide 5 (régua e ROI), Slide 4 (onde agir) e Slide 6 (o efeito medido numa campanha só; WhatsApp e CS precisam de teste). O custo de IA generativa da mensagem ainda será somado.
+
 > As decisões D-062 a D-065 foram registradas pelo Henrique Barbosa em 01/12/2026 como D-057 a D-060, no ramo `regra-contato-retorno`. Ganharam números novos ao entrar na versão principal, porque esses números já tinham sido usados para outras decisões.
 
 ## D-062: Alvo churn_60d (saída da assinatura) a partir de eventos_assinatura.csv
