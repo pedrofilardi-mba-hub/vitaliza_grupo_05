@@ -98,9 +98,9 @@ Cada atividade tem um dono (quem faz) e um revisor (quem confere antes de entrar
 |---|---|---|---|
 | 4.1 | Caminho A × B, com os números da régua | Henrique | Felipe |
 | 4.2 | Plano de 10 semanas com marcos e métricas | Pedro | Henrique |
-| 4.3 | Roteiro da mensagem escrita pela IA e o custo dela | Pedro | Mario |
+| 4.3 | Roteiro da mensagem escrita pela IA e o custo dela (depende de 4.4) | Pedro | Mario |
 | 4.4 | Personas atualizadas para o Slide 2, com o que cada uma quer (base para o tom da mensagem) | Mario | Felipe |
-| 4.5 | App: escolhe um assinante e mostra o risco, a ação e a mensagem | Pedro | Charles |
+| 4.5 | App: escolhe um assinante e mostra o risco, a ação e a mensagem (depende de 4.3) | Pedro | Charles |
 
 ### Passo 5 · Fechar
 
@@ -211,6 +211,14 @@ Juntas, elas viram uma mensagem só. Para dois mensais de risco alto que a régu
 
 - **Carla, a novata:** "Seu desafio de 6 semanas para criar o hábito: 3 treinos curtos por semana."
 - **Bruno, o atleta:** "Correu a meia? Sua próxima meta está pronta: um plano de 10 semanas para baixar o seu tempo."
+
+**Pendência com a segmentação:** as personas vão mudar quando a segmentação for corrigida (atividade 3.1): quem parou de treinar ganha um grupo próprio e a "Rua no ritmo leve" se divide. Por isso, três partes dependem das personas novas (atividade 4.4):
+
+- a coluna "como a mensagem muda por persona" no playbook do Henrique (3.3);
+- o campo "quem é a pessoa" no roteiro da mensagem (4.3);
+- a mensagem que o app mostra (4.5).
+
+Até as personas novas chegarem, essas três partes usam as personas atuais (`docs/personas.md`) e trocam depois. O que não muda com a correção: a nota de risco, a régua (quem recebe, canal e oferta) e a conta de retorno.
 
 **Segmento** é o grupo em que a régua age (plano, atividade, faixa de risco). **Persona** descreve um tipo de pessoa e muda o tom da mensagem, não quem recebe. As personas também apontam ações de produto que seguram gente sem custo de contato (trilha de boas-vindas para o novato, programa novo em vídeo para quem treina em casa, próxima meta para o atleta).
 
