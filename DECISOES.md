@@ -610,7 +610,7 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Impacto: objetivo 4 (mais variáveis no modelo de churn), objetivo 5 (valor das imagens: pequeno, consistente e sem custo) e mensagem (o grupo dá o tom; Rua curta é alerta para atleta e corredor de rua). Relatório em saidas/features_mapas.md.
 
 ## D-059: modelo de churn · XGBoost, testado no tempo e no grupo controle
-- Data: 2026-12-09 · Responsável: Pedro Filardi · Status: aceita
+- Data: 2026-12-09 · Responsável: Pedro Filardi · Status: refinada por D-060 (o teste, a regra "não acordar" e a nota "sem contato" valem; o treino passa a usar 5 fotos, sem variáveis de momento e sem o mapa)
 - Dimensão: — (objetivo 4, previsão de churn)
 - Contexto: faltava o modelo que dá a cada assinante uma nota de risco de desligar a renovação ou cancelar pelo site em 60 dias (rótulo da D-053; quem já anunciou a saída fica fora, D-052). O grupo aprovou as três escolhas: treinar em 31/05 e testar em 31/07; comparar regressão logística, Random Forest e XGBoost; escolher pela captura nos 10% de maior risco, com o AUC ao lado (src/modelo_churn.py).
 - Decisão:
@@ -626,3 +626,28 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Alternativas consideradas: sorteio 70/30 numa data só, como na aula (não testa no futuro); avaliar no teste inteiro (a campanha distorce: o chute parece melhor que os modelos); escolher pela AUC só (não mede o topo da lista, onde o CRM age); Random Forest (perde para o XGBoost em todas as métricas no controle).
 - Efeito na contagem: treino 11.965 (31/05, 14,8% de saída); teste 11.688 (31/07, 10,8%), dos quais 2.949 no controle (11,3%). Nota para 12.503 assinantes de 30/09 em dados/processados/score_2026-09-30.parquet. Os 10% de maior risco são 1.250 (nota de 0,219 ou mais; 71% mensal contra 49% da base), dos quais 155 estão sem treinar há mais de 30 dias e saem da lista de contato.
 - Impacto: objetivo 4 (modelo e nota prontos); objetivo 7 (régua de contato: o corte e o "não acordar" vêm daqui); Board Deck (Slide 4, ponto de corte; Slide 6, risco de acordar quem está parado e de o modelo envelhecer). Relatório em saidas/modelo_churn.md.
+
+## D-060: refino do modelo de churn · mais fotos de treino e sem variáveis de momento
+- Data: 2026-12-09 · Responsável: Pedro Filardi · Status: aceita
+- Dimensão: — (objetivo 4, previsão de churn)
+- Contexto: o modelo da D-059 envelhecia (AUC de 0,85 no treino e 0,67 no teste) porque aprendia com uma foto só (31/05), cuja janela teve o choque do reajuste. O grupo pediu para testar três refinos no mesmo teste limpo (31/07, grupo controle, 2.949 assinantes e 334 saídas).
+- Decisão:
+  1. Treinar em 5 fotos da base, a cada 15 dias, de 31/03 a 31/05/2026 (60.448 linhas, 14.381 assinantes). Antes de 31/03 não dá: os treinos detalhados começam em 01/01/2026 e as variáveis olham 90 dias para trás. As fotos extras saem de src/dimensoes.py (função montar).
+  2. Tirar as variáveis de momento: `afetado_reajuste`, que explicou o choque de jun e jul e não se repetiu, e `versao_app`, que muda com cada versão.
+  3. Manter um modelo só, sem separar mensal e anual.
+  4. Regra de empate: diferença no top 10% dentro do ruído (o IC 95% por reamostragem inclui zero) é empate, e desempata o PR-AUC. Os três modelos empataram no top 10% (logística 66, Random Forest 70, XGBoost 67), e o XGBoost segue escolhido pelo maior PR-AUC.
+  5. O modelo final é treinado nas 5 fotos mais 31/07, com a marca "recebeu mensagem" e sem o mapa. O mapa só existe a partir de 31/07 e acrescentava +0,008, menos que o ganho de ter mais história.
+- Motivo, medido no mesmo teste limpo:
+
+  | Versão | AUC | PR-AUC | Saídas nos 10% de maior risco (295) |
+  |---|---|---|---|
+  | D-059 (só 31/05) | 0,668 | 0,214 | 66 |
+  | 5 fotos | 0,682 | 0,228 | 64 |
+  | **5 fotos, sem variáveis de momento (escolhida)** | **0,693** | **0,237** | **67** |
+  | 5 fotos, sem momento, um modelo por plano | 0,682 | 0,218 | 70 |
+  | Árvores mais rasas | 0,689 | 0,227 | 66 |
+
+  O ganho de AUC da versão escolhida é de +0,026 (IC 95% de +0,009 a +0,043, melhor em 99,9% das reamostragens): é o único refino cujo intervalo não inclui zero. O modelo por plano pegou 3 a mais no topo, mas isso está dentro do ruído (cerca de ±10) e o AUC caiu. A distância entre treino e teste caiu de 0,85 × 0,67 para 0,78 × 0,69: o modelo decora menos o passado.
+- Alternativas consideradas: fotos antes de 31/03 (variáveis de 90 dias incompletas); modelo por plano (ganho no topo dentro do ruído, AUC menor); ajuste de árvores (ganho menor que o de tirar as variáveis de momento); manter o mapa no modelo final (só existe em 31/07; ganho de +0,008, positivo em 7 de 10 rodadas).
+- Efeito na contagem: 4 fotos novas em dados/processados (base_corte_2026-03-31, -04-15, -04-30 e -05-15). Nota nova para os 12.503 assinantes de 30/09: os 10% de maior risco são 1.250 (nota de 0,291 ou mais; 78% mensal), dos quais 125 estão parados há mais de 30 dias e saem da lista de contato. Os 1.500 primeiros sem os parados têm nota de 0,267 ou mais (83% mensal).
+- Impacto: objetivo 4 (modelo mais estável no tempo); D-058 (o grupo de mapa segue para descrever e para o tom da mensagem, mas sai do modelo); Board Deck (Slide 6: retreinar com fotos frequentes é a defesa contra o envelhecimento).

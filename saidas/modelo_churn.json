@@ -1,8 +1,15 @@
 {
  "treino": {
-  "foto": "31/05/2026",
-  "n": 11965,
-  "taxa": 0.1482
+  "fotos": [
+   "2026-03-31",
+   "2026-04-15",
+   "2026-04-30",
+   "2026-05-15",
+   "2026-05-31"
+  ],
+  "linhas": 60448,
+  "assinantes": 14381,
+  "taxa": 0.1559
  },
  "teste": {
   "foto": "31/07/2026",
@@ -10,13 +17,22 @@
   "taxa": 0.1083,
   "n_controle": 2949
  },
+ "fora_do_modelo": [
+  "user_id",
+  "inicio",
+  "saida_anunciada",
+  "saiu_60d",
+  "idade",
+  "sexo",
+  "afetado_reajuste",
+  "versao_app"
+ ],
  "variaveis": [
   "tempo_casa_meses",
   "inicio_antes_historico",
   "em_carencia",
   "dias_ate_renovacao",
   "renova_em_60d",
-  "afetado_reajuste",
   "entrou_com_cupom",
   "cupom_renova_em_60d",
   "recusas_90d",
@@ -73,13 +89,6 @@
   "relogio_conectado_garmin",
   "relogio_conectado_nenhum",
   "relogio_conectado_nan",
-  "versao_app_4.9.8",
-  "versao_app_5.1.0",
-  "versao_app_5.3.0",
-  "versao_app_5.3.2",
-  "versao_app_5.4.0",
-  "versao_app_5.4.1",
-  "versao_app_nan",
   "nivel_avancado",
   "nivel_iniciante",
   "nivel_intermediario",
@@ -134,114 +143,28 @@
     "n": 11688,
     "saidas": 1266,
     "taxa": 0.1083,
-    "auc": 0.6,
-    "pr_auc": 0.151,
+    "auc": 0.601,
+    "pr_auc": 0.152,
     "top10": {
      "contatos": 1169,
-     "pegos": 197,
-     "precisao": 0.1685,
-     "recall": 0.1556,
-     "lift": 1.56
+     "pegos": 203,
+     "precisao": 0.1737,
+     "recall": 0.1603,
+     "lift": 1.6
     },
     "matriz": {
-     "vp": 197,
-     "fp": 972,
-     "fn": 1069,
-     "vn": 9450
+     "vp": 203,
+     "fp": 966,
+     "fn": 1063,
+     "vn": 9456
     }
    },
    "controle": {
     "n": 2949,
     "saidas": 334,
     "taxa": 0.1133,
-    "auc": 0.644,
-    "pr_auc": 0.183,
-    "top10": {
-     "contatos": 295,
-     "pegos": 59,
-     "precisao": 0.2,
-     "recall": 0.1766,
-     "lift": 1.77
-    },
-    "matriz": {
-     "vp": 59,
-     "fp": 236,
-     "fn": 275,
-     "vn": 2379
-    }
-   },
-   "auc_treino": 0.694
-  },
-  "Random Forest": {
-   "teste": {
-    "n": 11688,
-    "saidas": 1266,
-    "taxa": 0.1083,
-    "auc": 0.611,
-    "pr_auc": 0.161,
-    "top10": {
-     "contatos": 1169,
-     "pegos": 214,
-     "precisao": 0.1831,
-     "recall": 0.169,
-     "lift": 1.69
-    },
-    "matriz": {
-     "vp": 214,
-     "fp": 955,
-     "fn": 1052,
-     "vn": 9467
-    }
-   },
-   "controle": {
-    "n": 2949,
-    "saidas": 334,
-    "taxa": 0.1133,
-    "auc": 0.654,
-    "pr_auc": 0.195,
-    "top10": {
-     "contatos": 295,
-     "pegos": 62,
-     "precisao": 0.2102,
-     "recall": 0.1856,
-     "lift": 1.86
-    },
-    "matriz": {
-     "vp": 62,
-     "fp": 233,
-     "fn": 272,
-     "vn": 2382
-    }
-   },
-   "auc_treino": 0.879
-  },
-  "XGBoost": {
-   "teste": {
-    "n": 11688,
-    "saidas": 1266,
-    "taxa": 0.1083,
-    "auc": 0.619,
-    "pr_auc": 0.183,
-    "top10": {
-     "contatos": 1169,
-     "pegos": 260,
-     "precisao": 0.2224,
-     "recall": 0.2054,
-     "lift": 2.05
-    },
-    "matriz": {
-     "vp": 260,
-     "fp": 909,
-     "fn": 1006,
-     "vn": 9513
-    }
-   },
-   "controle": {
-    "n": 2949,
-    "saidas": 334,
-    "taxa": 0.1133,
-    "auc": 0.668,
-    "pr_auc": 0.214,
+    "auc": 0.659,
+    "pr_auc": 0.19,
     "top10": {
      "contatos": 295,
      "pegos": 66,
@@ -256,8 +179,169 @@
      "vn": 2386
     }
    },
-   "auc_treino": 0.848
+   "auc_treino": 0.692,
+   "dif_top10_para_o_lider": {
+    "media": 4.4,
+    "ic95": [
+     -8.0,
+     17.024999999999977
+    ]
+   }
+  },
+  "Random Forest": {
+   "teste": {
+    "n": 11688,
+    "saidas": 1266,
+    "taxa": 0.1083,
+    "auc": 0.617,
+    "pr_auc": 0.172,
+    "top10": {
+     "contatos": 1169,
+     "pegos": 227,
+     "precisao": 0.1942,
+     "recall": 0.1793,
+     "lift": 1.79
+    },
+    "matriz": {
+     "vp": 227,
+     "fp": 942,
+     "fn": 1039,
+     "vn": 9480
+    }
+   },
+   "controle": {
+    "n": 2949,
+    "saidas": 334,
+    "taxa": 0.1133,
+    "auc": 0.672,
+    "pr_auc": 0.221,
+    "top10": {
+     "contatos": 295,
+     "pegos": 70,
+     "precisao": 0.2373,
+     "recall": 0.2096,
+     "lift": 2.1
+    },
+    "matriz": {
+     "vp": 70,
+     "fp": 225,
+     "fn": 264,
+     "vn": 2390
+    }
+   },
+   "auc_treino": 0.9,
+   "dif_top10_para_o_lider": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "XGBoost": {
+   "teste": {
+    "n": 11688,
+    "saidas": 1266,
+    "taxa": 0.1083,
+    "auc": 0.632,
+    "pr_auc": 0.187,
+    "top10": {
+     "contatos": 1169,
+     "pegos": 247,
+     "precisao": 0.2113,
+     "recall": 0.1951,
+     "lift": 1.95
+    },
+    "matriz": {
+     "vp": 247,
+     "fp": 922,
+     "fn": 1019,
+     "vn": 9500
+    }
+   },
+   "controle": {
+    "n": 2949,
+    "saidas": 334,
+    "taxa": 0.1133,
+    "auc": 0.693,
+    "pr_auc": 0.237,
+    "top10": {
+     "contatos": 295,
+     "pegos": 67,
+     "precisao": 0.2271,
+     "recall": 0.2006,
+     "lift": 2.01
+    },
+    "matriz": {
+     "vp": 67,
+     "fp": 228,
+     "fn": 267,
+     "vn": 2387
+    }
+   },
+   "auc_treino": 0.778,
+   "dif_top10_para_o_lider": {
+    "media": 2.7,
+    "ic95": [
+     -7.0,
+     12.0
+    ]
+   }
   }
+ },
+ "vencedor": "XGBoost",
+ "empate_no_top10": [
+  "Regressão logística",
+  "Random Forest",
+  "XGBoost"
+ ],
+ "refino": {
+  "antes_D059": {
+   "n": 2949,
+   "saidas": 334,
+   "taxa": 0.1133,
+   "auc": 0.668,
+   "pr_auc": 0.214,
+   "top10": {
+    "contatos": 295,
+    "pegos": 66,
+    "precisao": 0.2237,
+    "recall": 0.1976,
+    "lift": 1.98
+   },
+   "matriz": {
+    "vp": 66,
+    "fp": 229,
+    "fn": 268,
+    "vn": 2386
+   }
+  },
+  "agora_D060": {
+   "n": 2949,
+   "saidas": 334,
+   "taxa": 0.1133,
+   "auc": 0.693,
+   "pr_auc": 0.237,
+   "top10": {
+    "contatos": 295,
+    "pegos": 67,
+    "precisao": 0.2271,
+    "recall": 0.2006,
+    "lift": 2.01
+   },
+   "matriz": {
+    "vp": 67,
+    "fp": 228,
+    "fn": 267,
+    "vn": 2387
+   }
+  },
+  "ganho_auc": 0.026,
+  "ic95": [
+   0.009,
+   0.043
+  ],
+  "melhor_em": 0.999
  },
  "campanha_x_inatividade": {
   "até 7 dias · controle": {
@@ -285,37 +369,28 @@
    "saida": 0.3038
   }
  },
- "vencedor": "XGBoost",
  "importancia": {
-  "plano_anual": 0.06499999761581421,
-  "inicio_antes_historico": 0.0430000014603138,
-  "sistema_ios": 0.035999998450279236,
-  "sistema_android": 0.03200000151991844,
-  "tempo_casa_meses": 0.027000000700354576,
-  "gps_falhas_90d": 0.024000000208616257,
-  "chamado_tecnico_90d": 0.023000000044703484,
-  "queda_forte": 0.02199999988079071,
-  "canal_cobranca_app_store": 0.02199999988079071,
-  "dias_desde_ultimo_treino": 0.020999999716877937,
-  "posts_90d": 0.019999999552965164,
-  "pct_video_90d": 0.01899999938905239
- },
- "mapa_31_07": {
-  "auc_sem_mapa": 0.675,
-  "auc_com_mapa": 0.684,
-  "ganho_auc": 0.0083,
-  "positivo_em": "7 de 10",
-  "pegos_top10_por_dobra": [
-   60.4,
-   63.5
-  ]
+  "plano_anual": 0.066,
+  "sistema_ios": 0.063,
+  "plano_mensal": 0.062,
+  "inicio_antes_historico": 0.059,
+  "sistema_android": 0.048,
+  "queda_forte": 0.034,
+  "tempo_casa_meses": 0.033,
+  "dias_desde_ultimo_treino": 0.03,
+  "pct_video_90d": 0.025,
+  "posts_90d": 0.024,
+  "dias_ate_renovacao": 0.021,
+  "canal_aquisicao_influenciador": 0.02
  },
  "score_30_09": {
   "n": 12503,
-  "com_mapa": true,
+  "linhas_treino_final": 72136,
   "top10": 1250,
-  "nota_corte_top10": 0.2189,
-  "mensal_no_top10": 0.714,
-  "mensal_na_base": 0.488
+  "nota_corte_top10": 0.2914,
+  "mensal_no_top10": 0.778,
+  "mensal_na_base": 0.488,
+  "parados_30d": 741,
+  "parados_no_top10": 125
  }
 }

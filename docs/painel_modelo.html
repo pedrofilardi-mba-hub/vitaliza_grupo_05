@@ -791,33 +791,34 @@ details.deep[open]>summary::before{content:"－"}
   </div>
 
   <div class="rx-step">
-    <h3>Modelo de churn · feito (D-059)</h3>
-    <p class="lead"><b>Em uma frase:</b> se a Vitaliza mandar WhatsApp para os 10% de maior risco, <b>1 em cada 4,5 contatos</b> vai para quem ia mesmo sair; num sorteio, seria 1 em cada 9. O modelo aprendeu com a foto de 31/05 e foi testado em 31/07, um período que ele não viu, só no grupo controle da campanha (quem não recebeu mensagem).</p>
+    <h3>Modelo de churn · feito e refinado (D-059 e D-060)</h3>
+    <p class="lead"><b>Em uma frase:</b> se a Vitaliza mandar WhatsApp para os 10% de maior risco, <b>1 em cada 4,4 contatos</b> vai para quem ia mesmo sair; num sorteio, seria 1 em cada 9. O modelo aprendeu com 5 fotos da base (de 31/03 a 31/05) e foi testado em 31/07, um período que ele não viu, só no grupo controle da campanha (quem não recebeu mensagem).</p>
     <div class="tbl"><table><thead><tr><th>Modelo</th><th>AUC</th><th>Dos 295 de maior risco, quantos saíram</th><th>Precisão</th><th>Recall</th><th>Lift</th></tr></thead><tbody>
       <tr><td>Chute (dias sem treinar)</td><td>0,504</td><td>28</td><td>9,5%</td><td>8,4%</td><td>0,84</td></tr>
-      <tr><td>Regressão logística</td><td>0,644</td><td>59</td><td>20,0%</td><td>17,7%</td><td>1,77</td></tr>
-      <tr><td>Random Forest</td><td>0,654</td><td>62</td><td>21,0%</td><td>18,6%</td><td>1,86</td></tr>
-      <tr><td><b>XGBoost (escolhido)</b></td><td><b>0,668</b></td><td><b>66</b></td><td><b>22,4%</b></td><td><b>19,8%</b></td><td><b>1,98</b></td></tr>
+      <tr><td>Regressão logística</td><td>0,659</td><td>66</td><td>22,4%</td><td>19,8%</td><td>1,98</td></tr>
+      <tr><td>Random Forest</td><td>0,672</td><td>70</td><td>23,7%</td><td>21,0%</td><td>2,10</td></tr>
+      <tr><td><b>XGBoost (escolhido)</b></td><td><b>0,693</b></td><td><b>67</b></td><td><b>22,7%</b></td><td><b>20,1%</b></td><td><b>2,01</b></td></tr>
     </tbody></table></div>
     <div class="two">
       <div class="card"><h3>Achado 1 · a mensagem acorda quem está parado</h3><ul>
         <li>Sem treinar há <b>mais de 30 dias</b>: saída de <b>7,7% sem mensagem e 30,4% com mensagem</b>. A mensagem lembrou que a pessoa paga, e ela cancelou.</li>
         <li>Ativos (até 7 dias): a mensagem <b>reduziu</b> a saída de 11,1% para 7,9%.</li>
-        <li><b>Regra:</b> parado há mais de 30 dias é "não acordar". Em 30/09 são 741 assinantes; 155 saem da lista dos 10% de maior risco.</li>
+        <li><b>Regra:</b> parado há mais de 30 dias é "não acordar". Em 30/09 são 741 assinantes; 125 saem da lista dos 10% de maior risco.</li>
       </ul></div>
-      <div class="card"><h3>Achado 2 · o modelo envelhece</h3><ul>
-        <li>Acerta muito no treino (AUC 0,85) e menos no teste (0,67).</li>
-        <li>Junho e julho tiveram um choque que não se repetiu: afetados pelo reajuste saíram 17,5% (depois, 8,8%); Android, 17,9% (depois, 11,0%).</li>
+      <div class="card"><h3>Achado 2 · o modelo envelhecia, e o refino atacou isso (D-060)</h3><ul>
+        <li>A primeira versão aprendia só com 31/05: AUC de 0,85 no treino e 0,67 no teste. Junho e julho tiveram o choque do reajuste (17,5% de saída, depois 8,8%).</li>
+        <li><b>Refino:</b> 5 fotos de treino em vez de 1 e sem as variáveis de momento (reajuste e versão do app). AUC de <b>0,668 para 0,693</b> (+0,026; IC 95% de +0,009 a +0,043).</li>
+        <li>Separar mensal e anual e ajustar as árvores não ajudaram além do ruído.</li>
         <li><b>Consequência:</b> retreinar todo mês e medir sempre contra um grupo controle. Vai para o Slide 6.</li>
       </ul></div>
     </div>
-    <div class="biz"><p><b>Por que o nosso AUC (0,67) é menor que o da aula (0,88).</b> O exemplo do professor manteve quem já tinha anunciado a saída (fácil de prever), sorteou treino e teste na mesma data e mediu no teste inteiro. Nós tiramos quem já decidiu sair (D-052), testamos no futuro e no grupo controle. O número é menor, mas é o que vale para decidir em quem agir. <b>Nota para o CRM:</b> 12.503 assinantes de 30/09 pontuados como "risco sem contato"; os 1.500 primeiros, sem os parados, têm nota de 0,195 ou mais, 78% no mensal. Relatório: <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/saidas/modelo_churn.md" target="_blank" rel="noopener">saidas/modelo_churn.md ↗</a></p></div>
+    <div class="biz"><p><b>Por que o nosso AUC é menor que o da aula (0,88).</b> O exemplo do professor manteve quem já tinha anunciado a saída (fácil de prever), sorteou treino e teste na mesma data e mediu no teste inteiro. Nós tiramos quem já decidiu sair (D-052), testamos no futuro e no grupo controle. O número é menor (0,69), mas é o que vale para decidir em quem agir. <b>Nota para o CRM:</b> 12.503 assinantes de 30/09 pontuados como "risco sem contato"; os 1.500 primeiros, sem os parados, têm nota de 0,267 ou mais, 83% no mensal. Nos 10% do topo, os três modelos empatam dentro do ruído; o XGBoost ganha no AUC e no PR-AUC. Relatório: <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/saidas/modelo_churn.md" target="_blank" rel="noopener">saidas/modelo_churn.md ↗</a></p></div>
   </div>
 
   <div class="rx-step">
     <h3>O caminho até 18/12</h3>
     <div class="tbl"><table><thead><tr><th>Etapa</th><th>O que responde</th><th>O que sai</th><th>Situação</th></tr></thead><tbody>
-      <tr><td><b>1 · Modelo de churn</b> (objetivo 4)</td><td>Quem vai desligar a renovação nos próximos 60 dias?</td><td>Feito (D-059): XGBoost, nota para 12.503 assinantes de 30/09; nos 10% de maior risco, o dobro de saídas de um sorteio</td><td><span class="pill done">feito</span></td></tr>
+      <tr><td><b>1 · Modelo de churn</b> (objetivo 4)</td><td>Quem vai desligar a renovação nos próximos 60 dias?</td><td>Feito (D-059 e D-060): XGBoost, nota para 12.503 assinantes de 30/09; nos 10% de maior risco, o dobro de saídas de um sorteio</td><td><span class="pill done">feito</span></td></tr>
       <tr><td><b>2 · Campanha de agosto</b> (objetivo 6)</td><td>Que mensagem reduz a saída, e em quem?</td><td>Feito (D-056): no mensal, desafio e cupom reduzem 6 a 7 pontos; no anual, cupom e conteúdo aumentam a saída (aba <a href="#campanha">Campanha de agosto</a>)</td><td><span class="pill done">feito</span></td></tr>
       <tr><td>3 · Texto com IA (objetivo 5)</td><td>Ler cadastro, posts e chamados melhora o modelo o bastante para pagar o custo?</td><td>Variáveis extraídas por IA, acerto e custo por assinante</td><td><span class="pill todo">a seguir</span></td></tr>
       <tr><td>4 · Regra de contato e ROI (objetivo 7)</td><td>Quem contatar, por qual canal, com qual oferta, e quanto isso rende?</td><td>Plano de intervenção com retorno em reais, dentro dos R$ 40 mil por mês</td><td><span class="pill now">agora</span></td></tr>

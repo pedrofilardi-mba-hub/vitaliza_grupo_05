@@ -1,20 +1,24 @@
-"""Modelo de churn (objetivo 4; decisão D-059).
+r"""Modelo de churn (objetivo 4; decisões D-059 e D-060).
 
 Pergunta: quem vai desligar a renovação ou cancelar pelo site nos próximos 60 dias (rótulo da D-053)?
 Quem já anunciou a saída fica fora (D-052).
 
-1. Validação no tempo: treina na foto de 31/05/2026 (saída até 30/07) e testa na de 31/07/2026 (saída até 29/09),
-   um período que o modelo não viu. Compara regressão logística, Random Forest e XGBoost com um "chute esperto"
+1. Validação no tempo: treina em 5 fotos da base (31/03, 15/04, 30/04, 15/05 e 31/05/2026; janelas de saída até 30/07)
+   e testa na foto de 31/07/2026 (saída até 29/09), um período que o modelo não viu. As fotos extras são montadas
+   por src/dimensoes.py (função montar). Compara regressão logística, Random Forest e XGBoost com um "chute"
    (ordenar por dias sem treinar).
-2. Regra de escolha: quantos desligamentos o modelo pega nos 10% de maior risco (≈ o tamanho do WhatsApp,
-   1.500 por mês), com AUC e PR-AUC ao lado. O teste também é medido só no grupo controle da campanha de 10/08,
-   que não recebeu mensagem.
-3. Modelo final: o vencedor é treinado de novo na foto de 31/07 com as medidas do mapa (D-058), que não existem
-   para 31/05, e pontua os assinantes de 30/09. O ganho do mapa é conferido por validação cruzada em 31/07.
+2. Teste limpo: só o grupo controle da campanha de 10/08, que não recebeu mensagem.
+3. Regra de escolha: quantos desligamentos o modelo pega nos 10% de maior risco (≈ o tamanho do WhatsApp,
+   1.500 por mês). Se a diferença para o primeiro cabe no ruído (o intervalo de 95% por reamostragem inclui zero),
+   é empate, e desempata o PR-AUC, que também olha o topo da lista.
+4. Refino (D-060): compara, no mesmo teste limpo, a versão da D-059 (só a foto de 31/05) com a atual (5 fotos, sem
+   as variáveis de momento), com intervalo por reamostragem.
+5. Modelo final: o vencedor é treinado nas 5 fotos mais a de 31/07, com a marca "recebeu mensagem", e pontua os
+   assinantes de 30/09 como se ninguém tivesse recebido (risco sem contato).
 
 Idade e sexo não entram (LGPD: não são variáveis de decisão).
 Grava saidas/modelo_churn.json e dados/processados/score_2026-09-30.parquet (user_id, score, posicao, top10).
-Uso, da raiz:  .venv\\Scripts\\python.exe src\\modelo_churn.py
+Uso, da raiz:  .venv\Scripts\python.exe src\modelo_churn.py
 """
 import json
 import sys
@@ -27,7 +31,6 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, confusion_matrix, roc_auc_score
-from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from xgboost import XGBClassifier
@@ -37,8 +40,12 @@ RAIZ = Path(__file__).resolve().parents[1]
 PROC = RAIZ / 'dados' / 'processados'
 FORA = ['user_id', 'inicio', 'saida_anunciada', 'saiu_60d', 'idade', 'sexo', 'churn']
 CATEG = ['plano', 'canal_cobranca', 'canal_aquisicao', 'sistema', 'relogio_conectado', 'versao_app', 'nivel']
-MAPA = ['rota_px', 'pct_parque', 'pct_orla', 'pct_avenida', 'alcance', 'concentracao', 'intensidade', 'n_trechos', 'cobertura']
 TOP = 0.10
+# fotos de treino: a cada 15 dias, de 31/03 (os treinos detalhados começam em 01/01/2026 e as variáveis olham 90 dias)
+# até 31/05, cuja janela de 60 dias termina em 30/07, antes do teste (D-060)
+CORTES_TREINO = ['2026-03-31', '2026-04-15', '2026-04-30', '2026-05-15', '2026-05-31']
+# variáveis de momento: explicaram o choque de jun e jul (reajuste) ou mudam com as versões do app, e não se repetem (D-060)
+MOMENTO = ['afetado_reajuste', 'versao_app']
 
 
 def desligamentos():
@@ -54,20 +61,11 @@ def base(data, des=None):
     return b[~b.saida_anunciada].reset_index(drop=True)
 
 
-def com_mapa(b, data):
-    f = pd.read_parquet(PROC / 'features_mapas.parquet')
-    f = f[f.data == data].set_index('user_id')
-    b = b.copy()
-    for v in MAPA:
-        b[v] = b.user_id.map(f[v]).astype(float)
-    b['sem_mapa'] = (b.rota_px.fillna(0) <= 0).astype(int)
-    return b
-
-
-def matriz(*bases):
-    """Mesmas colunas para todas as bases (categorias viram colunas 0/1)."""
+def matriz(*bases, tirar=MOMENTO):
+    """Mesmas colunas para todas as bases (categorias viram colunas 0/1). Por padrão, sem as variáveis de momento (D-060)."""
     tudo = pd.concat(bases, keys=range(len(bases)))
-    X = pd.get_dummies(tudo.drop(columns=[c for c in FORA if c in tudo]), columns=CATEG, dummy_na=True).astype(float)
+    tudo = tudo.drop(columns=[c for c in list(FORA) + list(tirar) if c in tudo])
+    X = pd.get_dummies(tudo, columns=[c for c in CATEG if c in tudo], dummy_na=True).astype(float)
     return [X.xs(i) for i in range(len(bases))]
 
 
@@ -97,82 +95,90 @@ def medir(y, s, top=TOP):
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     des = desligamentos()
-    tr, te = base('2026-05-31', des), base('2026-07-31', des)
+    trs = {c: base(c, des) for c in CORTES_TREINO}
+    tr, te = pd.concat(trs.values(), ignore_index=True), base('2026-07-31', des)
     Xtr, Xte = matriz(tr, te)
     camp = pd.read_parquet(PROC / 'campanha_ago26.parquet').set_index('user_id').grupo
     controle = te.user_id.map(camp).eq('controle').values
+    yc = te.churn.values[controle]
 
-    out = {'treino': {'foto': '31/05/2026', 'n': len(tr), 'taxa': round(float(tr.churn.mean()), 4)},
+    out = {'treino': {'fotos': CORTES_TREINO, 'linhas': len(tr), 'assinantes': int(tr.user_id.nunique()), 'taxa': round(float(tr.churn.mean()), 4)},
            'teste': {'foto': '31/07/2026', 'n': len(te), 'taxa': round(float(te.churn.mean()), 4), 'n_controle': int(controle.sum())},
-           'variaveis': list(Xtr.columns), 'modelos': {}}
+           'fora_do_modelo': FORA[:-1] + MOMENTO, 'variaveis': list(Xtr.columns), 'modelos': {}}
     chute = te.dias_desde_ultimo_treino.fillna(999).values
-    out['modelos']['Chute esperto (dias sem treinar)'] = {'teste': medir(te.churn, chute), 'controle': medir(te.churn[controle], chute[controle])}
+    out['modelos']['Chute esperto (dias sem treinar)'] = {'teste': medir(te.churn, chute), 'controle': medir(yc, chute[controle])}
     notas = {}
     for nome, m in modelos().items():
         m.fit(Xtr, tr.churn)
         s = m.predict_proba(Xte)[:, 1]; notas[nome] = s
-        out['modelos'][nome] = {'teste': medir(te.churn, s), 'controle': medir(te.churn[controle], s[controle]),
+        out['modelos'][nome] = {'teste': medir(te.churn, s), 'controle': medir(yc, s[controle]),
                                 'auc_treino': round(float(roc_auc_score(tr.churn, m.predict_proba(Xtr)[:, 1])), 3)}
-    # o vencedor é escolhido no grupo controle: no resto do teste, a campanha de 10/08 mudou quem saiu
-    vencedor = max(notas, key=lambda n: (out['modelos'][n]['controle']['top10']['pegos'], out['modelos'][n]['controle']['auc']))
+    # o vencedor é escolhido no grupo controle (sem o efeito da campanha de 10/08): captura no topo; diferença dentro
+    # do ruído (IC 95% por reamostragem inclui zero) é empate, e desempata o PR-AUC
+    rng = np.random.RandomState(1); amostras = [rng.randint(0, len(yc), len(yc)) for _ in range(1000)]
+    pegos = lambda yy, ss: medir(yy, ss)['top10']['pegos']  # noqa: E731
+    lider = max(notas, key=lambda n: out['modelos'][n]['controle']['top10']['pegos'])
+    empatados = []
+    for n, s in notas.items():
+        d = [pegos(yc[k], notas[lider][controle][k]) - pegos(yc[k], s[controle][k]) for k in amostras]
+        out['modelos'][n]['dif_top10_para_o_lider'] = {'media': round(float(np.mean(d)), 1), 'ic95': [float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))]}
+        if np.percentile(d, 2.5) <= 0:
+            empatados.append(n)
+    vencedor = max(empatados, key=lambda n: out['modelos'][n]['controle']['pr_auc'])
+    out['vencedor'] = vencedor; out['empate_no_top10'] = empatados
+
+    # refino (D-060) contra a versão da D-059 (só a foto de 31/05, com as variáveis de momento), no mesmo teste limpo
+    t05 = trs['2026-05-31']; A, B = matriz(t05, te, tirar=())
+    antes = modelos()[vencedor].fit(A, t05.churn).predict_proba(B)[:, 1][controle]
+    agora = notas[vencedor][controle]
+    rng = np.random.RandomState(0); dif = []
+    for _ in range(1000):
+        k = rng.randint(0, len(yc), len(yc)); dif.append(roc_auc_score(yc[k], agora[k]) - roc_auc_score(yc[k], antes[k]))
+    out['refino'] = {'antes_D059': medir(yc, antes), 'agora_D060': medir(yc, agora), 'ganho_auc': round(float(np.mean(dif)), 3),
+                     'ic95': [round(float(np.percentile(dif, 2.5)), 3), round(float(np.percentile(dif, 97.5)), 3)],
+                     'melhor_em': round(float(np.mean(np.array(dif) > 0)), 3)}
+
     t = te.assign(grupo=te.user_id.map(camp).fillna('fora'),
                   inativo=pd.cut(te.dias_desde_ultimo_treino.fillna(999), [-1, 7, 30, 10000], labels=['até 7 dias', '8 a 30 dias', 'mais de 30 dias']))
     t = t[t.grupo != 'fora'].assign(recebeu=lambda x: np.where(x.grupo == 'controle', 'controle', 'recebeu mensagem'))
     out['campanha_x_inatividade'] = {f'{a} · {b}': {'n': int(len(g)), 'saida': round(float(g.churn.mean()), 4)}
                                      for (a, b), g in t.groupby(['inativo', 'recebeu'], observed=True)}
-    out['vencedor'] = vencedor
 
     # o que mais pesa no vencedor (importância global)
     m = modelos()[vencedor].fit(Xtr, tr.churn)
     est = m[-1] if hasattr(m, 'steps') else m
-    if hasattr(est, 'feature_importances_'):
-        imp = pd.Series(est.feature_importances_, index=Xtr.columns)
-    else:
-        imp = pd.Series(np.abs(est.coef_[0]), index=Xtr.columns)
-    out['importancia'] = (imp / imp.sum()).sort_values(ascending=False).head(12).round(3).to_dict()
+    imp = pd.Series(est.feature_importances_ if hasattr(est, 'feature_importances_') else np.abs(est.coef_[0]), index=Xtr.columns)
+    out['importancia'] = {k: round(float(v), 3) for k, v in (imp / imp.sum()).sort_values(ascending=False).head(12).items()}
 
-    # modelo final: vencedor + mapa, treinado em 31/07 (o mapa não existe em 31/05); ganho do mapa por validação cruzada
-    te_m, novo = com_mapa(te, '2026-07-31'), com_mapa(base('2026-09-30'), '2026-09-30')
-    X0, Xn = matriz(te_m.drop(columns=MAPA + ['sem_mapa']), novo.drop(columns=MAPA + ['sem_mapa']))
-    X1, Xn1 = matriz(te_m, novo)
-    y = te_m.churn.values; a0, a1, p0, p1 = [], [], [], []
-    for rep in range(2):
-        for i, j in StratifiedKFold(5, shuffle=True, random_state=rep).split(X1, y):
-            s0 = modelos()[vencedor].fit(X0.iloc[i], y[i]).predict_proba(X0.iloc[j])[:, 1]
-            s1 = modelos()[vencedor].fit(X1.iloc[i], y[i]).predict_proba(X1.iloc[j])[:, 1]
-            a0.append(roc_auc_score(y[j], s0)); a1.append(roc_auc_score(y[j], s1))
-            p0.append(medir(y[j], s0)['top10']['pegos']); p1.append(medir(y[j], s1)['top10']['pegos'])
-    d = np.array(a1) - np.array(a0)
-    out['mapa_31_07'] = {'auc_sem_mapa': round(float(np.mean(a0)), 3), 'auc_com_mapa': round(float(np.mean(a1)), 3),
-                         'ganho_auc': round(float(d.mean()), 4), 'positivo_em': f'{int((d > 0).sum())} de {len(d)}',
-                         'pegos_top10_por_dobra': [round(float(np.mean(p0)), 1), round(float(np.mean(p1)), 1)]}
-    usar_mapa = d.mean() > 0
-    Xf, Xs = (X1, Xn1) if usar_mapa else (X0, Xn)
-    # a campanha de 10/08 mudou a saída de quem recebeu mensagem: o modelo aprende essa marca e a nota de 30/09
-    # é dada como se ninguém tivesse recebido (risco sem contato). Conferido no controle: AUC 0,664 contra 0,629 sem a marca.
-    Xf = Xf.assign(recebeu_msg=te.user_id.map(camp).isin(['conteudo', 'cupom', 'desafio']).astype(int).values)
-    Xs = Xs.assign(recebeu_msg=0)
-    final = modelos()[vencedor].fit(Xf, y)
+    # modelo final: as 5 fotos de treino mais a de 31/07, com a marca "recebeu mensagem" (só em 31/07);
+    # a nota de 30/09 é dada como se ninguém tivesse recebido (risco sem contato, D-059)
+    novo = base('2026-09-30')
+    rec = te.user_id.map(camp).isin(['conteudo', 'cupom', 'desafio']).astype(int)
+    tudo = pd.concat([tr.assign(recebeu_msg=0), te.assign(recebeu_msg=rec.values)], ignore_index=True)
+    Xf, Xs = matriz(tudo, novo.assign(recebeu_msg=0))
+    final = modelos()[vencedor].fit(Xf, tudo.churn)
     s = final.predict_proba(Xs)[:, 1]
     sc = pd.DataFrame({'user_id': novo.user_id, 'score': s.round(4)})
     sc['posicao'] = sc.score.rank(ascending=False, method='first').astype(int)
     sc['top10'] = sc.posicao <= int(round(len(sc) * TOP))
     sc.sort_values('posicao').to_parquet(PROC / 'score_2026-09-30.parquet', index=False)
-    out['score_30_09'] = {'n': len(sc), 'com_mapa': bool(usar_mapa), 'top10': int(sc.top10.sum()),
+    parado = novo.dias_desde_ultimo_treino.fillna(999).values > 30
+    out['score_30_09'] = {'n': len(sc), 'linhas_treino_final': len(tudo), 'top10': int(sc.top10.sum()),
                           'nota_corte_top10': round(float(sc[sc.top10].score.min()), 4),
                           'mensal_no_top10': round(float((novo.plano.values[sc.top10.values] == 'mensal').mean()), 3),
-                          'mensal_na_base': round(float((novo.plano == 'mensal').mean()), 3)}
+                          'mensal_na_base': round(float((novo.plano == 'mensal').mean()), 3),
+                          'parados_30d': int(parado.sum()), 'parados_no_top10': int((parado & sc.top10.values).sum())}
 
     (RAIZ / 'saidas' / 'modelo_churn.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     print(f"treino {out['treino']}  teste {out['teste']}")
     for nome, r in out['modelos'].items():
-        t, c = r['teste'], r['controle']
-        print(f"{nome:34s} AUC {t['auc']:.3f} PR {t['pr_auc']:.3f} | top10: {t['top10']['pegos']}/{t['top10']['contatos']} "
-              f"prec {t['top10']['precisao']:.1%} recall {t['top10']['recall']:.1%} lift {t['top10']['lift']:.2f} "
-              f"| controle AUC {c['auc']:.3f} lift {c['top10']['lift']:.2f} | treino AUC {r.get('auc_treino', '-')}")
-    print('vencedor', vencedor, out['modelos'][vencedor]['teste']['matriz'])
-    print('importância', out['importancia'])
-    print('mapa', out['mapa_31_07']); print('score', out['score_30_09'])
+        c = r['controle']
+        print(f"{nome:34s} controle: AUC {c['auc']:.3f} PR {c['pr_auc']:.3f} top10 {c['top10']['pegos']}/{c['top10']['contatos']} "
+              f"prec {c['top10']['precisao']:.1%} recall {c['top10']['recall']:.1%} lift {c['top10']['lift']:.2f} | todos AUC {r['teste']['auc']:.3f} | treino AUC {r.get('auc_treino', '-')}")
+    print('empate no top10:', empatados, {n: out['modelos'][n]['dif_top10_para_o_lider'] for n in notas})
+    print('vencedor', vencedor, out['modelos'][vencedor]['controle']['matriz'])
+    print('refino', {k: (v if not isinstance(v, dict) else {'auc': v['auc'], 'pegos': v['top10']['pegos']}) for k, v in out['refino'].items()})
+    print('importância', out['importancia']); print('score', out['score_30_09'])
 
 
 if __name__ == '__main__':
