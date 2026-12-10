@@ -128,7 +128,7 @@ Há ainda **119 contas criadas depois do corte** e **959 pessoas com duas contas
 
 ### Q-usu-07 · Correção da análise das 42 contas (revê a D-016)
 
-**Em palavras simples:** na avaliação do `assinaturas.csv`, eu disse que as 42 assinaturas que começam antes do cadastro eram de assinantes reais e que o erro estava no cadastro. **Isso estava errado.** As 42 são contas internas de cortesia: canal `interno`, e-mail `@vitaliza.com.br`, nenhum evento. Não havia como confirmar a data de início pelos eventos.
+**Em palavras simples:** na avaliação do `assinaturas.csv`, registramos que as 42 assinaturas que começam antes do cadastro eram de assinantes reais e que o erro estava no cadastro. **Isso estava errado.** As 42 são contas internas de cortesia: canal `interno`, e-mail `@vitaliza.com.br`, nenhum evento. Não havia como confirmar a data de início pelos eventos.
 
 - **Evidência:**
   - As 42 são `cortesia` / `interno`.

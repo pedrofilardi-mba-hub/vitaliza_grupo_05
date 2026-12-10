@@ -57,15 +57,35 @@ Nas próximas vezes, basta ativar o ambiente (a segunda linha do passo 3) e roda
 
 ## No dia a dia
 
-- **Antes de começar:** rode `git pull` para baixar o que os colegas subiram.
-- **Para subir o seu trabalho:**
-  ```
-  git add .
-  git commit -m "o que você fez, em uma frase"
-  git push
-  ```
-- **Trabalhe nos seus próprios arquivos**, por exemplo um notebook por pessoa ou por objetivo. Duas pessoas editando o mesmo notebook geram conflitos difíceis de resolver.
+- **Ninguém grava direto na `main`.** Cada frente de trabalho tem o seu branch (por exemplo, `frente-a-segmentacao`).
+- **Antes de começar:** atualize a `main` (`git pull`) e crie ou atualize o seu branch a partir dela.
+- **Para subir o seu trabalho:** grave no seu branch (`git add`, `git commit`, `git push`) e abra um PR no GitHub. Abra cedo, mesmo incompleto, como rascunho.
+- **Revisão:** cada PR é revisado por outro integrante, que confere os números contra a saída do código e comenta no PR. Ninguém junta o próprio PR.
+- **Decisões:** cada decisão nova no `DECISOES.md` traz a linha `Participantes:` (quem propôs, quem revisou e onde foi decidido: PR ou reunião).
+- **Trabalhe nos seus próprios arquivos.** Duas pessoas editando o mesmo notebook geram conflitos difíceis de resolver.
 - **Chaves de API** (para a IA generativa) vão num arquivo `.env` na raiz do projeto. Ele nunca sobe para o GitHub.
+
+## Índice: o que existe e para que serve
+
+Cada assunto tem um lugar só; os outros documentos apontam para ele.
+
+| Documento | Para que serve |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Regras do projeto e dos dados, para pessoas e para as IAs do grupo |
+| [DECISOES.md](DECISOES.md) | Todas as decisões de método, com contexto, motivo, efeito na contagem e participantes |
+| [docs/painel.html](docs/painel.html) | Painel de análise: raio-x da base, segmentação, personas, churn, campanha, modelo e régua. Gerado por `src/painel_dados.py` a partir de `docs/painel_modelo.html` (edite o modelo, nunca o `painel.html`) |
+| [notebooks/eda_segmentacao.ipynb](notebooks/eda_segmentacao.ipynb) | Notebook de exploração e segmentação, gerado por `src/notebook_eda.py` |
+| [docs/personas.md](docs/personas.md) | As 4 personas |
+| [docs/CONFIGURAR_MAQUINA.md](docs/CONFIGURAR_MAQUINA.md) | Como preparar o computador para rodar o projeto |
+| [entrega/15-11/](entrega/15-11/) | O que foi entregue na parcial (relatório e mini deck). A versão do repositório entregue está marcada como `entrega-parcial-2026-11-07` |
+| `saidas/qualidade/` | Avaliação de qualidade de cada um dos 12 arquivos do data room |
+| [saidas/limpeza_conferencia.md](saidas/limpeza_conferencia.md) | Conferência dos números da limpeza contra o enunciado |
+| [saidas/base_integrada.md](saidas/base_integrada.md) | A base integrada no corte de 30/09/2026 |
+| [saidas/dimensoes_leitura.md](saidas/dimensoes_leitura.md) · [saidas/motivos_leitura.md](saidas/motivos_leitura.md) | O que separa quem sai e por que as pessoas desligam a renovação |
+| [saidas/clusters_cenarios.md](saidas/clusters_cenarios.md) · [saidas/clusters.md](saidas/clusters.md) | Os cenários de K-means testados e os 5 grupos escolhidos |
+| [saidas/campanha_ago26.md](saidas/campanha_ago26.md) | O efeito de cada mensagem da campanha de 10/08 contra o grupo controle |
+| [saidas/features_mapas.md](saidas/features_mapas.md) | As medidas e os grupos dos mapas de calor |
+| [saidas/modelo_churn.md](saidas/modelo_churn.md) | O modelo de churn: teste no tempo, no grupo controle, e a nota de 30/09 |
 
 ## Pastas
 

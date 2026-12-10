@@ -293,34 +293,15 @@ details.deep[open]>summary::before{content:"－"}
 <div class="wrap">
 <header class="start">
   <div class="bib">Grupo <b>05</b> MBA IA e Dados · Inteli · Módulo 2 · Case Vitaliza</div>
-  <h1>Painel do projeto <span>Vitaliza</span></h1>
-  <p class="thesis">Quem vai sair, em quem vale a pena agir, com qual mensagem e quanto isso rende. Este painel mostra onde estamos nessa prova: o que já foi feito, o que decidimos, o que os dados mostram e o que falta até a linha de chegada.</p>
-  <div class="deadlines" id="deadlines"></div>
+  <h1>Painel de análise <span>Vitaliza</span></h1>
+  <p class="thesis">Quem são os assinantes da Vitaliza, em grupos que qualquer área entenda, e o que isso muda para produto, conteúdo e comunicação. Depois, quem tende a sair, em quem vale agir e com qual mensagem. Cada número aponta para o script e a decisão de onde veio.</p>
   <p class="src" id="atualizado"></p>
 </header>
 
 <nav class="jump" aria-label="Seções">
-  <a href="#resumo">Resumo</a><a href="#percurso">Percurso</a><a href="#raiox">Raio-x da base</a><a href="#segprocesso">Segmentação: como escolhemos</a><a href="#segmento">Segmentação escolhida</a><a href="#personas">Personas</a><a href="#pasta">Pasta para envio</a><a href="#campanha">Campanha de agosto</a><a href="#proximo">Próximo passo</a><a href="#reuniao">Para decidir</a><a href="#dados">Churn: quem sai e por quê</a>
-  <a href="#achados">Achados</a><a href="#decisoes">Decisões</a><a href="#qualidade">Qualidade</a><a href="#entregas">Entregas</a><a href="#limites">Limites</a>
+  <a href="#raiox">Raio-x da base</a><a href="#segprocesso">Segmentação: como escolhemos</a><a href="#segmento">Segmentação escolhida</a><a href="#personas">Personas</a><a href="#dados">Churn: quem sai e por quê</a><a href="#campanha">Campanha de agosto</a><a href="#proximo">Modelo e régua de contato</a>
+  <a href="#achados">Achados</a><a href="#decisoes">Decisões</a><a href="#qualidade">Qualidade</a><a href="#limites">Limites</a>
 </nav>
-
-<section id="resumo">
-  <div class="label">Resumo</div>
-  <h2>Entrega de 15/11 feita. Agora: o modelo de churn, rumo a 18/12.</h2>
-  <p class="lead">Limpamos os 12 arquivos do data room com regras registradas, montamos a base no corte de 30/09/2026 e conferimos contra o enunciado e a Aula 2. Depois estudamos o que separa quem sai e por que as pessoas desligam a renovação. Com o K-means, separamos a base em 5 grupos de comportamento (D-054), cada um descrito por perfil, valor e saída. Os grupos viraram 4 personas, com gatilho e ação para cada uma, e a entrega de 15/11 (relatório, notebook, mini deck e painel) foi enviada. O próximo passo é o modelo de churn, a primeira peça da entrega final de 18/12.</p>
-  <div class="splits" id="splits"></div>
-</section>
-
-<section id="percurso">
-  <div class="label">Percurso · status por fase</div>
-  <h2>Do quilômetro zero à linha de chegada</h2>
-  <p class="lead">Cada etapa abre um passo a passo: o que entrou, o que fizemos, o que saiu. Dá para ler em três níveis, do mais simples ao mais técnico.</p>
-  <div class="course-tools">
-    <div class="levels"><span><b>Em uma frase</b> · para qualquer pessoa</span><span><b>Entrou → Fizemos → Saiu</b> · o passo a passo</span><span><b>Detalhe técnico</b> · para quem vai mexer no código</span></div>
-    <button class="btn" id="toggleHow" type="button">Abrir todas as etapas</button>
-  </div>
-  <ol class="course" id="course"></ol>
-</section>
 
 <section id="raiox">
   <div class="label">Raio-x da base de clientes · análise exploratória antes do K-means</div>
@@ -457,7 +438,7 @@ details.deep[open]>summary::before{content:"－"}
     </ol>
     <div class="two">
       <div class="card"><h3>O que levamos para o K-means</h3><ul>
-        <li>Variáveis de contrato, uso, estilo de treino e rede, uma ou duas de cada (<a href="#proximo">detalhes em Próximo passo</a>)</li>
+        <li>Variáveis de contrato, uso, estilo de treino e rede, uma ou duas de cada (<a href="#proximo">detalhes em Modelo e régua de contato</a>)</li>
         <li>Variáveis com cauda longa entram com teto ou em log</li>
         <li>Idade, sexo e objetivo ficam fora do cálculo: descrevem os grupos depois</li>
         <li>Os sinais de saída (queda, dias sem treinar, renovação) ficam para o modelo de churn</li>
@@ -698,37 +679,6 @@ details.deep[open]>summary::before{content:"－"}
   </div>
 </section>
 
-<section id="pasta">
-  <div class="label">Pasta para envio · entrega de 15/11 · semana 5 · enviada</div>
-  <h2>O que vai na pasta do Drive</h2>
-  <p class="lead">A entrega é uma <b>pasta pública no Google Drive</b>, e <b>cada integrante envia o link dela na Adalove</b> (a entrega é individual). Os 6 arquivos já estão reunidos no projeto, na pasta <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/tree/main/entrega/15-11" target="_blank" rel="noopener"><code>entrega/15-11/</code> ↗</a>: falta só carregá-los no Drive.</p>
-  <div class="splits" id="pastaKpis"><div class="split"><div class="v num">6</div><div>arquivos para carregar</div><div class="ref">relatório, deck, notebook, painel, link do GitHub e leia-me</div></div><div class="split"><div class="v num">6<small>/6</small></div><div>já estão na pasta do projeto</div><div class="ref">entrega/15-11/</div></div><div class="split"><div class="v num">15/11</div><div>envio na Adalove</div><div class="ref">revisão final em 14/11</div></div></div>
-
-  <div class="rx-step">
-    <h3>Os arquivos, na ordem da pasta</h3>
-    <div class="tbl"><table><thead><tr><th>Arquivo</th><th>O que é</th><th>Trilha</th><th>Onde pegar</th><th>Situação</th></tr></thead><tbody>
-      <tr><td><code>01_relatorio_segmentacao.pdf</code></td><td>Relatório de segmentação: resumo executivo, base, método, os 5 grupos, as 4 personas, prioridade e limites (7 páginas)</td><td>Negócios</td><td><a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/entrega/15-11/01_relatorio_segmentacao.pdf" target="_blank" rel="noopener">entrega/15-11 ↗</a> · versão editável: <a href="https://claude.ai/artifact/XkkguCSrVKyoa9qFLAEeoX" target="_blank" rel="noopener">documento ↗</a></td><td><span class="pill done">na pasta</span></td></tr>
-      <tr><td><code>02_mini_deck.pptx</code></td><td>Mini deck de 5 slides: capa, como segmentamos, os 5 grupos, as 4 personas e a prioridade</td><td>Tecnologia</td><td><a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/entrega/15-11/02_mini_deck.pptx" target="_blank" rel="noopener">entrega/15-11 ↗</a> · versão online: <a href="https://claude.ai/artifact/ESnS8cpaKvmLt5epXCbqQB" target="_blank" rel="noopener">deck ↗</a></td><td><span class="pill done">na pasta</span></td></tr>
-      <tr><td><code>03_notebook_eda.ipynb</code></td><td>Notebook de EDA executado: 7 gráficos, cada um com o que vamos ver e o que diz para o negócio</td><td>Tecnologia</td><td><a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/entrega/15-11/03_notebook_eda.ipynb" target="_blank" rel="noopener">entrega/15-11 ↗</a></td><td><span class="pill done">na pasta</span></td></tr>
-      <tr><td><code>04_painel_do_projeto.html</code></td><td>Este painel: todo o percurso, o raio-x, a escolha da segmentação, os grupos, as personas e as decisões. Abre em qualquer navegador (os gráficos precisam de internet)</td><td>Apoio</td><td><a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/entrega/15-11/04_painel_do_projeto.html" target="_blank" rel="noopener">entrega/15-11 ↗</a></td><td><span class="pill done">na pasta</span></td></tr>
-      <tr><td><code>05_repositorio_github.url</code></td><td>Atalho para o repositório do grupo no GitHub: código, decisões (DECISOES.md) e relatórios. Abre o site com dois cliques</td><td>Apoio</td><td><a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/entrega/15-11/05_repositorio_github.url" target="_blank" rel="noopener">entrega/15-11 ↗</a> · <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05" target="_blank" rel="noopener">repositório ↗</a></td><td><span class="pill done">na pasta</span></td></tr>
-      <tr><td><code>00_LEIA-ME.md</code></td><td>Índice da pasta: o que é cada arquivo, a ordem de leitura e o link do repositório com o código e as decisões</td><td>Apoio</td><td><a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/entrega/15-11/00_LEIA-ME.md" target="_blank" rel="noopener">entrega/15-11 ↗</a></td><td><span class="pill done">na pasta</span></td></tr>
-    </tbody></table></div>
-    <p class="cap" style="color:var(--muted);font-size:14px">O código, os dados processados e o registro de decisões ficam no GitHub, citado no leia-me: <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05" target="_blank" rel="noopener">github.com/pedrofilardi-mba-hub/vitaliza_grupo_05 ↗</a>. Os dados brutos não vão para a pasta.</p>
-  </div>
-
-  <div class="rx-step">
-    <h3>Passo a passo do envio</h3>
-    <p class="lead"><b>Situação em 07/11:</b> entrega feita. Pasta criada no OneDrive e link enviado na Adalove. O atalho do GitHub (<code>05</code>) foi incluído depois: carregá-lo na mesma pasta (o link da pasta não muda).</p>
-    <ol class="steps">
-      <li><b>Atualizar o projeto.</b> Baixar a pasta <code>entrega/15-11/</code> do GitHub (ou pedir à sua IA: "atualize o projeto Vitaliza com git pull").<span class="eg">Exemplo: a pasta chega com os 6 arquivos, do leia-me ao atalho do GitHub.</span></li>
-      <li><b>Criar a pasta no Drive.</b> Uma pessoa cria a pasta "Vitaliza · Grupo 05 · Entrega 15/11" e carrega os 6 arquivos.<span class="eg">Exemplo: arrastar os arquivos para a pasta, na ordem dos números.</span></li>
-      <li><b>Deixar pública.</b> Compartilhar › Acesso geral › "Qualquer pessoa com o link" como leitor.<span class="eg">Exemplo: abrir o link numa janela anônima para conferir que abre sem login.</span></li>
-      <li><b>Enviar na Adalove.</b> Cada integrante cola o link da pasta na sua entrega, até 15/11.<span class="eg">Exemplo: a entrega é individual; quem não enviar fica sem feedback.</span></li>
-    </ol>
-  </div>
-</section>
-
 <section id="campanha">
   <div class="label">Campanha de agosto · etapa 2 da entrega final · decisão D-056</div>
   <h2>No mensal, toda mensagem segura gente; no anual, o cupom e o conteúdo fazem sair</h2>
@@ -766,13 +716,12 @@ details.deep[open]>summary::before{content:"－"}
 </section>
 
 <section id="proximo">
-  <div class="label">Próximo passo · km 11 · rumo à entrega final de 18/12 · modelo de churn</div>
-  <h2>Modelo de churn pronto: agora a régua de contato, o ROI e o Board Deck</h2>
-  <p class="lead"><b>Onde estamos:</b> a entrega de 15/11 está na pasta e enviada (aba <a href="#pasta">Pasta para envio</a>). <b>A entrega final, em 18/12, vale nota</b> e fecha o sistema de cinco peças do case: dados → extração com IA → previsão de churn → regra de decisão → mensagem gerada por IA. A <a href="#campanha">campanha de agosto</a> já foi medida (D-056). <b>O próximo passo é a previsão</b>, começando pelas variáveis novas (o tema do objetivo lido pela IA e os padrões dos mapas de calor): um modelo que dá a cada assinante uma nota de risco de <b>desligar a renovação nos próximos 60 dias</b> (D-053), para o CRM saber em quem agir.</p>
-  <div class="biz"><p><b>Por que o modelo vem agora.</b> As personas dizem <b>qual mensagem</b> mandar; o modelo diz <b>em quem</b>. Com 14.753 assinantes e só 1.500 WhatsApps por mês, contatar as pessoas erradas desperdiça o canal. Exemplo: entre os 2.026 novatos no 1º ou 2º mês, o modelo separa os que têm risco alto dos que vão ficar de qualquer jeito, e só os primeiros recebem o contato caro.</p></div>
+  <div class="label">Modelo de churn e régua de contato · objetivos 4, 6 e 7</div>
+  <h2>O modelo acha o dobro de cancelamentos de um sorteio; a régua decide em quem agir</h2>
+  <p class="lead">O modelo dá uma nota de risco para os 12.503 assinantes que ainda não anunciaram a saída (D-052). A régua junta essa nota com o efeito de cada mensagem medido no sorteio de agosto (D-056) e com os custos e tetos do enunciado.</p>
 
   <div class="rx-step">
-    <h3>Etapa 1 · variáveis novas: o que já saiu</h3>
+    <h3>Variáveis novas: os mapas de calor (D-057 e D-058)</h3>
     <div class="two">
       <div class="card"><h3>Mapas de calor · feito (D-057 e D-058)</h3><ul>
         <li><b>25.473 mapas lidos por regra de cor</b>, conferidos a olho como a aula pede, com 9 medidas por mapa (volume, % no parque, na orla, em avenida, trechos, cobertura e outras).</li>
@@ -782,16 +731,35 @@ details.deep[open]>summary::before{content:"－"}
         <li><b>No modelo:</b> o mapa melhora o acerto de 0,671 para 0,684 (AUC), em 18 de 20 rodadas. Ganho pequeno, firme e sem custo.</li>
         <li>Relatório: <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/saidas/features_mapas.md" target="_blank" rel="noopener">saidas/features_mapas.md ↗</a></li>
       </ul></div>
-      <div class="card"><h3>Tema do objetivo pelo Claude · aguardando chave de API</h3><ul>
-        <li>A aula pede classificar uma amostra de 200 objetivos com o Claude, mostrar o custo e só então rodar nos 44.694.</li>
-        <li><b>Falta:</b> uma chave de API da Anthropic no arquivo <code>.env</code> do projeto (fora do git) e a biblioteca <code>anthropic</code> no ambiente. Alguém do grupo precisa criar a chave no console da Anthropic.</li>
-        <li>Enquanto isso, o modelo usa o tema por palavras-chave que já temos.</li>
+    </div>
+  </div>
+
+  <div class="rx-step">
+    <h3>Régua de contato e retorno (D-061, complemento às D-064 e D-065)</h3>
+    <p class="lead"><b>Em uma frase:</b> o dinheiro está em não errar o contato, não em gastar mais. Desafio por push e e-mail para os ativos, nenhum cupom e nenhum contato para quem está parado. Custa <b>R$ 718 por onda</b> e preserva de <b>R$ 24 mil a R$ 65 mil</b> de margem.</p>
+    <div class="tbl"><table><thead><tr><th>Segmento (30/09)</th><th>Assinantes</th><th>Ação</th><th>Por quê (sorteio de agosto)</th><th>Ficam a mais (pessimista a base)</th><th>Margem preservada</th></tr></thead><tbody>
+      <tr><td>Mensal ativo, risco médio ou alto</td><td>2.712</td><td>Desafio por push e e-mail; WhatsApp para os 1.500 de maior nota, com 300 de controle</td><td>Saída cai 9,4 pontos (22,0% → 12,6%)</td><td>141 a 255</td><td>R$ 13,2 a 23,9 mil</td></tr>
+      <tr><td>Anual ativo</td><td>5.682</td><td>Desafio; <b>nunca cupom</b></td><td>Desafio −2,8 pontos; cupom +1,6</td><td>51 a 159</td><td>R$ 11,0 a 34,2 mil</td></tr>
+      <tr><td>Mensal ativo, risco baixo</td><td>3.368</td><td>Desafio</td><td>Efeito pequeno (−2,2), mas o contato custa R$ 0,01</td><td>0 a 74</td><td>R$ 0 a 6,9 mil</td></tr>
+      <tr><td>Parado há mais de 30 dias</td><td>741</td><td><b>Não acordar</b></td><td>Qualquer mensagem: saída de 7,7% para ~30%</td><td>evita ~170 saídas</td><td>~R$ 35,7 mil</td></tr>
+    </tbody></table></div>
+    <div class="grid2">
+      <div class="card"><h3>Por que não o cupom</h3><ul>
+        <li>No mensal de maior risco, o cupom segura <b>49 pessoas a mais</b> que o desafio (≈ R$ 4,6 mil), mas o desconto vai para todos que ficam: <b>R$ 86,9 mil</b>, duas vezes o orçamento do mês.</li>
+        <li>No anual, o cupom <b>aumentou</b> a saída.</li>
+        <li>Repetir agosto (cupom para todos) custaria R$ 343 mil de desconto.</li>
+      </ul></div>
+      <div class="card"><h3>WhatsApp, CS e limites</h3><ul>
+        <li><b>WhatsApp:</b> não foi testado em agosto. Paga-se com 0,43 ponto a mais de efeito; vai com grupo controle para medir.</li>
+        <li><b>CS:</b> precisaria de 19 pontos de efeito; só piloto de 100 com controle.</li>
+        <li>O efeito vem de uma campanha só e pode cair ao repetir: use o cenário pessimista no deck. O custo de IA da mensagem ainda será somado.</li>
+        <li>Relatório: <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/saidas/regua_contato.md" target="_blank" rel="noopener">saidas/regua_contato.md ↗</a></li>
       </ul></div>
     </div>
   </div>
 
   <div class="rx-step">
-    <h3>Modelo de churn · feito e refinado (D-059 e D-060)</h3>
+    <h3>Modelo de churn (D-059 e D-060)</h3>
     <p class="lead"><b>Em uma frase:</b> se a Vitaliza mandar WhatsApp para os 10% de maior risco, <b>1 em cada 4,4 contatos</b> vai para quem ia mesmo sair; num sorteio, seria 1 em cada 9. O modelo aprendeu com 5 fotos da base (de 31/03 a 31/05) e foi testado em 31/07, um período que ele não viu, só no grupo controle da campanha (quem não recebeu mensagem).</p>
     <div class="tbl"><table><thead><tr><th>Modelo</th><th>AUC</th><th>Dos 295 de maior risco, quantos saíram</th><th>Precisão</th><th>Recall</th><th>Lift</th></tr></thead><tbody>
       <tr><td>Chute (dias sem treinar)</td><td>0,504</td><td>28</td><td>9,5%</td><td>8,4%</td><td>0,84</td></tr>
@@ -814,143 +782,6 @@ details.deep[open]>summary::before{content:"－"}
     </div>
     <div class="biz"><p><b>Por que o nosso AUC é menor que o da aula (0,88).</b> O exemplo do professor manteve quem já tinha anunciado a saída (fácil de prever), sorteou treino e teste na mesma data e mediu no teste inteiro. Nós tiramos quem já decidiu sair (D-052), testamos no futuro e no grupo controle. O número é menor (0,69), mas é o que vale para decidir em quem agir. <b>Nota para o CRM:</b> 12.503 assinantes de 30/09 pontuados como "risco sem contato"; os 1.500 primeiros, sem os parados, têm nota de 0,267 ou mais, 83% no mensal. Nos 10% do topo, os três modelos empatam dentro do ruído; o XGBoost ganha no AUC e no PR-AUC. Relatório: <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/saidas/modelo_churn.md" target="_blank" rel="noopener">saidas/modelo_churn.md ↗</a></p></div>
   </div>
-
-  <div class="rx-step">
-    <h3>O caminho até 18/12</h3>
-    <div class="tbl"><table><thead><tr><th>Etapa</th><th>O que responde</th><th>O que sai</th><th>Situação</th></tr></thead><tbody>
-      <tr><td><b>1 · Modelo de churn</b> (objetivo 4)</td><td>Quem vai desligar a renovação nos próximos 60 dias?</td><td>Feito (D-059 e D-060): XGBoost, nota para 12.503 assinantes de 30/09; nos 10% de maior risco, o dobro de saídas de um sorteio</td><td><span class="pill done">feito</span></td></tr>
-      <tr><td><b>2 · Campanha de agosto</b> (objetivo 6)</td><td>Que mensagem reduz a saída, e em quem?</td><td>Feito (D-056): no mensal, desafio e cupom reduzem 6 a 7 pontos; no anual, cupom e conteúdo aumentam a saída (aba <a href="#campanha">Campanha de agosto</a>)</td><td><span class="pill done">feito</span></td></tr>
-      <tr><td>3 · Texto com IA (objetivo 5)</td><td>Ler cadastro, posts e chamados melhora o modelo o bastante para pagar o custo?</td><td>Variáveis extraídas por IA, acerto e custo por assinante</td><td><span class="pill todo">a seguir</span></td></tr>
-      <tr><td>4 · Regra de contato e ROI (objetivo 7)</td><td>Quem contatar, por qual canal, com qual oferta, e quanto isso rende?</td><td>Plano de intervenção com retorno em reais, dentro dos R$ 40 mil por mês</td><td><span class="pill now">agora</span></td></tr>
-      <tr><td>5 · App e mensagem (objetivo 8)</td><td>O sistema funciona de ponta a ponta?</td><td>App web: escolhe o assinante, mostra o risco e a IA escreve a mensagem</td><td><span class="pill todo">a seguir</span></td></tr>
-    </tbody></table></div>
-  </div>
-
-  <div class="rx-step">
-    <h3>O que as Aulas 8 e 9 pedem no Board Deck · checklist até 18/12</h3>
-    <p class="lead"><b>O conteúdo do módulo acabou em 08/12.</b> Daqui até 18/12 é produção: a Aula 10 de negócios (15/12) é uma palestra convidada, e a Aula 9 de tecnologia (10/12) é colocar o modelo no ar. A tabela abaixo é o checklist do professor: cada slide está pronto quando cumpre a coluna do meio.</p>
-    <div class="tbl"><table><thead><tr><th>Slide</th><th>Está pronto quando</th><th>O que já temos</th><th>Situação</th></tr></thead><tbody>
-      <tr><td><b>1 · Diagnóstico</b></td><td>Churn de 6,6% ao mês contra 5,6% em 2025, perdas por mês e um número que salta</td><td>Churn mês a mês desde 2025, já calculado no painel</td><td><span class="pill now">montar</span></td></tr>
-      <tr><td><b>2 · Quem cancela</b></td><td>Dois ou três segmentos, escalados para 14.753, com a ressalva "é estimativa" escrita</td><td>Personas (D-054) e os grupos de mapa (D-058)</td><td><span class="pill now">montar</span></td></tr>
-      <tr><td><b>3 · As duas apostas</b></td><td>Caminho A × B comparados em prazo, risco e impacto em reais</td><td>Nada ainda</td><td><span class="pill todo">a fazer</span></td></tr>
-      <tr><td><b>4 · A recomendação</b></td><td>Ponto de corte do modelo, ou um provisório marcado como tal</td><td>Depende do modelo de churn</td><td><span class="pill todo">a fazer</span></td></tr>
-      <tr><td><b>5 · Plano e métricas</b></td><td>Playbook, roteiro da mensagem e ROI dentro dos R$ 40 mil, com grupo controle</td><td>Efeito da campanha de agosto medido (D-056)</td><td><span class="pill todo">a fazer</span></td></tr>
-      <tr><td><b>6 · Riscos</b></td><td>Limites do dado, "não acordar", LGPD e o modelo piorando com o tempo</td><td>Limites já escritos nos relatórios</td><td><span class="pill todo">a fazer</span></td></tr>
-    </tbody></table></div>
-
-    <div class="two">
-      <div class="card"><h3>Os números de referência são os do case original</h3><ul>
-        <li>Na Aula 8 o professor pediu os números da "versão 2" (28 mil assinantes); <b>na Aula 9 voltou atrás</b>. Valem os nossos: <b>14.753 assinantes, churn de 6,6% ao mês em 2026, CAC de R$ 118</b>.</li>
-        <li><b>Usar os números da versão 2 tira nota.</b></li>
-        <li><b>Escala é estimativa:</b> % do segmento × 14.753, dito assim no slide.</li>
-        <li><b>Associação não é causa:</b> "quem usa pouco cancela mais" não prova que mais uso segura o cliente.</li>
-      </ul></div>
-      <div class="card"><h3>O que tira nota no Artefato 2</h3><ul>
-        <li>Uma oferta única para todos os segmentos.</li>
-        <li>ROI sem premissas ou com conversão de 100%.</li>
-        <li>Plano que não conversa com a nota de risco, o app e a mensagem da Tecnologia.</li>
-        <li>Persona tratada como segmento: <b>a campanha dispara pelo dado, não pelo nome da persona</b>.</li>
-      </ul></div>
-    </div>
-
-    <h3 style="margin-top:18px">As peças do Slide 5, o mais pesado</h3>
-    <div class="two">
-      <div class="card"><h3>1 · A escada: esforço proporcional ao valor</h3><ul>
-        <li><b>Push, e-mail, app:</b> cerca de R$ 0,01 por contato. Para quase todos.</li>
-        <li><b>WhatsApp com mensagem da IA:</b> cerca de R$ 0,40. Até 1.500 por mês.</li>
-        <li><b>Atendimento humano (CS):</b> cerca de R$ 18. Até 300 por mês, só para poucos e valiosos.</li>
-        <li><b>Regra:</b> sobe um degrau só quem tem valor e chance de mudar de ideia.</li>
-      </ul></div>
-      <div class="card"><h3>2 · Em quem gastar (tipologia de Siegel)</h3><ul>
-        <li><b>Tratar:</b> quem só fica se receber a ação. É aqui que o dinheiro rende.</li>
-        <li><b>Não gastar:</b> quem fica de qualquer jeito (desconto para ele é custo puro) e quem sai de qualquer jeito.</li>
-        <li><b>Não acordar:</b> quem o contato faz sair. Fica fora da campanha.</li>
-        <li>Exemplo nosso: no plano anual, o cupom aumentou a saída (D-056). O anual é candidato a "não acordar" para cupom.</li>
-      </ul></div>
-      <div class="card"><h3>3 · O playbook: uma linha por segmento</h3><ul>
-        <li>Colunas: segmento, gatilho, degrau e canal, oferta, custo por contato, métrica com grupo controle.</li>
-        <li>Exemplo do professor: <b>novato que não se conectou (≈ 2.375)</b>, nota acima do corte e pouco uso → app, depois WhatsApp → onboarding guiado, sem desconto → R$ 0,01 a R$ 0,40.</li>
-        <li>Dois ou três segmentos bastam, mais a linha "não acordar".</li>
-      </ul></div>
-      <div class="card"><h3>4 · O roteiro da mensagem para a IA (7 campos)</h3><ul>
-        <li>Segmento · objetivo (uma ação, com prazo) · canal e tamanho · tom da marca · dados que a IA pode citar · o que nunca dizer · teste com duas versões, grupo controle e revisão humana.</li>
-        <li><b>Nunca dizer:</b> que a pessoa está "em risco", promessa de resultado, pressão, culpa, saúde.</li>
-      </ul></div>
-    </div>
-
-    <div class="biz"><p><b>O ROI em três contas, com premissas escritas.</b> (1) <b>Valor de um cliente retido:</b> margem de R$ 29,72 por mensalidade (R$ 33,92 líquido − R$ 4,20 de custo de servir) × 3 meses a mais = <b>R$ 89,16</b>. (2) <b>Custo da ação:</b> contatos × custo + descontos dados, inclusive a quem ficaria de qualquer jeito, até R$ 40 mil por mês. (3) <b>Efeito mínimo para se pagar:</b> custo por contato ÷ valor retido. No WhatsApp, a saída precisa cair <b>0,45 ponto</b>; no CS, cerca de 20. Exemplo: nossa campanha de agosto reduziu a saída do mensal em 6 a 7 pontos, bem acima do mínimo do WhatsApp. Nunca 100% de conversão; sempre um cenário pessimista.</p></div>
-
-    <div class="two">
-      <div class="card"><h3>LGPD: seis checagens (vão no Slide 6)</h3><ul>
-        <li><b>Finalidade:</b> reter o assinante é uso compatível? Com qual base legal?</li>
-        <li><b>Dado de saúde é sensível:</b> treino e frequência têm regras mais duras (art. 11).</li>
-        <li><b>Mínimo necessário:</b> a IA recebe só o que o roteiro precisa.</li>
-        <li><b>Decisão automática:</b> se a nota decide a oferta, o cliente pode pedir revisão (art. 20).</li>
-        <li><b>Transparência:</b> saída fácil e nenhuma mensagem que finja ser humana.</li>
-        <li><b>Justiça da oferta:</b> desconto melhor para quem ameaça sair precisa ser defensável.</li>
-      </ul></div>
-      <div class="card"><h3>Tecnologia · Aula 8: Random Forest, XGBoost e rede neural</h3><ul>
-        <li>No exemplo do professor (mesma base de 31/07, sorteio 70/30, 6 variáveis): <b>XGBoost com AUC de 0,883</b>, Random Forest 0,866, rede neural 0,852. Nos 10% de maior risco, cerca de 49% saíram.</li>
-        <li><b>Por que o nosso número é menor (~0,68):</b> o professor manteve quem já tinha anunciado a saída. Exemplo: quem desligou a renovação em julho é facílimo de "prever". Nós tiramos essas pessoas (D-052), porque não adianta mandar mensagem para quem já decidiu. Vale uma frase no Board Deck.</li>
-        <li>Mais desempenho costuma custar explicação: o XGBoost precisa de SHAP; a árvore rasa se lê direto.</li>
-      </ul></div>
-    </div>
-  </div>
-
-  <div class="flow">
-    <div class="in"><h4>1 · Entra</h4><ul><li>As bases de 31/05, 31/07 e 30/09, com as 19 dimensões novas</li><li>O alvo da D-053 e a regra à parte da D-052</li><li>O grupo de cada assinante (D-054), como variável</li></ul></div>
-    <div class="do"><h4>2 · Fazemos</h4><ol><li>Treinar no passado (31/05) e testar num período que o modelo não viu (31/07)</li><li>Comparar regressão logística, árvore e boosting</li><li>Medir o acerto onde o CRM consegue agir</li><li>Explicar o que pesa no risco</li><li>Pontuar a base de 30/09</li></ol></div>
-    <div class="out"><h4>3 · Sai</h4><ul><li><code>src/modelo_churn.py</code> e <code>saidas/modelo_churn.md</code></li><li>Uma nota de risco para cada um dos 12.503 sem saída anunciada</li><li>Uma decisão nova no DECISOES.md</li></ul></div>
-  </div>
-
-  <div class="rx-step" id="kmDecideBox">
-    <h3>O que está pendente decidir</h3>
-    <p class="lead">Três escolhas do modelo, no formato de sempre: o que está em jogo, opções com ✔ e ✖, e a nossa sugestão.</p>
-    <ol class="decide" id="kmDecide"></ol>
-  </div>
-
-  <div class="rx-step">
-    <h3>O passo a passo, explicado</h3>
-    <ol class="steps" id="kmSteps"></ol>
-  </div>
-
-  <div class="rx-step">
-    <h3>O prompt para a IA executar</h3>
-    <p class="lead">Funciona no Claude Code, Codex ou Cursor, com o projeto aberto. Troque o que está entre <code>&lt;&lt; &gt;&gt;</code> pelo que o grupo decidir.</p>
-    <div class="tbl"><table><thead><tr><th>O que preencher</th><th>Onde achar</th><th>Exemplo (sugestão)</th></tr></thead><tbody>
-      <tr><td>Treino e teste</td><td>Decisão 1 acima</td><td>treina em 31/05, testa em 31/07 só no grupo de controle da campanha</td></tr>
-      <tr><td>Modelos</td><td>Decisão 2 acima</td><td>regressão logística, árvore de decisão e LightGBM</td></tr>
-      <tr><td>Como escolher o melhor</td><td>Decisão 3 acima</td><td>quantos desligamentos o modelo pega nos 1.500 de maior risco, com o AUC ao lado</td></tr>
-    </tbody></table></div>
-    <div class="prompt"><div class="ph"><b>Prompt do modelo de churn (copie inteiro)</b><button class="btn copy" type="button">Copiar</button></div><pre id="kmPrompt"></pre></div>
-  </div>
-
-  <div class="two">
-    <div class="card"><h3>Como saber se deu certo</h3><ul>
-      <li><b>O modelo bate o "chute esperto".</b> Ordenar só por plano e tempo de casa já acerta algo; o modelo precisa pegar mais desligamentos nos mesmos 1.500 contatos.</li>
-      <li><b>O acerto se mantém no período de teste.</b> Se o AUC cai muito de 31/05 para 31/07, o modelo decorou o passado.</li>
-      <li><b>Dá para explicar a nota.</b> As variáveis que mais pesam fazem sentido com o raio-x e os motivos (queda do treino, plano, tempo de casa).</li>
-      <li><b>Nenhuma informação do futuro.</b> Tudo o que entra foi medido até a data do corte.</li>
-    </ul></div>
-    <div class="card"><h3>Cuidados</h3><ul>
-      <li><b>Vazamento:</b> nada posterior ao corte entra, nem o status de 01/10 do assinaturas.csv.</li>
-      <li><b>A campanha de 10/08</b> mexeu com a saída de quem recebeu mensagem em 31/07: para testar, usar o grupo de controle.</li>
-      <li><b>Quem já anunciou a saída</b> fica fora do modelo e segue a regra à parte (D-052).</li>
-      <li><b>LGPD:</b> idade e sexo não entram como variável de decisão.</li>
-    </ul></div>
-  </div>
-</section>
-
-<section id="reuniao">
-  <div class="label">Para decidir na reunião do grupo</div>
-  <h2>O que precisa da conversa de hoje</h2>
-  <p class="lead">Cada pergunta explica o que está em jogo, mostra as opções com o lado bom (✔) e o cuidado (✖) de cada uma, e traz a nossa sugestão com o motivo. A opção com borda verde é a sugerida, mas a decisão é do grupo.</p>
-  <ol class="decide" id="decide"></ol>
-  <div class="card" id="decideVazio" hidden><h3>Nenhuma decisão pendente agora</h3><ul>
-    <li><b>Decididas em 07/11:</b> a segmentação (D-054, cenário escolhido), as 4 personas (D-055) e a confirmação, pelo grupo, da regra à parte para quem já desligou a renovação (D-052) e do alvo do modelo (D-053).</li>
-    <li><b>As escolhas do modelo de churn</b> (datas de treino e teste, modelos e métrica) estão em <a href="#proximo">Próximo passo</a>. A escolha da IA generativa volta quando chegar a etapa dela.</li>
-    <li>Todas as decisões, com motivo e efeito na contagem, estão no <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/DECISOES.md" target="_blank" rel="noopener">DECISOES.md ↗</a> e na seção <a href="#decisoes">Decisões</a>.</li>
-  </ul></div>
 </section>
 
 <section id="dados">
@@ -967,7 +798,7 @@ details.deep[open]>summary::before{content:"－"}
     <div class="chart"><h3>Mensais: o canal de pagamento pesa</h3><p class="cap">Saída em 60 dias por canal. Google Play sai mais que App Store.</p><div class="box"><canvas id="cCanal"></canvas></div><p class="src">Fonte: base_corte_2026-05-31 · src/dimensoes.py</p></div>
     <div class="chart wide"><h3>O que separa quem sai (AUC de cada dimensão, sozinha)</h3><p class="cap">0,50 = não separa nada; 1,00 = separa perfeitamente (régua do slide 9 da Aula 2). Em cada grupo, sem quem já anunciou a saída. ★ = dimensão nova, criada por nós.</p><div class="box"><canvas id="cAuc"></canvas></div><p class="src">Fonte: saidas/dimensoes_auc.csv · cortes 31/05 e 31/07</p></div>
     <div class="chart"><h3>Base ativa em 30/09/2026</h3><p class="cap">Plano e canal de pagamento. Igual ao enunciado (57% anual; 36,6% App Store, 33,6% Google Play, 20,3% cartão, 9,5% Pix).</p><div class="box"><canvas id="cBase"></canvas></div><p class="src">Fonte: base_assinantes_corte · src/base_integrada.py</p></div>
-    <div class="chart"><h3>Como limpamos: 53 decisões</h3><p class="cap">Decisões por dimensão de qualidade (Wang & Strong) e por tipo de ação (Aula 2: limpar é decidir).</p><div class="box"><canvas id="cDec"></canvas></div><p class="src">Fonte: DECISOES.md</p></div>
+    <div class="chart"><h3>Como limpamos: decisões por dimensão e por ação</h3><p class="cap">Decisões por dimensão de qualidade (Wang & Strong) e por tipo de ação (Aula 2: limpar é decidir).</p><div class="box"><canvas id="cDec"></canvas></div><p class="src">Fonte: DECISOES.md</p></div>
   </div>
 </section>
 
@@ -1015,16 +846,6 @@ details.deep[open]>summary::before{content:"－"}
   </table></div>
 </section>
 
-<section id="entregas">
-  <div class="label">Entregas</div>
-  <h2>O que o guia pede, e onde estamos</h2>
-  <div class="two">
-    <div class="card"><div class="label">Semana 5 · 15/11 · feedback, sem nota</div><h3>Segmentação e EDA</h3><ul id="e5"></ul></div>
-    <div class="card"><div class="label">Semana 10 · 18/12 · com nota</div><h3>Modelo, app e plano de intervenção</h3><ul id="e10"></ul></div>
-  </div>
-  <p class="lead">Entrega: pasta pública no Google Drive com os arquivos; <b>cada integrante envia o link na Adalove</b> (a entrega é individual).</p>
-</section>
-
 <section id="limites">
   <div class="label">Limites e pendências</div>
   <h2>O que ainda não dá para afirmar</h2>
@@ -1036,17 +857,16 @@ details.deep[open]>summary::before{content:"－"}
       <li>Resumo mensal e detalhe de treinos discordam em 2026 (D-029): usamos o detalhe dos treinos e citamos a diferença como limite.</li>
       <li>Quase metade de quem desliga não mostra sinal claro nos dados.</li>
     </ul></div>
-    <div class="card"><h3>Pendências</h3><ul>
-      <li>Modelo de churn: datas de treino e teste, modelos e métrica de escolha (aba Próximo passo).</li>
-      <li>Notebook de EDA com os gráficos e o mini deck (tecnologia).</li>
-      <li>Relatório de segmentação com cartões de persona, prioridade e limites (negócios).</li>
-            <li>Detalhar a regra à parte (D-052): mensagem, canal e oferta.</li>
+    <div class="card"><h3>O que está em revisão</h3><ul>
+      <li>Quem não treinou nos três meses recebeu a duração mediana de treino (43 minutos) e ficou perto de quem só treina pouco: a Rua no ritmo leve junta quem parou e quem desacelerou.</li>
+      <li>A frequência usa julho a setembro e o % ao ar livre usa janeiro a setembro: janelas diferentes para a mesma pessoa.</li>
+      <li>Os sinais de saída dentro de cada grupo vêm de cruzamentos, alguns com poucas pessoas, e precisam ser confirmados em uma segunda data antes de virar gatilho.</li>
     </ul></div>
   </div>
 </section>
 
 <footer>
-  <p>Código, decisões e relatórios: <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05" target="_blank" rel="noopener">github.com/pedrofilardi-mba-hub/vitaliza_grupo_05</a> · resumo em texto: <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/docs/PROGRESSO.md" target="_blank" rel="noopener">PROGRESSO.md</a></p>
+  <p>Código, decisões e relatórios: <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05" target="_blank" rel="noopener">github.com/pedrofilardi-mba-hub/vitaliza_grupo_05</a> · índice dos documentos no <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05#índice-o-que-existe-e-para-que-serve" target="_blank" rel="noopener">README</a></p>
   <p>Os dados da Vitaliza são fictícios, gerados para o curso. Os números deste painel são agregados e saem de <code>src/painel_dados.py</code>.</p>
 </footer>
 </div>
@@ -1126,6 +946,10 @@ No final, me mostre um resumo: o que foi instalado, onde ficou a pasta do projet
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
+// As seções de gestão (percurso, pasta, pendências, prompts) saíram do painel em 09/12.
+// O código que as preenchia escreve num elemento solto em vez de quebrar a página.
+const _porId = document.getElementById.bind(document);
+document.getElementById = id => _porId(id) || document.createElement('div');
 const D = /*__DADOS__*/{};
 const pc = (v, d = 1) => (v * 100).toFixed(d).replace('.', ',') + '%';
 const nm = v => Number(v).toLocaleString('pt-BR');
@@ -1579,7 +1403,7 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
     li('done', 'Prioridade preliminar: agir já × monitorar (aba Personas e relatório)'),
     li('done', 'Notebook de EDA (notebooks/eda_segmentacao.ipynb) e mini deck de 5 slides'),
     li('done', 'Relatório de segmentação com limitações'),
-    li('done', 'Pasta pública criada (OneDrive) com os 5 arquivos'),
+    li('done', 'Pasta pública criada (Google Drive) com os 5 arquivos'),
     li('done', 'Link da pasta enviado na Adalove'),
   ].join('');
   document.getElementById('e10').innerHTML = [
