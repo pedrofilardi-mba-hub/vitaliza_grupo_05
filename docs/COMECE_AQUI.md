@@ -6,6 +6,7 @@ Este arquivo serve para cada integrante do grupo começar a trabalhar com a vers
 1. Abra a sua IA com acesso ao computador: Claude Code, Codex ou Cursor. Se usar uma IA só de conversa (no navegador), ela vai explicar os passos e você digita os comandos.
 2. Copie o prompt inteiro abaixo e cole na IA.
 3. Responda o que ela perguntar. A primeira pergunta é quem você é.
+4. Quando ela oferecer, aceite a explicação de como chegamos aos grupos e ao modelo de churn: é o coração do trabalho, e todos precisamos saber explicá-lo. Ela também pode rodar o modelo na sua máquina, com explicação na tela.
 
 O plano completo, com a parte de cada um, está em [plano_de_trabalho.md](plano_de_trabalho.md).
 
@@ -58,7 +59,22 @@ Com base no docs/plano_de_trabalho.md, me explique de forma didática:
 PASSO 5 · PREPARAR PARA COMEÇAR
 - Se a minha parte exigir rodar código, confira se o ambiente Python está pronto (a pasta .venv com as bibliotecas do requirements.txt). Se não estiver, me ajude a criar, explicando cada passo.
 - Crie o meu rascunho de trabalho (um branch) a partir da main, com o nome da minha frente (exemplo: frente-a-segmentacao, frente-b-exploracao, frente-c-regua, frente-d-deck, frente-e-modelo).
-- Proponha o primeiro passo concreto da minha parte, pequeno, que eu consiga fazer hoje. Explique o que vamos fazer e espere eu concordar.
+- Proponha o primeiro passo concreto da minha parte, pequeno, que eu consiga fazer hoje. Explique o que vamos fazer e espere eu concordar. (Antes de começar, faça o passo 6.)
+
+PASSO 6 · O CORAÇÃO DO TRABALHO: DA SEGMENTAÇÃO AO MODELO DE CHURN
+Antes de eu começar a minha parte, me pergunte se eu quero entender com mais detalhe como o grupo chegou aos grupos de assinantes e ao modelo que prevê quem vai sair. Explique que esse é o coração do trabalho e que todos precisamos saber explicá-lo na apresentação.
+Se eu disser que sim:
+- Use como base o arquivo docs/do_dado_ao_modelo.md e as decisões que ele cita no DECISOES.md (D-052 a D-055, D-059 e D-060).
+- Explique um passo de cada vez, nesta ordem: limpar os dados; tirar a "foto" da base; segmentar com K-means (o que é, quais variáveis, por que o plano ficou de fora, como escolhemos os 5 grupos e como viraram 4 personas); o que o modelo prevê e quem fica de fora; como testamos de forma honesta (treino no passado, teste no futuro, só no grupo que não recebeu mensagem); os quatro jeitos de ordenar comparados; qual modelo escolhemos e por quê; o refino; e como a nota vira ação.
+- Para cada passo, use uma analogia do dia a dia e um exemplo com um assinante. Depois de cada passo, pare, me pergunte se ficou claro e só siga quando eu disser.
+- Explique AUC, top 10%, lift e matriz de confusão com números do nosso projeto.
+- No fim, me faça 3 perguntas curtas para eu testar o que entendi, por exemplo: "por que tiramos quem já desligou a renovação?" e "por que o teste usa só o grupo controle?".
+
+Depois, me pergunte se eu quero rodar na minha máquina uma execução do modelo, com explicação na tela. Se eu quiser:
+- Confira se o ambiente Python está pronto (a pasta .venv com as bibliotecas do requirements.txt); se não estiver, me ajude a criar.
+- Rode src/exemplo_modelo.py (Windows: .venv\Scripts\python.exe src\exemplo_modelo.py · Mac ou Linux: .venv/bin/python src/exemplo_modelo.py). Leva de 1 a 3 minutos e não grava nada.
+- Enquanto roda, explique o que cada passo impresso na tela quer dizer. No fim, compare os números com a tabela do docs/do_dado_ao_modelo.md e me mostre que batem.
+- Se eu tiver curiosidade, me ajude a fazer um experimento pequeno numa cópia do script (por exemplo, tirar uma variável ou usar só uma foto de treino) e a entender por que o resultado muda. Não grave nada disso no GitHub.
 
 COMO REGISTRAR O MEU TRABALHO (lembre disso ao longo do trabalho)
 - Os commits saem no meu nome. Me ajude a escrever a mensagem de cada commit com as minhas palavras: o que mudou e por quê.
