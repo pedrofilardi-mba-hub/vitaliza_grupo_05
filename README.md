@@ -2,6 +2,8 @@
 
 Trabalho do grupo 05 no Módulo 2 do MBA em IA e Dados para Negócios (Inteli). O case é o da **Vitaliza**, um app de treino por assinatura que está perdendo assinantes. O objetivo é descobrir quem vai sair, em quem vale a pena agir, com qual mensagem e quanto isso rende.
 
+> **Começando agora ou voltando ao projeto?** Abra o [docs/COMECE_AQUI.md](docs/COMECE_AQUI.md): ele tem um prompt para a sua IA baixar a versão atual e explicar a sua parte. O que falta fazer, em que ordem e quem cuida de cada parte está no [docs/plano_de_trabalho.md](docs/plano_de_trabalho.md).
+
 O contexto completo e as regras do projeto estão no [AGENTS.md](AGENTS.md). As decisões do grupo estão no [DECISOES.md](DECISOES.md).
 
 ## Como começar (uma vez só)
