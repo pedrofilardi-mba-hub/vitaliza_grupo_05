@@ -653,8 +653,8 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Impacto: objetivo 4 (modelo mais estável no tempo); D-058 (o grupo de mapa segue para descrever e para o tom da mensagem, mas sai do modelo); Board Deck (Slide 6: retreinar com fotos frequentes é a defesa contra o envelhecimento).
 
 ## D-066: a base tratada vai para o repositório
-- Data: 2026-12-10 · Responsável: Pedro Filardi · Status: proposta (para a reunião do grupo de 10/12)
-- Participantes: proposta de Pedro Filardi; decisão e revisão do PR: a registrar na reunião de 10/12
+- Data: 2026-12-10 · Responsável: Pedro Filardi · Status: aceita
+- Participantes: proposta e decisão de Pedro Filardi, sem PR, para que o grupo tenha os dados antes da reunião de 10/12; a confirmar com o grupo na reunião
 - Dimensão: — (organização do projeto)
 - Contexto: pela D-050, cada integrante precisava instalar o Python e rodar `src/limpeza.py` e `src/base_integrada.py` antes de abrir qualquer dado. Isso atrasa quem vai trabalhar em uma frente nova até 18/12. Faltando poucos dias, a base quase não muda mais, então o custo que motivou a D-050 (cerca de 50 MB a mais no histórico a cada rodada da limpeza) fica pequeno.
 - Decisão:
