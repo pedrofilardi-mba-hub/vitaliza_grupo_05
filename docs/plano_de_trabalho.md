@@ -12,7 +12,7 @@ Este arquivo diz **o que falta fazer, em que ordem e quem cuida de cada parte**.
 |---|---|---|
 | **Repositório** | A pasta do projeto no GitHub, com todo o histórico de mudanças. Cada um tem uma cópia dela no próprio computador | `github.com/pedrofilardi-mba-hub/vitaliza_grupo_05` |
 | **main** | A versão oficial do projeto, a que vale para todos | O que o professor olha |
-| **Branch (ramo)** | Uma cópia de rascunho da versão oficial, onde você trabalha sem mexer no que os outros usam | `frente-a-segmentacao`: o rascunho do Charles |
+| **Branch (ramo)** | Uma cópia de rascunho da versão oficial, onde você trabalha sem mexer no que os outros usam | `frente-a-segmentacao`: o rascunho de quem cuida da segmentação |
 | **Commit** | Um "salvar" com nome e uma frase explicando o que mudou. Fica registrado no seu nome | "Separa quem parou de treinar de quem desacelerou" |
 | **Push** | Mandar os seus commits do computador para o GitHub | Sem push, só você vê o que fez |
 | **Pull** | Baixar do GitHub o que os outros mandaram | Fazer antes de começar a trabalhar |
@@ -65,6 +65,8 @@ Este arquivo diz **o que falta fazer, em que ordem e quem cuida de cada parte**.
 
 Cada atividade tem um dono (quem faz) e um revisor (quem confere antes de entrar na versão oficial). As atividades do mesmo passo podem acontecer ao mesmo tempo.
 
+**Caminho crítico** é a sequência de atividades das quais o Board Deck depende: se uma delas atrasa, a entrega atrasa. São elas: 3.1, 3.3, 3.4, 4.1, 4.2, 4.4, 5.1 e 5.3.
+
 ### Passo 1 · Todos se conectam
 
 | # | Atividade | Dono |
@@ -84,11 +86,11 @@ Cada atividade tem um dono (quem faz) e um revisor (quem confere antes de entrar
 
 | # | Atividade | Dono | Revisor |
 |---|---|---|---|
-| 3.1 | Corrigir a segmentação | Charles | Mario |
-| 3.2 | Levar a exploração da base para o notebook | Mario | Charles |
+| 3.1 | Corrigir a segmentação | Mario | Henrique |
+| 3.2 | Levar a exploração da base para o notebook | Charles | Mario |
 | 3.3 | Juntar as duas réguas numa só e fazer a conta de retorno | Henrique | Pedro |
 | 3.4 | Nota de corte: a partir de qual risco agir | Pedro | Henrique |
-| 3.5 | Estrutura do Board Deck, objetivo do projeto e riscos | Felipe | Henrique |
+| 3.5 | Estrutura do Board Deck, objetivo do projeto e riscos | Felipe | Pedro |
 
 ### Passo 4 · Juntar as partes
 
@@ -96,9 +98,9 @@ Cada atividade tem um dono (quem faz) e um revisor (quem confere antes de entrar
 |---|---|---|---|
 | 4.1 | Caminho A × B, com os números da régua | Henrique | Felipe |
 | 4.2 | Plano de 10 semanas com marcos e métricas | Pedro | Henrique |
-| 4.3 | Roteiro da mensagem escrita pela IA e o custo dela | Pedro | Charles |
-| 4.4 | Personas atualizadas para o Slide 2 | Charles | Felipe |
-| 4.5 | App: escolhe um assinante e mostra o risco, a ação e a mensagem | Pedro | Mario |
+| 4.3 | Roteiro da mensagem escrita pela IA e o custo dela | Pedro | Mario |
+| 4.4 | Personas atualizadas para o Slide 2 | Mario | Felipe |
+| 4.5 | App: escolhe um assinante e mostra o risco, a ação e a mensagem | Pedro | Charles |
 
 ### Passo 5 · Fechar
 
@@ -106,14 +108,14 @@ Cada atividade tem um dono (quem faz) e um revisor (quem confere antes de entrar
 |---|---|---|---|
 | 5.1 | Montar os 6 slides com os números finais | Felipe | todos |
 | 5.2 | Executivo de 1 a 3 páginas | Felipe | Pedro |
-| 5.3 | Conferir cada número do deck contra a fonte | Mario | Felipe |
+| 5.3 | Conferir cada número do deck contra a fonte | Henrique | Felipe |
 | 5.4 | Ensaio da apresentação | todos | — |
 
 ---
 
 ## 4. A parte de cada um, explicada
 
-### Charles · Segmentação (atividades 3.1 e 4.4)
+### Mario · Segmentação (atividades 3.1 e 4.4)
 
 **O problema, com um exemplo.** Imagine duas pessoas: a Ana não abre o app há 3 meses; o Bruno treina 1 vez por semana. Para a Ana, não existe "minutos por treino", porque ela não treinou. O código preencheu esse buraco com a duração típica de todo mundo (43 minutos). Resultado: no cálculo, a Ana parece alguém que treina pouco, igual ao Bruno, e os dois caíram no mesmo grupo ("Rua no ritmo leve"). Mas eles precisam de coisas diferentes: a Ana parou, o Bruno só diminuiu.
 
@@ -128,9 +130,13 @@ Cada atividade tem um dono (quem faz) e um revisor (quem confere antes de entrar
 
 **Onde está o trabalho anterior:** `src/clusters_cenarios.py` (compara cenários), `src/clusters.py` (os 5 grupos), `src/personas.py` e `docs/personas.md` (as personas), `saidas/clusters.md` (o relatório). Decisões D-054 e D-055.
 
-**Pronto quando:** os grupos novos estão em `saidas/clusters.md`, a decisão nova está no `DECISOES.md` com a linha "Participantes", e o Mario revisou.
+**Pronto quando:** os grupos novos estão em `saidas/clusters.md`, a decisão nova está no `DECISOES.md` com a linha "Participantes", e o Henrique revisou.
 
-### Mario · Exploração no notebook (atividades 3.2 e 5.3)
+**Se atrasar:** o Slide 2 usa as personas da versão 1 (`docs/personas.md`) e cita a correção como limite. Por isso vale começar pelos itens 1 e 5, que mais mudam o slide.
+
+### Charles · Exploração no notebook (atividade 3.2)
+
+**Por que importa:** corrige um ponto que os professores cobraram (a exploração incompleta) e entra no notebook, a peça técnica da entrega.
 
 **O problema, com um exemplo.** A segmentação usa 5 variáveis (tempo de casa, treinos por semana, minutos por treino, % ao ar livre e seguidores), mas o notebook só mostra o gráfico de algumas. O % ao ar livre, por exemplo, tem mediana de 75%, mas 1 em cada 4 assinantes fica abaixo de 16%: a base se divide entre quem treina na rua e quem treina em casa. Sem o gráfico, quem lê não vê de onde vêm os grupos.
 
@@ -139,13 +145,13 @@ Cada atividade tem um dono (quem faz) e um revisor (quem confere antes de entrar
 2. Cruzar o perfil com o perfil, em %, antes de cruzar com a saída. Exemplos: plano × modalidade de treino; canal de aquisição × uso do app.
 3. Fechar a D-029: o resumo mensal de uso conta cerca de 70% dos treinos do detalhe. Testar se a diferença são os treinos de relógio (os treinos do app são 70,3% do total).
 4. Explicar por que a base tem 64.829 contas, e não as 64.948 do enunciado.
-5. No fim do trabalho (atividade 5.3), conferir cada número do deck contra o arquivo de onde ele veio.
+5. Revisar o app do Pedro (atividade 4.5): abrir, escolher um assinante e conferir se a nota bate com o arquivo `dados/processados/score_2026-09-30.parquet`.
 
 **Onde está o trabalho anterior:** `notebooks/eda_segmentacao.ipynb` (o notebook), `src/notebook_eda.py` (o script que monta o notebook), `src/raio_x.py` (os gráficos do raio-x), `saidas/qualidade/uso_mensal.md` (a investigação da D-029).
 
-**Pronto quando:** o notebook abre e mostra os gráficos, cada um com o texto antes e depois, e o Charles revisou.
+**Pronto quando:** o notebook abre e mostra os gráficos, cada um com o texto antes e depois, e o Mario revisou.
 
-### Henrique · Régua de contato e retorno (atividades 2.2, 3.3 e 4.1)
+### Henrique · Régua de contato e retorno (atividades 2.2, 3.3, 4.1 e 5.3)
 
 **O problema, com um exemplo.** Existem duas réguas que chegam às mesmas conclusões (desafio sem cupom; WhatsApp e atendimento só com teste), mas com contas diferentes. A sua usa 3 meses de margem para o anual (R$ 51); a do Pedro usa uma renovação (R$ 204). A do Pedro tem a regra "não acordar quem está parado", porque, em agosto, quem estava parado há mais de 30 dias e recebeu mensagem saiu mais (de 8% para 30%). O Slide 5 precisa de uma régua só.
 
@@ -155,6 +161,7 @@ Cada atividade tem um dono (quem faz) e um revisor (quem confere antes de entrar
 3. Fazer a conta de retorno em dois cenários (provável e prudente), com cada premissa dizendo de onde veio.
 4. Comparar dois caminhos para o Slide 3 (exemplo: A, régua barata para muitos, por push e e-mail; B, contato caro para poucos, por WhatsApp e atendimento), em prazo, risco e retorno.
 5. Fechar o seu pedido de revisão antigo (rascunho `regra-contato-retorno`), porque o trabalho já está no novo.
+6. No fim (atividade 5.3), conferir cada número do deck contra o arquivo de onde ele veio.
 
 **Onde está o trabalho anterior:** `saidas/retorno_acao.md` e `src/regra_contato.py` (o seu), `saidas/regua_contato.md` e `src/regua_contato.py` (o do Pedro), decisões D-061 a D-065.
 
