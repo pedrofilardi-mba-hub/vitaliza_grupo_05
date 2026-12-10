@@ -608,3 +608,21 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Alternativas consideradas: os 6 grupos escolhidos a olho (instáveis, ARI 0,56 com k = 6); agrupar pela posição da rota numa grade 16 × 16 (juntava mapas pelo lugar, não pela forma); k = 4 (junta Orla e Avenida, que saem diferente); só `sem_mapa` (perde o ganho acima).
 - Efeito na contagem: 25.473 mapas reprocessados; base do modelo 11.688 = Explorador 4.029 + Rua curta 2.729 + Parque 2.426 + Orla 804 + Avenida 676 + Sem mapa 1.024 (três mapas sem nenhum pixel de rota passaram para Sem mapa). Grupos em dados/processados/grupo_rota_2026-07-31.parquet.
 - Impacto: objetivo 4 (mais variáveis no modelo de churn), objetivo 5 (valor das imagens: pequeno, consistente e sem custo) e mensagem (o grupo dá o tom; Rua curta é alerta para atleta e corredor de rua). Relatório em saidas/features_mapas.md.
+
+## D-059: modelo de churn · XGBoost, testado no tempo e no grupo controle
+- Data: 2026-12-09 · Responsável: Pedro Filardi · Status: aceita
+- Dimensão: — (objetivo 4, previsão de churn)
+- Contexto: faltava o modelo que dá a cada assinante uma nota de risco de desligar a renovação ou cancelar pelo site em 60 dias (rótulo da D-053; quem já anunciou a saída fica fora, D-052). O grupo aprovou as três escolhas: treinar em 31/05 e testar em 31/07; comparar regressão logística, Random Forest e XGBoost; escolher pela captura nos 10% de maior risco, com o AUC ao lado (src/modelo_churn.py).
+- Decisão:
+  1. O vencedor é o XGBoost (300 árvores rasas, profundidade 4, taxa 0,05). Idade e sexo não entram (LGPD).
+  2. A avaliação oficial é no grupo controle da campanha de 10/08 (2.949 assinantes de 31/07, 334 desligamentos), que não recebeu mensagem.
+  3. O modelo final é treinado em 31/07 com as medidas do mapa (D-058) e a marca "recebeu mensagem". A nota de 30/09 é dada como se ninguém tivesse recebido, ou seja, o risco sem contato.
+  4. Quem está sem treinar há mais de 30 dias é "não acordar" na régua de contato (ver Motivo 3).
+- Motivo:
+  1. No controle, o XGBoost tem AUC 0,668 e PR-AUC 0,214. Nos 10% de maior risco (295 pessoas), 66 desligaram: precisão de 22,4%, recall de 19,8%, lift de 1,98 contra 11,3% da base. Isso bate a Random Forest (62; AUC 0,654), a logística (59; AUC 0,644) e o "chute" por dias sem treinar (28; AUC 0,504).
+  2. O modelo perde força de uma janela para a outra: AUC de 0,85 no treino e 0,67 no teste. A janela de 01/06 a 30/07 teve um choque que não se repetiu: saída de 17,5% entre os afetados pelo reajuste (8,8% depois) e de 17,9% no Android (11,0% depois). Validado dentro de 31/07, o AUC sobe para 0,68.
+  3. A campanha acordou quem estava parado. Entre os sem treinar há mais de 30 dias, a saída foi de 7,7% no controle (222) e de 30,4% em quem recebeu mensagem (655): +22,7 pp (IC 95% de cerca de ±5 pp). Entre os ativos (até 7 dias), a mensagem reduziu a saída de 11,1% para 7,9%. Por isso, no teste com todos, o "chute" por inatividade parecia bom (AUC 0,611): ele pegava quem a mensagem fez sair.
+  4. Marcar quem recebeu mensagem e pontuar como "sem contato" deu AUC de 0,664 no controle (validação cruzada em 31/07), contra 0,629 sem a marca e 0,658 treinando só no controle. O mapa acrescenta +0,008 de AUC (positivo em 7 de 10 rodadas).
+- Alternativas consideradas: sorteio 70/30 numa data só, como na aula (não testa no futuro); avaliar no teste inteiro (a campanha distorce: o chute parece melhor que os modelos); escolher pela AUC só (não mede o topo da lista, onde o CRM age); Random Forest (perde para o XGBoost em todas as métricas no controle).
+- Efeito na contagem: treino 11.965 (31/05, 14,8% de saída); teste 11.688 (31/07, 10,8%), dos quais 2.949 no controle (11,3%). Nota para 12.503 assinantes de 30/09 em dados/processados/score_2026-09-30.parquet. Os 10% de maior risco são 1.250 (nota de 0,219 ou mais; 71% mensal contra 49% da base), dos quais 155 estão sem treinar há mais de 30 dias e saem da lista de contato.
+- Impacto: objetivo 4 (modelo e nota prontos); objetivo 7 (régua de contato: o corte e o "não acordar" vêm daqui); Board Deck (Slide 4, ponto de corte; Slide 6, risco de acordar quem está parado e de o modelo envelhecer). Relatório em saidas/modelo_churn.md.

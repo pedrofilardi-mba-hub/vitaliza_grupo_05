@@ -1,0 +1,321 @@
+{
+ "treino": {
+  "foto": "31/05/2026",
+  "n": 11965,
+  "taxa": 0.1482
+ },
+ "teste": {
+  "foto": "31/07/2026",
+  "n": 11688,
+  "taxa": 0.1083,
+  "n_controle": 2949
+ },
+ "variaveis": [
+  "tempo_casa_meses",
+  "inicio_antes_historico",
+  "em_carencia",
+  "dias_ate_renovacao",
+  "renova_em_60d",
+  "afetado_reajuste",
+  "entrou_com_cupom",
+  "cupom_renova_em_60d",
+  "recusas_90d",
+  "recusa_30d",
+  "retentativas",
+  "tem_onboarding",
+  "objetivo_informado",
+  "dias_por_semana_declarado",
+  "treinos_4s",
+  "treinos_4s_anteriores",
+  "variacao_treinos_4s",
+  "queda_forte",
+  "semanas_ativas_8s",
+  "irregularidade_8s",
+  "dias_desde_ultimo_treino",
+  "treinos_primeiros_14d",
+  "gps_falhas_90d",
+  "pct_video_90d",
+  "sessoes_mes",
+  "sessoes_sem_treino_mes",
+  "minutos_3m",
+  "seguindo",
+  "seguidores",
+  "amigos_que_sairam_60d",
+  "algum_amigo_saiu_60d",
+  "seguimentos_reciprocos",
+  "treinou_acompanhado_90d",
+  "parceiro_de_treino_saiu",
+  "posts_90d",
+  "chamado_sem_solucao_em_T",
+  "chamados_90d",
+  "chamado_cobranca_90d",
+  "chamado_tecnico_90d",
+  "reclamou_do_app_90d",
+  "plano_anual",
+  "plano_mensal",
+  "plano_nan",
+  "canal_cobranca_app_store",
+  "canal_cobranca_google_play",
+  "canal_cobranca_web_cartao",
+  "canal_cobranca_web_pix",
+  "canal_cobranca_nan",
+  "canal_aquisicao_google_ads",
+  "canal_aquisicao_indicacao",
+  "canal_aquisicao_influenciador",
+  "canal_aquisicao_meta_ads",
+  "canal_aquisicao_organico",
+  "canal_aquisicao_parceria_corporativa",
+  "canal_aquisicao_nan",
+  "sistema_android",
+  "sistema_ios",
+  "sistema_nan",
+  "relogio_conectado_apple_watch",
+  "relogio_conectado_garmin",
+  "relogio_conectado_nenhum",
+  "relogio_conectado_nan",
+  "versao_app_4.9.8",
+  "versao_app_5.1.0",
+  "versao_app_5.3.0",
+  "versao_app_5.3.2",
+  "versao_app_5.4.0",
+  "versao_app_5.4.1",
+  "versao_app_nan",
+  "nivel_avancado",
+  "nivel_iniciante",
+  "nivel_intermediario",
+  "nivel_nao_informado",
+  "nivel_nan"
+ ],
+ "modelos": {
+  "Chute esperto (dias sem treinar)": {
+   "teste": {
+    "n": 11688,
+    "saidas": 1266,
+    "taxa": 0.1083,
+    "auc": 0.611,
+    "pr_auc": 0.171,
+    "top10": {
+     "contatos": 1169,
+     "pegos": 280,
+     "precisao": 0.2395,
+     "recall": 0.2212,
+     "lift": 2.21
+    },
+    "matriz": {
+     "vp": 280,
+     "fp": 889,
+     "fn": 986,
+     "vn": 9533
+    }
+   },
+   "controle": {
+    "n": 2949,
+    "saidas": 334,
+    "taxa": 0.1133,
+    "auc": 0.504,
+    "pr_auc": 0.113,
+    "top10": {
+     "contatos": 295,
+     "pegos": 28,
+     "precisao": 0.0949,
+     "recall": 0.0838,
+     "lift": 0.84
+    },
+    "matriz": {
+     "vp": 28,
+     "fp": 267,
+     "fn": 306,
+     "vn": 2348
+    }
+   }
+  },
+  "Regressão logística": {
+   "teste": {
+    "n": 11688,
+    "saidas": 1266,
+    "taxa": 0.1083,
+    "auc": 0.6,
+    "pr_auc": 0.151,
+    "top10": {
+     "contatos": 1169,
+     "pegos": 197,
+     "precisao": 0.1685,
+     "recall": 0.1556,
+     "lift": 1.56
+    },
+    "matriz": {
+     "vp": 197,
+     "fp": 972,
+     "fn": 1069,
+     "vn": 9450
+    }
+   },
+   "controle": {
+    "n": 2949,
+    "saidas": 334,
+    "taxa": 0.1133,
+    "auc": 0.644,
+    "pr_auc": 0.183,
+    "top10": {
+     "contatos": 295,
+     "pegos": 59,
+     "precisao": 0.2,
+     "recall": 0.1766,
+     "lift": 1.77
+    },
+    "matriz": {
+     "vp": 59,
+     "fp": 236,
+     "fn": 275,
+     "vn": 2379
+    }
+   },
+   "auc_treino": 0.694
+  },
+  "Random Forest": {
+   "teste": {
+    "n": 11688,
+    "saidas": 1266,
+    "taxa": 0.1083,
+    "auc": 0.611,
+    "pr_auc": 0.161,
+    "top10": {
+     "contatos": 1169,
+     "pegos": 214,
+     "precisao": 0.1831,
+     "recall": 0.169,
+     "lift": 1.69
+    },
+    "matriz": {
+     "vp": 214,
+     "fp": 955,
+     "fn": 1052,
+     "vn": 9467
+    }
+   },
+   "controle": {
+    "n": 2949,
+    "saidas": 334,
+    "taxa": 0.1133,
+    "auc": 0.654,
+    "pr_auc": 0.195,
+    "top10": {
+     "contatos": 295,
+     "pegos": 62,
+     "precisao": 0.2102,
+     "recall": 0.1856,
+     "lift": 1.86
+    },
+    "matriz": {
+     "vp": 62,
+     "fp": 233,
+     "fn": 272,
+     "vn": 2382
+    }
+   },
+   "auc_treino": 0.879
+  },
+  "XGBoost": {
+   "teste": {
+    "n": 11688,
+    "saidas": 1266,
+    "taxa": 0.1083,
+    "auc": 0.619,
+    "pr_auc": 0.183,
+    "top10": {
+     "contatos": 1169,
+     "pegos": 260,
+     "precisao": 0.2224,
+     "recall": 0.2054,
+     "lift": 2.05
+    },
+    "matriz": {
+     "vp": 260,
+     "fp": 909,
+     "fn": 1006,
+     "vn": 9513
+    }
+   },
+   "controle": {
+    "n": 2949,
+    "saidas": 334,
+    "taxa": 0.1133,
+    "auc": 0.668,
+    "pr_auc": 0.214,
+    "top10": {
+     "contatos": 295,
+     "pegos": 66,
+     "precisao": 0.2237,
+     "recall": 0.1976,
+     "lift": 1.98
+    },
+    "matriz": {
+     "vp": 66,
+     "fp": 229,
+     "fn": 268,
+     "vn": 2386
+    }
+   },
+   "auc_treino": 0.848
+  }
+ },
+ "campanha_x_inatividade": {
+  "até 7 dias · controle": {
+   "n": 2355,
+   "saida": 0.1108
+  },
+  "até 7 dias · recebeu mensagem": {
+   "n": 6981,
+   "saida": 0.0792
+  },
+  "8 a 30 dias · controle": {
+   "n": 372,
+   "saida": 0.1505
+  },
+  "8 a 30 dias · recebeu mensagem": {
+   "n": 1049,
+   "saida": 0.1497
+  },
+  "mais de 30 dias · controle": {
+   "n": 222,
+   "saida": 0.0766
+  },
+  "mais de 30 dias · recebeu mensagem": {
+   "n": 655,
+   "saida": 0.3038
+  }
+ },
+ "vencedor": "XGBoost",
+ "importancia": {
+  "plano_anual": 0.06499999761581421,
+  "inicio_antes_historico": 0.0430000014603138,
+  "sistema_ios": 0.035999998450279236,
+  "sistema_android": 0.03200000151991844,
+  "tempo_casa_meses": 0.027000000700354576,
+  "gps_falhas_90d": 0.024000000208616257,
+  "chamado_tecnico_90d": 0.023000000044703484,
+  "queda_forte": 0.02199999988079071,
+  "canal_cobranca_app_store": 0.02199999988079071,
+  "dias_desde_ultimo_treino": 0.020999999716877937,
+  "posts_90d": 0.019999999552965164,
+  "pct_video_90d": 0.01899999938905239
+ },
+ "mapa_31_07": {
+  "auc_sem_mapa": 0.675,
+  "auc_com_mapa": 0.684,
+  "ganho_auc": 0.0083,
+  "positivo_em": "7 de 10",
+  "pegos_top10_por_dobra": [
+   60.4,
+   63.5
+  ]
+ },
+ "score_30_09": {
+  "n": 12503,
+  "com_mapa": true,
+  "top10": 1250,
+  "nota_corte_top10": 0.2189,
+  "mensal_no_top10": 0.714,
+  "mensal_na_base": 0.488
+ }
+}
