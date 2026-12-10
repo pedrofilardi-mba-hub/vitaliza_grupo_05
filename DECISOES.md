@@ -509,7 +509,7 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Efeito na contagem: 643 respostas → 643; 1 coluna nova.
 - Impacto: contagens por comentário (objetivo 5).
 ## D-050: dados/processados fora do repositório
-- Data: 2026-11-03 · Responsável: Pedro Filardi · Status: aceita
+- Data: 2026-11-03 · Responsável: Pedro Filardi · Status: substituída por D-066 (a base tratada passa a ir para o repositório)
 - Dimensão: — (organização do projeto)
 - Contexto: a cópia limpa tem cerca de 50 MB (o maior arquivo, atividades, tem 22 MB) e é recriada por `src/limpeza.py` e `src/base_integrada.py`. Os dados são fictícios, então não há questão de privacidade.
 - Decisão: `dados/processados/` entra no `.gitignore`, como os brutos (D-001). Cada integrante recria a cópia rodando os scripts. As conferências agregadas (`saidas/limpeza_conferencia.md`, `saidas/base_integrada.md`) vão para o repositório.
@@ -651,3 +651,19 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Alternativas consideradas: fotos antes de 31/03 (variáveis de 90 dias incompletas); modelo por plano (ganho no topo dentro do ruído, AUC menor); ajuste de árvores (ganho menor que o de tirar as variáveis de momento); manter o mapa no modelo final (só existe em 31/07; ganho de +0,008, positivo em 7 de 10 rodadas).
 - Efeito na contagem: 4 fotos novas em dados/processados (base_corte_2026-03-31, -04-15, -04-30 e -05-15). Nota nova para os 12.503 assinantes de 30/09: os 10% de maior risco são 1.250 (nota de 0,291 ou mais; 78% mensal), dos quais 125 estão parados há mais de 30 dias e saem da lista de contato. Os 1.500 primeiros sem os parados têm nota de 0,267 ou mais (83% mensal).
 - Impacto: objetivo 4 (modelo mais estável no tempo); D-058 (o grupo de mapa segue para descrever e para o tom da mensagem, mas sai do modelo); Board Deck (Slide 6: retreinar com fotos frequentes é a defesa contra o envelhecimento).
+
+## D-066: a base tratada vai para o repositório
+- Data: 2026-12-10 · Responsável: Pedro Filardi · Status: aceita
+- Participantes: proposta e decisão de Pedro Filardi, sem PR, para que o grupo tenha os dados antes da reunião de 10/12; a confirmar com o grupo na reunião
+- Dimensão: — (organização do projeto)
+- Contexto: pela D-050, cada integrante precisava instalar o Python e rodar `src/limpeza.py` e `src/base_integrada.py` antes de abrir qualquer dado. Isso atrasa quem vai trabalhar em uma frente nova até 18/12. Faltando poucos dias, a base quase não muda mais, então o custo que motivou a D-050 (cerca de 50 MB a mais no histórico a cada rodada da limpeza) fica pequeno.
+- Decisão:
+  1. `dados/processados/` passa a ir para o repositório: 26 arquivos, cerca de 58 MB; o maior, `atividades.parquet`, tem 22 MB (o limite do GitHub é 100 MB por arquivo).
+  2. Entram as tabelas limpas, a base integrada, as fotos da base usadas pelo modelo (31/03, 15/04, 30/04, 15/05, 31/05, 31/07 e 30/09), os grupos, as medidas dos mapas e a nota de risco de 30/09.
+  3. Os dados de `usuarios.parquet` vão inteiros: são todos artificiais, gerados para o curso. Continua valendo a regra do `AGENTS.md`: e-mail e data de nascimento não vão para APIs de IA nem para `saidas/`.
+  4. Fica fora só `regua_2026-09-30.parquet`, que vem de um ramo ainda em revisão.
+  5. A base no repositório só muda por PR, quando uma decisão de limpeza ou de variável mudar, com um colega conferindo os números antes do merge.
+- Motivo: quem baixa o repositório já tem os dados prontos, sem configurar Python para começar.
+- Alternativas consideradas: manter a D-050 (cada um recria a base: lento para quem nunca rodou os scripts); compartilhar um zip pelo Google Drive (fica fora do controle de versão e pode desencontrar do código); Git LFS (exige instalação extra em cada máquina).
+- Efeito na contagem: 0 linhas; só muda o que vai para o GitHub. Os brutos continuam fora (D-001).
+- Impacto: README (passo 4 vira opcional); o repositório cresce cerca de 58 MB.
