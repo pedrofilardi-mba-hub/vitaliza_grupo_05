@@ -99,7 +99,7 @@ Cada atividade tem um dono (quem faz) e um revisor (quem confere antes de entrar
 | 4.1 | Caminho A × B, com os números da régua | Henrique | Felipe |
 | 4.2 | Plano de 10 semanas com marcos e métricas | Pedro | Henrique |
 | 4.3 | Roteiro da mensagem escrita pela IA e o custo dela | Pedro | Mario |
-| 4.4 | Personas atualizadas para o Slide 2 | Mario | Felipe |
+| 4.4 | Personas atualizadas para o Slide 2, com o que cada uma quer (base para o tom da mensagem) | Mario | Felipe |
 | 4.5 | App: escolhe um assinante e mostra o risco, a ação e a mensagem | Pedro | Charles |
 
 ### Passo 5 · Fechar
@@ -157,7 +157,7 @@ Cada atividade tem um dono (quem faz) e um revisor (quem confere antes de entrar
 
 **O que fazer:**
 1. Revisar o rascunho `frente-c-regua`, que já contém o seu trabalho e o complemento do Pedro, e decidir com ele qual premissa de valor usar.
-2. Montar o "playbook": uma tabela com uma linha por segmento (quem, gatilho, canal, oferta, custo, como medir com um grupo que não recebe nada).
+2. Montar o "playbook": uma tabela com uma linha por segmento (quem, gatilho, canal, oferta, custo, como medir com um grupo que não recebe nada) e uma coluna "como a mensagem muda por persona". Exemplo: o desafio é o mesmo, mas para a novata ele fala em criar o hábito e para o atleta, na próxima prova.
 3. Fazer a conta de retorno em dois cenários (provável e prudente), com cada premissa dizendo de onde veio.
 4. Comparar dois caminhos para o Slide 3 (exemplo: A, régua barata para muitos, por push e e-mail; B, contato caro para poucos, por WhatsApp e atendimento), em prazo, risco e retorno.
 5. Fechar o seu pedido de revisão antigo (rascunho `regra-contato-retorno`), porque o trabalho já está no novo.
@@ -189,15 +189,32 @@ Cada atividade tem um dono (quem faz) e um revisor (quem confere antes de entrar
 **O que fazer:**
 1. Escolher a nota de corte com a matriz Valor × Risco (Priorizar, Proteger, Monitorar, Manter e "não acordar") e justificar o critério.
 2. Plano de 10 semanas com marcos e métricas.
-3. Roteiro para a IA escrever a mensagem (7 campos), com exemplos e o custo da IA dentro do orçamento de R$ 40 mil por mês.
-4. App simples: escolhe um assinante e mostra o risco, a ação e a mensagem.
+3. Roteiro para a IA escrever a mensagem (7 campos), com exemplos e o custo da IA dentro do orçamento de R$ 40 mil por mês. O campo "quem é a pessoa" vem da persona; a oferta e o canal vêm da régua.
+4. App simples: escolhe um assinante e mostra, juntas, as três coisas: a nota de risco (modelo), a ação (régua) e a mensagem escrita para a persona dele.
 5. Uma linha por variável do modelo na documentação.
 
 **Onde está o trabalho anterior:** `src/modelo_churn.py`, `saidas/modelo_churn.md`, `dados/processados/score_2026-09-30.parquet` (a nota de cada assinante), decisões D-059 e D-060.
 
 ---
 
-## 5. Regras que valem para todos
+## 5. Como as partes se ligam
+
+Os professores tiram nota de um plano que não liga a nota de risco, a ação e a mensagem, e de quem trata persona como se fosse segmento. Cada parte responde uma pergunta diferente:
+
+| Parte | Pergunta | Exemplo |
+|---|---|---|
+| Nota de risco (modelo) | Quem tem mais chance de sair? | O Bruno tem 31% de risco |
+| Régua (campanha de agosto) | Vale contatar? Por qual canal, com qual oferta? | Mensal ativo de risco alto: desafio por push e e-mail, sem cupom |
+| Persona (segmentação) | Quem é a pessoa e o que diz algo a ela? | O Bruno é "o atleta": treina para provas e some depois que corre a meia |
+
+Juntas, elas viram uma mensagem só. Para dois mensais de risco alto que a régua manda desafiar:
+
+- **Carla, a novata:** "Seu desafio de 6 semanas para criar o hábito: 3 treinos curtos por semana."
+- **Bruno, o atleta:** "Correu a meia? Sua próxima meta está pronta: um plano de 10 semanas para baixar o seu tempo."
+
+**Segmento** é o grupo em que a régua age (plano, atividade, faixa de risco). **Persona** descreve um tipo de pessoa e muda o tom da mensagem, não quem recebe. As personas também apontam ações de produto que seguram gente sem custo de contato (trilha de boas-vindas para o novato, programa novo em vídeo para quem treina em casa, próxima meta para o atleta).
+
+## 6. Regras que valem para todos
 
 1. **Ninguém grava direto na versão oficial (`main`).** Cada um trabalha no seu rascunho (branch).
 2. **Abra o pedido de revisão (PR) cedo**, mesmo incompleto, para o trabalho aparecer ao longo dos dias.
