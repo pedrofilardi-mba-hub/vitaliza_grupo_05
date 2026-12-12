@@ -16,10 +16,12 @@ Vai para o **Slide 4** (marcos), com apoio nos Slides 5 (métricas) e 6 (plano B
 | Ativos de maior nota (nota a partir de 26,7%) | 1.500 (1.241 mensais, 259 anuais) | Desafio por push e e-mail + WhatsApp; 300 sorteados ficam sem WhatsApp |
 | Demais ativos | 10.262 | Desafio por push e e-mail |
 | Sorteados sem contato (10% dos ativos) | cerca de 1.176 | Nada: é a régua de comparação do desafio |
-| Parados há mais de 30 dias | 741 | Nada ("não acordar") |
+| Sem treino há mais de 30 dias ("não acordar") | 741 | Nada |
 | Já desligaram a renovação, ainda pagam | 2.250 | Régua de recuperação (testes de resgate) |
 
 Os 10% sem contato são sorteados entre todos os ativos, inclusive os de maior nota: quem é sorteado não recebe nada, nem WhatsApp.
+
+**Dois grupos parecidos, dois nomes.** "Não acordar" (régua, D-061) é quem está há mais de 30 dias sem treinar: 741 na base do modelo. "Parados" (segmentação, D-070) é quem não treinou nenhuma vez nos 3 meses antes do corte: 737 na base inteira. Os 483 Parados que estão na base do modelo já ficam sem contato na régua; os outros 254 já desligaram a renovação e caem na régua de recuperação.
 
 Quem executa: **CRM** (envios e listas), **Dados** (sorteios, retreino do modelo, medição), **Atendimento** (até 300 contatos por mês), **diretoria** (decisões das semanas 4, 5 e 9).
 
@@ -28,7 +30,7 @@ Quem executa: **CRM** (envios e listas), **Dados** (sorteios, retreino do modelo
 | Semana | Datas | O que acontece | Quem |
 |---|---|---|---|
 | 0 | até 30/10 | Sorteios: 10% dos ativos sem contato; 300 dos 1.500 sem WhatsApp; grupos da régua de recuperação. Listas carregadas no CRM | Dados, CRM |
-| 1 | 02/11 a 08/11 | **Onda 1 começa:** 1º push do desafio de 6 semanas e e-mail para os ativos; WhatsApp para 1.200. **Recuperação:** teste de resgate começa | CRM, Atendimento |
+| 1 | 02/11 a 08/11 | **Onda 1 começa:** 1º push do desafio de 6 semanas e e-mail para os ativos; WhatsApp para 1.200. **Recuperação:** teste de resgate começa, com o sorteio feito em separado para quem treina e para quem está sem treinar | CRM, Atendimento |
 | 2 | 09/11 a 15/11 | 2º push do desafio. Recuperação: segue o teste; entra quem desligou a renovação na semana | CRM |
 | 3 | 16/11 a 22/11 | 3º push. Primeira leitura dos números (só acompanhamento, sem decidir) | CRM, Dados |
 | 4 | 23/11 a 29/11 | **Decisão 1 (recuperação):** fica a oferta de resgate que mais fez religar a renovação, descontado o custo | Diretoria, Dados |
@@ -47,7 +49,7 @@ A métrica principal é **quem desligou a renovação**, a mesma coisa que o mod
 
 | Marco | Pergunta | Métrica | Contra quem |
 |---|---|---|---|
-| Semana 4 | Qual resgate traz de volta quem desligou? | % que religou a renovação antes de expirar, menos o custo da oferta | Grupo da recuperação sem contato |
+| Semana 4 | Qual resgate traz de volta quem desligou? | % que religou a renovação antes de expirar, menos o custo da oferta, olhando à parte quem está sem treinar | Grupo da recuperação sem contato |
 | Semana 5 | O WhatsApp evita saídas além do push e do e-mail? | Diferença de saída entre os 1.200 e os 300 | Os 300 sem WhatsApp |
 | Semana 5 | O modelo continua acertando? | Precisão nos 10% de maior nota | Teste de agosto: 22,7% |
 | Semana 9 | O desafio ainda funciona? | Diferença de saída entre contatados e o grupo sem contato | Os 10% sem contato |
@@ -64,6 +66,7 @@ A métrica principal é **quem desligou a renovação**, a mesma coisa que o mod
 | | ficou no meio | Inconclusivo: segue em dezembro e decide de novo na semana 9 |
 | Recuperação (semana 4) | uma oferta trouxe mais gente de volta que o grupo sem contato, pagando o custo | Ela vira regra para todos que desligarem a renovação |
 | | nenhuma oferta pagou o custo | Fica só o lembrete por push e e-mail, que quase não custa |
+| | entre quem está sem treinar, a mensagem aumentou a saída (como em agosto) | Esse grupo sai da régua de recuperação e não recebe nada |
 | Modelo (semana 5) | a precisão nos 10% de maior nota caiu muito abaixo de 22,7% | Volta ao modelo anterior e investiga antes de usar a nova nota |
 | IA (semana 9) | a mensagem da IA não reduz a saída em relação ao texto fixo | Fica o texto fixo, que é mais barato |
 

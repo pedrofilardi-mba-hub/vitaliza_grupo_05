@@ -12,12 +12,14 @@ Fonte dos números: `saidas/regua_contato.json` (`src/regua_contato.py`).
 | Mensal ativo, risco médio ou alto | 2.712 | Nota nos 30% de maior risco e treinou nos últimos 30 dias | Push e e-mail; os de nota a partir de 26,7% também por WhatsApp (1.241 pessoas) | Desafio de 6 semanas, sem desconto | R$ 523 (R$ 27 + R$ 496) | R$ 12.776 / R$ 23.094 | WhatsApp: 1.200 recebem e 300 sorteados ficam sem |
 | Anual ativo | 5.682 | Treinou nos últimos 30 dias | Push e e-mail; os de nota a partir de 26,7% também por WhatsApp (259 pessoas) | Desafio; nunca cupom nem conteúdo | R$ 161 (R$ 57 + R$ 104) | R$ 9.194 / R$ 28.603 | Grupo sorteado sem contato* |
 | Mensal ativo, risco baixo | 3.368 | Treinou nos últimos 30 dias, fora dos 30% de maior risco | Push e e-mail | Desafio, sem desconto | R$ 34 | R$ 0 / R$ 6.703 | Grupo sorteado sem contato* |
-| Parado há mais de 30 dias | 741 | Mais de 30 dias sem treinar | Nenhum | Nenhuma: **não acordar** | R$ 0 | Fora do total (evita cerca de 170 saídas) | Acompanhar a saída deles contra a de agosto |
+| Sem treino há mais de 30 dias ("não acordar") | 741 | Mais de 30 dias sem treinar | Nenhum | Nenhuma: **não acordar** | R$ 0 | Fora do total (evita cerca de 170 saídas) | Acompanhar a saída deles contra a de agosto |
 | Já desligou a renovação | 2.250 | Renovação desligada ou cancelamento pelo site | A definir | A definir (regra à parte, D-052) | Fora da conta | Fora da conta | Precisa de teste próprio antes de entrar no retorno |
 
 **Quem recebe WhatsApp (D-069, nota de corte):** os 1.500 ativos de maior nota de risco, mensais ou anuais (nota a partir de 26,7% na base de 30/09): 1.241 mensais e 259 anuais. Custo de R$ 480 por mês: dos 1.500, 300 sorteados ficam sem WhatsApp para medir o efeito (R$ 600 se todos recebessem). Os anuais entram porque o desafio também reduz a saída deles (34% na campanha) e manter um anual vale o dobro (cerca de R$ 171 contra R$ 86). Para o anual, a mensagem é sempre o desafio: cupom e conteúdo aumentaram a saída em agosto. 1.200 recebem e 300 sorteados ficam sem, para medir o efeito.
 
 \* **Proposta, ainda a decidir:** a D-061 só prevê controle no WhatsApp e no piloto de atendimento. Para medir o desafio de novo, falta sortear uma parte (por exemplo, 10%) que não recebe nada.
+
+**Não confundir com os "Parados" da segmentação (D-070):** lá são os 737 sem nenhum treino em 3 meses; os 483 deles que estão na base do modelo estão todos dentro dos 741 acima.
 
 Atendimento (CS): só um piloto de 100, com grupo controle. Precisaria somar cerca de 20 pontos de efeito para pagar os R$ 18 por contato.
 
