@@ -667,3 +667,22 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Alternativas consideradas: manter a D-050 (cada um recria a base: lento para quem nunca rodou os scripts); compartilhar um zip pelo Google Drive (fica fora do controle de versão e pode desencontrar do código); Git LFS (exige instalação extra em cada máquina).
 - Efeito na contagem: 0 linhas; só muda o que vai para o GitHub. Os brutos continuam fora (D-001).
 - Impacto: README (passo 4 vira opcional); o repositório cresce cerca de 58 MB.
+
+## D-068: nota de corte · WhatsApp para os 1.500 ativos de maior nota (nota a partir de 26,7%)
+- Data: 2026-12-12 · Responsável: Pedro Filardi · Status: proposta (revisão do Henrique pendente, atividade 3.4)
+- Participantes: proposta Pedro Filardi, preparada com o Claude · revisão Henrique Barbosa (pendente) · decidida em: pendente
+- Dimensão: — (regra de decisão, objetivo 7)
+- Contexto: push e e-mail custam R$ 0,01 e vão para todos os ativos com o desafio (D-061). O WhatsApp custa R$ 0,40 e tem teto de 1.500 por mês; o CS custa R$ 18 e tem teto de 300. Faltava dizer a partir de qual nota de risco o contato que custa compensa.
+- Decisão proposta:
+  1. **WhatsApp para os 1.500 ativos de maior nota** do modelo (D-059, D-060), o que dá nota a partir de 26,7% na base de 30/09. Sempre junto com o desafio por push e e-mail e com grupo controle (1.200 recebem, 300 não).
+  2. **Parados há mais de 30 dias: nenhum contato** (zona "não acordar", D-056 e D-061).
+  3. **CS: só piloto com grupo controle**, não regra: no cenário pessimista nenhum ativo paga os R$ 18.
+  4. Matriz Valor × Risco de 30/09, com risco alto = nota a partir do corte e valor alto = valor preservado acima da mediana dos ativos (R$ 90,5; critério de valor presente, com a saída efetiva da D-067): Priorizar 259 (anuais de nota alta), Monitorar 1.241 (mensais de nota alta), Proteger 5.423, Manter 4.839, Não acordar 741.
+- Motivo (`src/nota_corte.py`, `saidas/nota_corte.md`):
+  1. Ganho de um WhatsApp = nota × redução relativa da saída × valor preservado − R$ 0,40. A redução vem do desafio na campanha de 10/08, só ativos: mensal 35,6% (pessimista 22,4%), anual 34,3% (pessimista 15,5%). Ela é maior no risco alto (40,9%) que no baixo (27,4%): quem tem nota alta responde mais, sem sinal de "cachorro dormindo" entre os ativos.
+  2. Mesmo no pior cenário o WhatsApp se paga a partir de nota de cerca de 2%. Por isso Maximin, Laplace e Maximax escolhem o mesmo corte: o teto de 1.500. Lucro estimado por mês com 1.500 WhatsApps: R$ 10,7 mil (pessimista), R$ 18,8 mil (central), R$ 27,0 mil (otimista).
+  3. No teste em 31/07 (período que o modelo não viu), os 10% de maior nota têm precisão de 21,1%, recall de 19,5% e lift de 1,95; os 15%, perto do corte, precisão de 20,2% e recall de 28,0%.
+- Alternativas consideradas: corte por percentil fixo (top 10% ou 30%, como nas faixas da D-061), sem ligação com custo e valor; ordenar pelo ganho esperado em vez da nota (daria mais anuais, mas mistura o critério de risco com o de valor, que a matriz já separa); passar do teto (mais lucro, mas fora da capacidade do canal).
+- Efeito na contagem: nenhuma linha muda. Base de 30/09: 12.503 assinantes, 11.762 ativos, 1.500 com WhatsApp.
+- Limites: o efeito do WhatsApp é suposto igual ao do desafio por push e e-mail, até o teste com grupo controle medir; a nota mede a chance de desligar, não a de ser convencido.
+- Impacto: régua única (3.3, D-061), plano de 10 semanas (4.2), app (4.5), Slides 4 e 5.

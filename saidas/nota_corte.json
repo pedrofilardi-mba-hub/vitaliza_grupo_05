@@ -1,0 +1,288 @@
+{
+ "teste_31_07": {
+  "n": 11688,
+  "taxa": 0.1083,
+  "curva": [
+   {
+    "top": 0.05,
+    "n": 585,
+    "nota_minima": 0.3676,
+    "precisao": 0.241,
+    "recall": 0.1114,
+    "lift": 2.23
+   },
+   {
+    "top": 0.1,
+    "n": 1169,
+    "nota_minima": 0.3011,
+    "precisao": 0.2113,
+    "recall": 0.1951,
+    "lift": 1.95
+   },
+   {
+    "top": 0.15,
+    "n": 1754,
+    "nota_minima": 0.2595,
+    "precisao": 0.2018,
+    "recall": 0.2796,
+    "lift": 1.86
+   },
+   {
+    "top": 0.2,
+    "n": 2338,
+    "nota_minima": 0.2298,
+    "precisao": 0.1908,
+    "recall": 0.3523,
+    "lift": 1.76
+   },
+   {
+    "top": 0.3,
+    "n": 3507,
+    "nota_minima": 0.1829,
+    "precisao": 0.1808,
+    "recall": 0.5008,
+    "lift": 1.67
+   },
+   {
+    "top": 0.4,
+    "n": 4676,
+    "nota_minima": 0.1497,
+    "precisao": 0.1617,
+    "recall": 0.5972,
+    "lift": 1.49
+   },
+   {
+    "top": 0.5,
+    "n": 5844,
+    "nota_minima": 0.1243,
+    "precisao": 0.1468,
+    "recall": 0.6777,
+    "lift": 1.36
+   },
+   {
+    "top": 0.7,
+    "n": 8182,
+    "nota_minima": 0.0852,
+    "precisao": 0.1256,
+    "recall": 0.812,
+    "lift": 1.16
+   },
+   {
+    "top": 1.0,
+    "n": 11688,
+    "nota_minima": 0.0034,
+    "precisao": 0.1083,
+    "recall": 1.0,
+    "lift": 1.0
+   }
+  ]
+ },
+ "efeito_desafio": {
+  "mensal": {
+   "controle": 0.15,
+   "desafio": 0.0966,
+   "n_controle": 1367,
+   "n_desafio": 1377,
+   "central": 0.356,
+   "pessimista": 0.224,
+   "otimista": 0.488
+  },
+  "anual": {
+   "controle": 0.0824,
+   "desafio": 0.0541,
+   "n_controle": 1360,
+   "n_desafio": 1331,
+   "central": 0.343,
+   "pessimista": 0.155,
+   "otimista": 0.531
+  },
+  "risco alto (top 30%)": {
+   "controle": 0.2032,
+   "desafio": 0.1201,
+   "n_controle": 817,
+   "n_desafio": 791,
+   "central": 0.409,
+   "pessimista": 0.272,
+   "otimista": 0.546
+  },
+  "risco baixo (70% de baixo)": {
+   "controle": 0.0791,
+   "desafio": 0.0574,
+   "n_controle": 1910,
+   "n_desafio": 1917,
+   "central": 0.274,
+   "pessimista": 0.102,
+   "otimista": 0.446
+  }
+ },
+ "valor_mediano_ativos": 102.41,
+ "equilibrio_whatsapp": {
+  "mensal": {
+   "pessimista": 0.0197,
+   "central": 0.0124,
+   "otimista": 0.0091
+  },
+  "anual": {
+   "pessimista": 0.0144,
+   "central": 0.0065,
+   "otimista": 0.0042
+  }
+ },
+ "whatsapp": [
+  {
+   "contatos_whatsapp": 250,
+   "nota_minima": 0.4157,
+   "pct_mensal": 0.904,
+   "lucro_pessimista": 2419.38,
+   "lucro_central": 4097.58,
+   "lucro_otimista": 5775.79,
+   "laplace": 4097.58
+  },
+  {
+   "contatos_whatsapp": 500,
+   "nota_minima": 0.3625,
+   "pct_mensal": 0.876,
+   "lucro_pessimista": 4398.85,
+   "lucro_central": 7560.93,
+   "lucro_otimista": 10723.02,
+   "laplace": 7560.93
+  },
+  {
+   "contatos_whatsapp": 750,
+   "nota_minima": 0.3271,
+   "pct_mensal": 0.86,
+   "lucro_pessimista": 6163.8,
+   "lucro_central": 10687.38,
+   "lucro_otimista": 15210.95,
+   "laplace": 10687.38
+  },
+  {
+   "contatos_whatsapp": 1000,
+   "nota_minima": 0.3017,
+   "pct_mensal": 0.847,
+   "lucro_pessimista": 7786.71,
+   "lucro_central": 13592.64,
+   "lucro_otimista": 19398.57,
+   "laplace": 13592.64
+  },
+  {
+   "contatos_whatsapp": 1250,
+   "nota_minima": 0.2834,
+   "pct_mensal": 0.842,
+   "lucro_pessimista": 9268.67,
+   "lucro_central": 16238.21,
+   "lucro_otimista": 23207.76,
+   "laplace": 16238.21
+  },
+  {
+   "contatos_whatsapp": 1500,
+   "nota_minima": 0.2673,
+   "pct_mensal": 0.827,
+   "lucro_pessimista": 10686.75,
+   "lucro_central": 18843.95,
+   "lucro_otimista": 27001.15,
+   "laplace": 18843.95
+  },
+  {
+   "contatos_whatsapp": 2000,
+   "nota_minima": 0.24,
+   "pct_mensal": 0.802,
+   "lucro_pessimista": 13304.02,
+   "lucro_central": 23719.18,
+   "lucro_otimista": 34134.33,
+   "laplace": 23719.18
+  },
+  {
+   "contatos_whatsapp": 3000,
+   "nota_minima": 0.1992,
+   "pct_mensal": 0.771,
+   "lucro_pessimista": 17834.37,
+   "lucro_central": 32265.41,
+   "lucro_otimista": 46696.44,
+   "laplace": 32265.41
+  }
+ ],
+ "escolha": {
+  "maximin": {
+   "contatos_whatsapp": 1500,
+   "nota_minima": 0.2673,
+   "pct_mensal": 0.827,
+   "lucro_pessimista": 10686.75,
+   "lucro_central": 18843.95,
+   "lucro_otimista": 27001.15,
+   "laplace": 18843.95
+  },
+  "laplace": {
+   "contatos_whatsapp": 1500,
+   "nota_minima": 0.2673,
+   "pct_mensal": 0.827,
+   "lucro_pessimista": 10686.75,
+   "lucro_central": 18843.95,
+   "lucro_otimista": 27001.15,
+   "laplace": 18843.95
+  },
+  "maximax": {
+   "contatos_whatsapp": 1500,
+   "nota_minima": 0.2673,
+   "pct_mensal": 0.827,
+   "lucro_pessimista": 10686.75,
+   "lucro_central": 18843.95,
+   "lucro_otimista": 27001.15,
+   "laplace": 18843.95
+  }
+ },
+ "nota_corte": 0.2673,
+ "cs_com_ganho_positivo": {
+  "pessimista": 0,
+  "central": 235,
+  "otimista": 1042
+ },
+ "matriz_30_09": [
+  {
+   "quadrante": "Priorizar",
+   "n": 259,
+   "pct_base": 0.021,
+   "nota_media": 0.332,
+   "valor_medio": 181.61,
+   "pct_mensal": 0.0,
+   "acao": "WhatsApp + desafio por push e e-mail"
+  },
+  {
+   "quadrante": "Monitorar",
+   "n": 1241,
+   "pct_base": 0.099,
+   "nota_media": 0.353,
+   "valor_medio": 90.51,
+   "pct_mensal": 1.0,
+   "acao": "WhatsApp + desafio por push e e-mail"
+  },
+  {
+   "quadrante": "Proteger",
+   "n": 5423,
+   "pct_base": 0.434,
+   "nota_media": 0.101,
+   "valor_medio": 179.7,
+   "pct_mensal": 0.0,
+   "acao": "desafio por push e e-mail"
+  },
+  {
+   "quadrante": "Manter",
+   "n": 4839,
+   "pct_base": 0.387,
+   "nota_media": 0.149,
+   "valor_medio": 90.53,
+   "pct_mensal": 1.0,
+   "acao": "desafio por push e e-mail"
+  },
+  {
+   "quadrante": "Não acordar",
+   "n": 741,
+   "pct_base": 0.059,
+   "nota_media": 0.124,
+   "valor_medio": 177.51,
+   "pct_mensal": 0.036,
+   "acao": "nenhum contato"
+  }
+ ],
+ "n_30_09": 12503
+}
