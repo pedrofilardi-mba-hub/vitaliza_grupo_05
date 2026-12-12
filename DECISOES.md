@@ -759,7 +759,7 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 
 ## D-067: quanto vale um desligamento evitado · usar a saída efetiva no fim do período pago
 - Data: 2026-12-12 · Responsável: Henrique Barbosa · Status: aceita
-- Participantes: proposta Henrique Barbosa, preparada com o Claude · revisão Pedro Filardi (aprovada) · decidida em: 12/12/2026, fora de PR (aprovação informada por Henrique Barbosa)
+- Participantes: proposta Henrique Barbosa, preparada com o Claude · revisão e aprovação Pedro Filardi · decidida em: 2026-12-12 (Henrique e Pedro)
 - Dimensão: — (retorno, objetivo 7)
 - Contexto: as duas réguas medem o efeito da mensagem no desligamento da renovação (D-053) e convertem isso em dinheiro de jeitos diferentes. A D-065 multiplica pela chance de sair em 60 dias (99% no mensal e 20,8% no anual, D-052). A D-061 conta o valor inteiro de cada desligamento evitado. No anual, a maior parte das saídas acontece depois dos 60 dias, só na data de renovar.
 - Decisão:
@@ -772,5 +772,6 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Alternativas consideradas: conversão em 60 dias (D-065), que ignora as saídas anuais posteriores; 100% (D-061), que ignora quem religa ou renova.
 - Efeito na contagem: nenhuma linha muda. Evitar um desligamento anual (loja) passa a valer cerca de R$ 171 (83,6% × R$ 204,52). Aproximação sobre os totais da D-061, sem rodar de novo o script: lucro por onda de cerca de R$ 21 mil a R$ 58 mil, contra R$ 23,5 mil a R$ 64,3 mil. A D-064 e a D-065 precisam ser recalculadas.
 - Limites: a taxa vale para todos os que desligaram; não se sabe se quem a mensagem convence se comporta igual. A campanha mediu 51 a 60 dias, e a pessoa pode desligar mais tarde, antes de renovar. A renovação preservada só é cobrada meses depois.
-- Régua do Henrique recalculada com esta decisão (`saidas/retorno_acao.md`): ganho líquido por rodada de R$ 46.799 no central e R$ 13.740 no prudente (antes, R$ 32.799 e R$ 14.068), com cerca de 406 retidos até o fim do período pago. Quem recebe cada mensagem no central não mudou. No prudente, mandar desafio para todos passa de R$ 9.004 para −R$ 22.878.
+- Aplicação (2026-12-12): src/regua_contato.py (D-061) rodado de novo com a conversão: lucro por onda de R$ 21.252 a R$ 57.683 (antes R$ 23,5 mil a R$ 64,3 mil). src/regra_contato.py (D-064, D-065) já usa 83,6% e 96,7%, mas não roda até src/uplift.py ser adaptado ao modelo_churn atual (a função base_do_corte mudou de nome); os números da D-064 e da D-065 ficam para a régua única.
+- Régua do Henrique recalculada em seguida, com o `campanha_resultados.parquet` de 01/12 já existente (sem rodar `src/uplift.py`) e com o anual valendo uma renovação (`saidas/retorno_acao.md`): ganho líquido por rodada de R$ 46.799 no central e R$ 13.740 no prudente (antes, R$ 32.799 e R$ 14.068), com cerca de 406 retidos até o fim do período pago. Quem recebe cada mensagem no central não mudou. No prudente, mandar desafio para todos passa de R$ 9.004 para −R$ 22.878.
 - Impacto: D-061, D-064, D-065; `src/regua_contato.py`, `src/regra_contato.py`; Slide 5.
