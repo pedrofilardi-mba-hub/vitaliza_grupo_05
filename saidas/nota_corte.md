@@ -4,31 +4,31 @@ Código: `src/nota_corte.py` · números: `saidas/nota_corte.json` · decisão: 
 
 ## Em uma frase
 
-**O WhatsApp vai para os 1.500 ativos de maior nota (nota a partir de 26,7%).** Push e e-mail com o desafio vão para todos os ativos, porque custam quase nada; quem está parado há mais de 30 dias não recebe nada.
+**O WhatsApp vai, como teste, para os 1.500 ativos de maior nota (nota a partir de 26,7%).** Push e e-mail com o desafio vão para todos os ativos, porque custam quase nada; quem está parado há mais de 30 dias não recebe nada. O WhatsApp custa R$ 600 por mês, e o ganho extra dele ainda não foi medido.
 
 ## Por que uma nota de corte
 
-O push e o e-mail custam R$ 0,01: vale mandar para todos os ativos. O WhatsApp custa R$ 0,40 e tem teto de 1.500 por mês. Mandar WhatsApp para quem ia ficar de qualquer jeito é dinheiro jogado fora. A nota de corte separa quem tem risco suficiente para pagar o contato.
+O push e o e-mail custam R$ 0,01: vale mandar para todos os ativos. O WhatsApp custa R$ 0,40 e tem teto de 1.500 por mês. Se for para gastar com alguém, que seja com quem tem mais chance de sair. A nota de corte é a nota do 1.500º ativo.
 
-## 1. O que o modelo acerta em cada corte (teste em 31/07, período que o modelo não viu)
+## 1. O que o modelo acerta em cada corte (teste em 31/07, só no grupo controle)
 
-Base de 11.688 assinantes, 10,8% desligaram a renovação em 60 dias.
+Grupo controle da campanha de 10/08 (quem não recebeu mensagem, como na D-060): 2.949 assinantes, 11,3% desligaram a renovação em 60 dias.
 
 | Corte (maiores notas) | Pessoas | Nota mínima | Precisão | Recall | Lift |
 |---|---|---|---|---|---|
-| 5% | 585 | 36,8% | 24,1% | 11,1% | 2,23 |
-| 10% | 1.169 | 30,1% | 21,1% | 19,5% | 1,95 |
-| 15% | 1.754 | 25,9% | 20,2% | 28,0% | 1,86 |
-| 20% | 2.338 | 23,0% | 19,1% | 35,2% | 1,76 |
-| 30% | 3.507 | 18,3% | 18,1% | 50,1% | 1,67 |
-| 40% | 4.676 | 15,0% | 16,2% | 59,7% | 1,49 |
-| 50% | 5.844 | 12,4% | 14,7% | 67,8% | 1,36 |
-| 70% | 8.182 | 8,5% | 12,6% | 81,2% | 1,16 |
-| 100% | 11.688 | 0,3% | 10,8% | 100,0% | 1,00 |
+| 5% | 148 | 35,8% | 28,4% | 12,6% | 2,51 |
+| 10% | 295 | 29,6% | 22,7% | 20,1% | 2,01 |
+| 15% | 443 | 25,5% | 22,6% | 29,9% | 1,99 |
+| 20% | 590 | 22,8% | 21,7% | 38,3% | 1,92 |
+| 30% | 885 | 18,1% | 20,6% | 54,5% | 1,82 |
+| 40% | 1.180 | 14,6% | 18,9% | 66,8% | 1,67 |
+| 50% | 1.475 | 12,2% | 17,0% | 74,9% | 1,50 |
+| 70% | 2.065 | 8,3% | 14,4% | 89,2% | 1,27 |
+| 100% | 2.949 | 0,4% | 11,3% | 100,0% | 1,00 |
 
-**Como ler:** nos 10% de maior nota, 21,1% desligaram (precisão), e eles somam 19,5% de todos os que desligaram (recall). Abrir o corte pega mais gente que ia sair, mas cada contato acerta menos.
+**Como ler:** nos 10% de maior nota, 22,7% desligaram (precisão), e eles somam 20,1% de todos os que desligaram (recall). Abrir o corte pega mais gente que ia sair, mas cada contato acerta menos.
 
-## 2. Quanto o contato reduz a saída (campanha de 10/08, só ativos)
+## 2. Onde o desafio por push e e-mail funcionou (campanha de 10/08, só ativos)
 
 | Grupo | Saída no controle | Saída com desafio | Redução relativa (pessimista · central · otimista) |
 |---|---|---|---|
@@ -37,36 +37,28 @@ Base de 11.688 assinantes, 10,8% desligaram a renovação em 60 dias.
 | risco alto (top 30%) | 20,3% | 12,0% | 27% · 41% · 55% |
 | risco baixo (70% de baixo) | 7,9% | 5,7% | 10% · 27% · 45% |
 
-O efeito do WhatsApp não foi medido (a campanha foi só push e e-mail). Usamos a redução do desafio como aproximação, e por isso o WhatsApp entra com grupo controle (Slide 5).
+**Esse ganho já está na régua (D-068).** Quem recebe WhatsApp também recebe o desafio por push e e-mail. O desafio funcionou mais no risco alto, o que indica que, se o WhatsApp tiver efeito, ele também será maior em quem tem nota alta: por isso o WhatsApp vai para as maiores notas.
 
-## 3. O corte em três cenários
+## 3. O WhatsApp como teste: quanto custa e quanto precisa render
 
-Ganho de um WhatsApp = nota de risco × redução relativa × valor preservado − R$ 0,40.
+**O ganho extra do WhatsApp nunca foi medido e pode ser zero.** Por isso não somamos lucro dele. A conta abaixo mostra o custo, a perda máxima e quantas saídas ele precisa evitar, além das que o push e o e-mail já evitam, para se pagar.
 
-**Exemplo:** um mensal com nota de 30%, valor preservado de R$ 86 e redução central de 36% rende 0,30 × 0,36 × R$ 86 − R$ 0,40 = R$ 8,78 por contato.
-
-| WhatsApps (maiores notas) | Nota mínima | % mensal | Lucro pessimista | Lucro central | Lucro otimista |
+| WhatsApps (maiores notas) | Nota mínima | % mensal | Custo por mês | Saídas a evitar para se pagar | Ou seja, 1 a cada |
 |---|---|---|---|---|---|
-| 250 | 41,6% | 90% | R$ 2.419 | R$ 4.098 | R$ 5.776 |
-| 500 | 36,2% | 88% | R$ 4.399 | R$ 7.561 | R$ 10.723 |
-| 750 | 32,7% | 86% | R$ 6.164 | R$ 10.687 | R$ 15.211 |
-| 1.000 | 30,2% | 85% | R$ 7.787 | R$ 13.593 | R$ 19.399 |
-| 1.250 | 28,3% | 84% | R$ 9.269 | R$ 16.238 | R$ 23.208 |
-| 1.500 | 26,7% | 83% | R$ 10.687 | R$ 18.844 | R$ 27.001 |
-| 2.000 | 24,0% | 80% | R$ 13.304 | R$ 23.719 | R$ 34.134 |
-| 3.000 | 19,9% | 77% | R$ 17.834 | R$ 32.265 | R$ 46.696 |
+| 250 | 41,6% | 90% | R$ 100 | 1,0 | 247 contatos |
+| 500 | 36,2% | 88% | R$ 200 | 2,0 | 253 contatos |
+| 750 | 32,7% | 86% | R$ 300 | 2,9 | 257 contatos |
+| 1.000 | 30,2% | 85% | R$ 400 | 3,8 | 261 contatos |
+| 1.250 | 28,3% | 84% | R$ 500 | 4,8 | 262 contatos |
+| 1.500 | 26,7% | 83% | R$ 600 | 5,6 | 265 contatos |
+| 2.000 | 24,0% | 80% | R$ 800 | 7,4 | 270 contatos |
+| 3.000 | 19,9% | 77% | R$ 1.200 | 10,8 | 278 contatos |
 
-| Critério | O que pergunta | Escolha (até o teto de 1.500) |
-|---|---|---|
-| **Maximin (escolhido)** | qual corte rende mais no pior cenário? | 1.500 WhatsApps |
-| Laplace | qual rende mais na média dos cenários? | 1.500 WhatsApps |
-| Maximax | qual rende mais no melhor cenário? | 1.500 WhatsApps |
+**Por que o teto de 1.500:** o WhatsApp se paga se evitar cerca de 6 saídas em 1.500 contatos (1 a cada 265). Se não evitar nenhuma, a perda é de R$ 600 por mês, 1,5% do orçamento de R$ 40 mil. Quanto maior o grupo, melhor o teste mede o efeito. Por isso usamos o teto inteiro, com grupo controle: 1.200 recebem e 300 sorteados não.
 
-**Os três critérios escolhem o mesmo corte: o teto.** O WhatsApp se paga a partir de uma nota muito baixa: no pior cenário, 2,0% no mensal e 1,4% no anual. Ou seja, quase todo ativo daria lucro; quem limita é a capacidade de 1.500 por mês. A nota de corte é, na prática, a nota do 1.500º ativo.
+**O que o teste consegue ver:** com 1.200 contra 300 e saída esperada perto de 35%, o teste só enxerga com segurança diferenças a partir de cerca de 9 pontos. Um efeito menor, mesmo que pague o WhatsApp, aparece como inconclusivo; por isso a regra de parada precisa ser combinada antes (plano de 10 semanas).
 
-**Por que Maximin:** o efeito do WhatsApp ainda não foi medido. Escolher pelo pior cenário garante que o contato não perde dinheiro enquanto o teste com grupo controle não responde.
-
-**CS (R$ 18 por contato):** no cenário central, 235 ativos dariam ganho positivo; no pessimista, 0. O CS fica como piloto com grupo controle, não como regra.
+**CS (R$ 18 por atendimento):** cada atendimento precisa evitar 1 saída a cada 5,5 atendimentos para se pagar, um efeito grande e nunca medido. O CS fica como piloto com grupo controle, não como regra.
 
 ## 4. Matriz Valor × Risco da base de 30/09
 
@@ -82,6 +74,6 @@ Risco alto = nota a partir do corte (26,7%). Valor alto = valor preservado acima
 
 ## Limites
 
-- **O efeito do WhatsApp é suposto,** igual ao do desafio por push e e-mail. O teste com grupo controle (1.200 recebem, 300 não) mede o real.
+- **O ganho extra do WhatsApp não foi medido** e pode ser zero: a perda máxima é de R$ 600 por mês. O teste com grupo controle (1.200 recebem, 300 não) mede o real.
 - **A nota é uma probabilidade de desligar, não de ser convencido.** Quem tem nota alta pode ser justamente quem nenhuma mensagem segura; por isso o efeito é medido por faixa de risco.
 - **Os parados ficam de fora** porque qualquer mensagem aumentou a saída deles (D-056, D-061).

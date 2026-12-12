@@ -1,83 +1,83 @@
 {
- "teste_31_07": {
-  "n": 11688,
-  "taxa": 0.1083,
+ "teste_31_07_controle": {
+  "n": 2949,
+  "taxa": 0.1133,
   "curva": [
    {
     "top": 0.05,
-    "n": 585,
-    "nota_minima": 0.3676,
-    "precisao": 0.241,
-    "recall": 0.1114,
-    "lift": 2.23
+    "n": 148,
+    "nota_minima": 0.3576,
+    "precisao": 0.2838,
+    "recall": 0.1257,
+    "lift": 2.51
    },
    {
     "top": 0.1,
-    "n": 1169,
-    "nota_minima": 0.3011,
-    "precisao": 0.2113,
-    "recall": 0.1951,
-    "lift": 1.95
+    "n": 295,
+    "nota_minima": 0.2959,
+    "precisao": 0.2271,
+    "recall": 0.2006,
+    "lift": 2.01
    },
    {
     "top": 0.15,
-    "n": 1754,
-    "nota_minima": 0.2595,
-    "precisao": 0.2018,
-    "recall": 0.2796,
-    "lift": 1.86
+    "n": 443,
+    "nota_minima": 0.2553,
+    "precisao": 0.2257,
+    "recall": 0.2994,
+    "lift": 1.99
    },
    {
     "top": 0.2,
-    "n": 2338,
-    "nota_minima": 0.2298,
-    "precisao": 0.1908,
-    "recall": 0.3523,
-    "lift": 1.76
+    "n": 590,
+    "nota_minima": 0.2275,
+    "precisao": 0.2169,
+    "recall": 0.3832,
+    "lift": 1.92
    },
    {
     "top": 0.3,
-    "n": 3507,
-    "nota_minima": 0.1829,
-    "precisao": 0.1808,
-    "recall": 0.5008,
-    "lift": 1.67
+    "n": 885,
+    "nota_minima": 0.1809,
+    "precisao": 0.2056,
+    "recall": 0.5449,
+    "lift": 1.82
    },
    {
     "top": 0.4,
-    "n": 4676,
-    "nota_minima": 0.1497,
-    "precisao": 0.1617,
-    "recall": 0.5972,
-    "lift": 1.49
+    "n": 1180,
+    "nota_minima": 0.1456,
+    "precisao": 0.189,
+    "recall": 0.6677,
+    "lift": 1.67
    },
    {
     "top": 0.5,
-    "n": 5844,
-    "nota_minima": 0.1243,
-    "precisao": 0.1468,
-    "recall": 0.6777,
-    "lift": 1.36
+    "n": 1475,
+    "nota_minima": 0.1218,
+    "precisao": 0.1695,
+    "recall": 0.7485,
+    "lift": 1.5
    },
    {
     "top": 0.7,
-    "n": 8182,
-    "nota_minima": 0.0852,
-    "precisao": 0.1256,
-    "recall": 0.812,
-    "lift": 1.16
+    "n": 2065,
+    "nota_minima": 0.0833,
+    "precisao": 0.1443,
+    "recall": 0.8922,
+    "lift": 1.27
    },
    {
     "top": 1.0,
-    "n": 11688,
-    "nota_minima": 0.0034,
-    "precisao": 0.1083,
+    "n": 2949,
+    "nota_minima": 0.0043,
+    "precisao": 0.1133,
     "recall": 1.0,
     "lift": 1.0
    }
   ]
  },
- "efeito_desafio": {
+ "efeito_desafio_push_email": {
   "mensal": {
    "controle": 0.15,
    "desafio": 0.0966,
@@ -116,127 +116,91 @@
   }
  },
  "valor_mediano_ativos": 102.41,
- "equilibrio_whatsapp": {
-  "mensal": {
-   "pessimista": 0.0197,
-   "central": 0.0124,
-   "otimista": 0.0091
-  },
-  "anual": {
-   "pessimista": 0.0144,
-   "central": 0.0065,
-   "otimista": 0.0042
-  }
- },
  "whatsapp": [
   {
    "contatos_whatsapp": 250,
    "nota_minima": 0.4157,
    "pct_mensal": 0.904,
-   "lucro_pessimista": 2419.38,
-   "lucro_central": 4097.58,
-   "lucro_otimista": 5775.79,
-   "laplace": 4097.58
+   "saida_esperada": 0.4812,
+   "valor_medio": 98.86,
+   "custo_mes": 100.0,
+   "saidas_para_pagar": 1.0,
+   "uma_a_cada": 247
   },
   {
    "contatos_whatsapp": 500,
    "nota_minima": 0.3625,
    "pct_mensal": 0.876,
-   "lucro_pessimista": 4398.85,
-   "lucro_central": 7560.93,
-   "lucro_otimista": 10723.02,
-   "laplace": 7560.93
+   "saida_esperada": 0.4345,
+   "valor_medio": 101.53,
+   "custo_mes": 200.0,
+   "saidas_para_pagar": 2.0,
+   "uma_a_cada": 253
   },
   {
    "contatos_whatsapp": 750,
    "nota_minima": 0.3271,
    "pct_mensal": 0.86,
-   "lucro_pessimista": 6163.8,
-   "lucro_central": 10687.38,
-   "lucro_otimista": 15210.95,
-   "laplace": 10687.38
+   "saida_esperada": 0.4045,
+   "valor_medio": 103.12,
+   "custo_mes": 300.0,
+   "saidas_para_pagar": 2.9,
+   "uma_a_cada": 257
   },
   {
    "contatos_whatsapp": 1000,
    "nota_minima": 0.3017,
    "pct_mensal": 0.847,
-   "lucro_pessimista": 7786.71,
-   "lucro_central": 13592.64,
-   "lucro_otimista": 19398.57,
-   "laplace": 13592.64
+   "saida_esperada": 0.3816,
+   "valor_medio": 104.62,
+   "custo_mes": 400.0,
+   "saidas_para_pagar": 3.8,
+   "uma_a_cada": 261
   },
   {
    "contatos_whatsapp": 1250,
    "nota_minima": 0.2834,
    "pct_mensal": 0.842,
-   "lucro_pessimista": 9268.67,
-   "lucro_central": 16238.21,
-   "lucro_otimista": 23207.76,
-   "laplace": 16238.21
+   "saida_esperada": 0.3637,
+   "valor_medio": 105.08,
+   "custo_mes": 500.0,
+   "saidas_para_pagar": 4.8,
+   "uma_a_cada": 262
   },
   {
    "contatos_whatsapp": 1500,
    "nota_minima": 0.2673,
    "pct_mensal": 0.827,
-   "lucro_pessimista": 10686.75,
-   "lucro_central": 18843.95,
-   "lucro_otimista": 27001.15,
-   "laplace": 18843.95
+   "saida_esperada": 0.3489,
+   "valor_medio": 106.24,
+   "custo_mes": 600.0,
+   "saidas_para_pagar": 5.6,
+   "uma_a_cada": 265
   },
   {
    "contatos_whatsapp": 2000,
    "nota_minima": 0.24,
    "pct_mensal": 0.802,
-   "lucro_pessimista": 13304.02,
-   "lucro_central": 23719.18,
-   "lucro_otimista": 34134.33,
-   "laplace": 23719.18
+   "saida_esperada": 0.3249,
+   "valor_medio": 108.35,
+   "custo_mes": 800.0,
+   "saidas_para_pagar": 7.4,
+   "uma_a_cada": 270
   },
   {
    "contatos_whatsapp": 3000,
    "nota_minima": 0.1992,
    "pct_mensal": 0.771,
-   "lucro_pessimista": 17834.37,
-   "lucro_central": 32265.41,
-   "lucro_otimista": 46696.44,
-   "laplace": 32265.41
+   "saida_esperada": 0.2895,
+   "valor_medio": 111.2,
+   "custo_mes": 1200.0,
+   "saidas_para_pagar": 10.8,
+   "uma_a_cada": 278
   }
  ],
- "escolha": {
-  "maximin": {
-   "contatos_whatsapp": 1500,
-   "nota_minima": 0.2673,
-   "pct_mensal": 0.827,
-   "lucro_pessimista": 10686.75,
-   "lucro_central": 18843.95,
-   "lucro_otimista": 27001.15,
-   "laplace": 18843.95
-  },
-  "laplace": {
-   "contatos_whatsapp": 1500,
-   "nota_minima": 0.2673,
-   "pct_mensal": 0.827,
-   "lucro_pessimista": 10686.75,
-   "lucro_central": 18843.95,
-   "lucro_otimista": 27001.15,
-   "laplace": 18843.95
-  },
-  "maximax": {
-   "contatos_whatsapp": 1500,
-   "nota_minima": 0.2673,
-   "pct_mensal": 0.827,
-   "lucro_pessimista": 10686.75,
-   "lucro_central": 18843.95,
-   "lucro_otimista": 27001.15,
-   "laplace": 18843.95
-  }
- },
  "nota_corte": 0.2673,
- "cs_com_ganho_positivo": {
-  "pessimista": 0,
-  "central": 235,
-  "otimista": 1042
- },
+ "whatsapp_teste_menor_diferenca_pp": 0.086,
+ "cs_um_atendimento_a_cada_para_pagar": 5.5,
  "matriz_30_09": [
   {
    "quadrante": "Priorizar",
