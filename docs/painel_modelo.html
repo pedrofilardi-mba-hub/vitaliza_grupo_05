@@ -767,7 +767,7 @@ details.deep[open]>summary::before{content:"－"}
 
 <section id="proximo">
   <div class="label">Próximo passo · km 11 · rumo à entrega final de 18/12 · modelo de churn</div>
-  <h2>Modelo de churn pronto: agora a régua de contato, o ROI e o Board Deck</h2>
+  <h2>Modelo, régua de contato e nota de corte prontos: agora o plano, a IA e o Board Deck</h2>
   <p class="lead"><b>Onde estamos:</b> a entrega de 15/11 está na pasta e enviada (aba <a href="#pasta">Pasta para envio</a>). <b>A entrega final, em 18/12, vale nota</b> e fecha o sistema de cinco peças do case: dados → extração com IA → previsão de churn → regra de decisão → mensagem gerada por IA. A <a href="#campanha">campanha de agosto</a> já foi medida (D-056). <b>O próximo passo é a previsão</b>, começando pelas variáveis novas (o tema do objetivo lido pela IA e os padrões dos mapas de calor): um modelo que dá a cada assinante uma nota de risco de <b>desligar a renovação nos próximos 60 dias</b> (D-053), para o CRM saber em quem agir.</p>
   <div class="biz"><p><b>Por que o modelo vem agora.</b> As personas dizem <b>qual mensagem</b> mandar; o modelo diz <b>em quem</b>. Com 14.753 assinantes e só 1.500 WhatsApps por mês, contatar as pessoas erradas desperdiça o canal. Exemplo: entre os 2.026 novatos no 1º ou 2º mês, o modelo separa os que têm risco alto dos que vão ficar de qualquer jeito, e só os primeiros recebem o contato caro.</p></div>
 
@@ -816,12 +816,32 @@ details.deep[open]>summary::before{content:"－"}
   </div>
 
   <div class="rx-step">
+    <h3>Régua de contato e nota de corte · feito (D-067, D-068 e D-069)</h3>
+    <p class="lead"><b>Em uma frase:</b> todos os ativos recebem o desafio por push e e-mail; os <b>1.500 de maior nota</b> (risco a partir de 26,7%), mensais ou anuais, recebem também WhatsApp; quem está parado há mais de 30 dias não recebe nada. Retorno estimado de <b>R$ 21,3 mil a R$ 57,7 mil por onda</b>, com custo de cerca de R$ 718.</p>
+    <div class="two">
+      <div class="card"><h3>Quanto vale um desligamento evitado (D-067)</h3><ul>
+        <li>Quem desliga a renovação ainda pode voltar atrás antes do fim do período pago. Medimos quantos saem de fato: <b>96,7% no mensal e 83,6% no anual</b>.</li>
+        <li>Por isso o valor retido é descontado: um anual retido vale cerca de R$ 171; um mensal, cerca de R$ 86.</li>
+        <li><b>Número oficial da régua (D-068):</b> a régua D-061 com esse desconto, R$ 21,3 mil a R$ 57,7 mil por onda. Playbook por segmento em <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/main/docs/playbook_regua.md" target="_blank" rel="noopener">docs/playbook_regua.md ↗</a> (Slide 5).</li>
+      </ul></div>
+      <div class="card"><h3>Nota de corte do WhatsApp (D-069, em revisão no PR nº 4)</h3><ul>
+        <li>Um WhatsApp custa R$ 0,40 e se paga a partir de nota de cerca de 2%, mesmo no cenário pessimista. Por isso Maximin, Laplace e Maximax escolhem o mesmo corte: <b>o teto de 1.500</b>.</li>
+        <li>Quem recebe: <b>1.241 mensais e 259 anuais</b>. O anual só recebe o desafio, porque cupom e conteúdo aumentaram a saída dele em agosto.</li>
+        <li>Lucro estimado com os 1.500 WhatsApps: <b>R$ 10,7 mil a R$ 27,0 mil por mês</b> (R$ 18,8 mil no central).</li>
+        <li>Matriz Valor × Risco de 30/09: Priorizar 259, Monitorar 1.241, Proteger 5.423, Manter 4.839, Não acordar 741.</li>
+        <li>CS (R$ 18) não se paga no pior cenário: fica como piloto com grupo controle. Relatório: <a href="https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05/blob/frente-3.4-nota-corte/saidas/nota_corte.md" target="_blank" rel="noopener">saidas/nota_corte.md ↗</a></li>
+      </ul></div>
+    </div>
+    <div class="biz"><p><b>Limite.</b> O efeito do WhatsApp nunca foi medido; usamos o do desafio por push e e-mail como aproximação. Por isso o WhatsApp entra com grupo controle: 1.200 recebem e 300 não, para medir na primeira onda.</p></div>
+  </div>
+
+  <div class="rx-step">
     <h3>O caminho até 18/12</h3>
     <div class="tbl"><table><thead><tr><th>Etapa</th><th>O que responde</th><th>O que sai</th><th>Situação</th></tr></thead><tbody>
       <tr><td><b>1 · Modelo de churn</b> (objetivo 4)</td><td>Quem vai desligar a renovação nos próximos 60 dias?</td><td>Feito (D-059 e D-060): XGBoost, nota para 12.503 assinantes de 30/09; nos 10% de maior risco, o dobro de saídas de um sorteio</td><td><span class="pill done">feito</span></td></tr>
       <tr><td><b>2 · Campanha de agosto</b> (objetivo 6)</td><td>Que mensagem reduz a saída, e em quem?</td><td>Feito (D-056): no mensal, desafio e cupom reduzem 6 a 7 pontos; no anual, cupom e conteúdo aumentam a saída (aba <a href="#campanha">Campanha de agosto</a>)</td><td><span class="pill done">feito</span></td></tr>
       <tr><td>3 · Texto com IA (objetivo 5)</td><td>Ler cadastro, posts e chamados melhora o modelo o bastante para pagar o custo?</td><td>Variáveis extraídas por IA, acerto e custo por assinante</td><td><span class="pill todo">a seguir</span></td></tr>
-      <tr><td>4 · Regra de contato e ROI (objetivo 7)</td><td>Quem contatar, por qual canal, com qual oferta, e quanto isso rende?</td><td>Plano de intervenção com retorno em reais, dentro dos R$ 40 mil por mês</td><td><span class="pill now">agora</span></td></tr>
+      <tr><td>4 · Regra de contato e ROI (objetivo 7)</td><td>Quem contatar, por qual canal, com qual oferta, e quanto isso rende?</td><td>Feito (D-067 a D-069): desafio para todos os ativos, WhatsApp para os 1.500 de maior nota, R$ 21,3 mil a R$ 57,7 mil por onda. Falta o plano de 10 semanas</td><td><span class="pill done">feito</span></td></tr>
       <tr><td>5 · App e mensagem (objetivo 8)</td><td>O sistema funciona de ponta a ponta?</td><td>App web: escolhe o assinante, mostra o risco e a IA escreve a mensagem</td><td><span class="pill todo">a seguir</span></td></tr>
     </tbody></table></div>
   </div>
@@ -833,8 +853,8 @@ details.deep[open]>summary::before{content:"－"}
       <tr><td><b>1 · Diagnóstico</b></td><td>Churn de 6,6% ao mês contra 5,6% em 2025, perdas por mês e um número que salta</td><td>Churn mês a mês desde 2025, já calculado no painel</td><td><span class="pill now">montar</span></td></tr>
       <tr><td><b>2 · Quem cancela</b></td><td>Dois ou três segmentos, escalados para 14.753, com a ressalva "é estimativa" escrita</td><td>Personas (D-054) e os grupos de mapa (D-058)</td><td><span class="pill now">montar</span></td></tr>
       <tr><td><b>3 · As duas apostas</b></td><td>Caminho A × B comparados em prazo, risco e impacto em reais</td><td>Nada ainda</td><td><span class="pill todo">a fazer</span></td></tr>
-      <tr><td><b>4 · A recomendação</b></td><td>Ponto de corte do modelo, ou um provisório marcado como tal</td><td>Depende do modelo de churn</td><td><span class="pill todo">a fazer</span></td></tr>
-      <tr><td><b>5 · Plano e métricas</b></td><td>Playbook, roteiro da mensagem e ROI dentro dos R$ 40 mil, com grupo controle</td><td>Efeito da campanha de agosto medido (D-056)</td><td><span class="pill todo">a fazer</span></td></tr>
+      <tr><td><b>4 · A recomendação</b></td><td>Ponto de corte do modelo, ou um provisório marcado como tal</td><td>Nota de corte de 26,7%: WhatsApp para os 1.500 ativos de maior nota (D-069)</td><td><span class="pill now">montar</span></td></tr>
+      <tr><td><b>5 · Plano e métricas</b></td><td>Playbook, roteiro da mensagem e ROI dentro dos R$ 40 mil, com grupo controle</td><td>Playbook por segmento e ROI de R$ 21,3 mil a R$ 57,7 mil por onda (D-068); falta o roteiro da mensagem com IA</td><td><span class="pill now">montar</span></td></tr>
       <tr><td><b>6 · Riscos</b></td><td>Limites do dado, "não acordar", LGPD e o modelo piorando com o tempo</td><td>Limites já escritos nos relatórios</td><td><span class="pill todo">a fazer</span></td></tr>
     </tbody></table></div>
 
