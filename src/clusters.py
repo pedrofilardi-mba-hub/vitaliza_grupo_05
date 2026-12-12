@@ -1,6 +1,6 @@
 """Segmentação escolhida (D-054): K-means com 5 variáveis de comportamento, sem o plano, 5 grupos.
 
-Correção da avaliação da parcial (D-068, proposta): quem não treinou nenhuma vez nos 3 meses antes do corte
+Correção da avaliação da parcial (D-070, proposta): quem não treinou nenhuma vez nos 3 meses antes do corte
 vira o grupo "Parados" por regra, ANTES do K-means, e o K-means roda só em quem treinou.
 
 Visão geral da base ativa de 30/09/2026. Os grupos são formados SEM nenhuma informação de saída
@@ -35,7 +35,7 @@ VARS = ['tempo_casa', 'treinos_semana', 'min_por_treino', 'pct_ar_livre', 'segui
 NOMES_VARS = {'tempo_casa': 'Tempo de casa', 'treinos_semana': 'Treinos por semana', 'min_por_treino': 'Minutos por treino',
               'pct_ar_livre': '% ao ar livre', 'seguidores': 'Seguidores'}
 K = 5
-# D-068 (proposta): sem treino não existe "minutos por treino" e, para quem não treinou em 2026, nem "% ao ar livre".
+# D-070 (proposta): sem treino não existe "minutos por treino" e, para quem não treinou em 2026, nem "% ao ar livre".
 # Antes, o código punha a mediana de todos nesses buracos (43 min e 75% ao ar livre), e o K-means via um parado como
 # alguém que treina pouco: 548 dos 737 parados caíam na "Rua no ritmo leve". Agora eles formam um grupo à parte.
 PARADOS = 'Parados'
@@ -141,7 +141,7 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     b = montar_base()
     raw = bruto_30(b)
-    # 1) os parados saem antes do K-means (D-068); 2) o K-means roda só em quem treinou
+    # 1) os parados saem antes do K-means (D-070); 2) o K-means roda só em quem treinou
     parado = eh_parado(raw)
     ativo = ~parado
     ba = b[ativo]
@@ -254,7 +254,7 @@ def main():
         print(f"{nome:18s} {len(s)/len(b):6.1%}  saída 31/05 {taxa:6.1%} (n={len(h)})  MRR {s.mrr_liq.sum()/mrr_total:6.1%}")
 
     out = {'cenario': 'escolhido', 'variaveis': VARS, 'nomes_vars': NOMES_VARS, 'k': K, 'n': int(len(b)),
-           'parados': {'n': int(parado.sum()), 'regra': 'nenhum treino nos 3 meses antes do corte (D-068, proposta)'},
+           'parados': {'n': int(parado.sum()), 'regra': 'nenhum treino nos 3 meses antes do corte (D-070, proposta)'},
            'n_kmeans': int(ativo.sum()),
            'qualidade': {'silhueta': round(float(sil.mean()), 3), 'ari_semente': round(ari_sem, 3), 'ari_metade': round(ari_met, 3)},
            'cotovelo': cotovelo,
@@ -270,10 +270,10 @@ def escrever_md(o):
     pc = lambda v: f'{v * 100:.1f}%'.replace('.', ',')
     mil = lambda v: f'{v:,}'.replace(',', '.')   # separador de milhar só no número (antes trocava as vírgulas do texto)
     dec = lambda v, c: f'{v:.{c}f}'.replace('.', ',')
-    L = ['# Segmentação escolhida (D-054, com a correção da D-068)', '',
+    L = ['# Segmentação escolhida (D-054, com a correção da D-070)', '',
          'Cenário escolhido: K-means com **5 variáveis de comportamento, sem o plano**, e **5 grupos**, na base ativa de 30/09/2026 '
          f'({mil(o["n"])} assinantes). Processo de escolha: `saidas/clusters_cenarios.md`. Código: `src/clusters.py`.', '',
-         f'**Parados (D-068, proposta):** antes do K-means, quem não treinou nenhuma vez nos 3 meses antes do corte ({mil(o["parados"]["n"])} assinantes) '
+         f'**Parados (D-070, proposta):** antes do K-means, quem não treinou nenhuma vez nos 3 meses antes do corte ({mil(o["parados"]["n"])} assinantes) '
          'vira o grupo **Parados**, por regra. Sem treino não existe "minutos por treino", e a versão anterior punha a mediana de todos nesse buraco '
          f'(43 minutos), o que levava os parados para a "Rua no ritmo leve". O K-means roda nos outros {mil(o["n_kmeans"])}.', '',
          'Os grupos foram formados **sem nenhuma informação de saída**. A saída histórica abaixo só descreve os grupos: a régua de 30/09 '
@@ -282,7 +282,7 @@ def escrever_md(o):
          f'estabilidade {dec(min(o["qualidade"]["ari_semente"], o["qualidade"]["ari_metade"]), 2)} (outra semente e metade da base).', '',
          'Janelas das variáveis: tempo de casa e seguidores no retrato de 30/09; treinos por semana e minutos por treino em jul–set/2026; '
          '% ao ar livre em jan–set/2026. O % ao ar livre usa a janela maior porque mede um hábito e precisa de treinos suficientes: '
-         'em jul–set, 583 dos que treinaram têm um treino só (D-069; teste em `src/clusters_janela_ar_livre.py`).', '',
+         'em jul–set, 583 dos que treinaram têm um treino só (D-071; teste em `src/clusters_janela_ar_livre.py`).', '',
          'Cotovelo e silhueta, de 3 a 7 grupos (inércia: o espalhamento dentro dos grupos; quanto menor, mais juntos):', '',
          '| Grupos | Inércia | Queda | Silhueta |', '|---|---|---|---|']
     ant = None

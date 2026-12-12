@@ -1,6 +1,6 @@
-"""Respaldo da D-069: por que o % ao ar livre da segmentação fica em jan-set e não em jul-set.
+"""Respaldo da D-071: por que o % ao ar livre da segmentação fica em jan-set e não em jul-set.
 
-Compara duas janelas para o % ao ar livre, com os Parados já separados (D-068) e o resto igual ao src/clusters.py:
+Compara duas janelas para o % ao ar livre, com os Parados já separados (D-070) e o resto igual ao src/clusters.py:
   A (escolhida): jan-set em 30/09 (jan-mai em 31/05)
   B (testada):   jul-set em 30/09 (mar-mai em 31/05), a mesma janela dos treinos por semana
 Mostra a qualidade, quem muda de grupo, a saída histórica e quantas pessoas têm poucos treinos em cada janela.

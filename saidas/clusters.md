@@ -1,14 +1,14 @@
-# Segmentação escolhida (D-054, com a correção da D-068)
+# Segmentação escolhida (D-054, com a correção da D-070)
 
 Cenário escolhido: K-means com **5 variáveis de comportamento, sem o plano**, e **5 grupos**, na base ativa de 30/09/2026 (14.753 assinantes). Processo de escolha: `saidas/clusters_cenarios.md`. Código: `src/clusters.py`.
 
-**Parados (D-068, proposta):** antes do K-means, quem não treinou nenhuma vez nos 3 meses antes do corte (737 assinantes) vira o grupo **Parados**, por regra. Sem treino não existe "minutos por treino", e a versão anterior punha a mediana de todos nesse buraco (43 minutos), o que levava os parados para a "Rua no ritmo leve". O K-means roda nos outros 14.016.
+**Parados (D-070, proposta):** antes do K-means, quem não treinou nenhuma vez nos 3 meses antes do corte (737 assinantes) vira o grupo **Parados**, por regra. Sem treino não existe "minutos por treino", e a versão anterior punha a mediana de todos nesse buraco (43 minutos), o que levava os parados para a "Rua no ritmo leve". O K-means roda nos outros 14.016.
 
 Os grupos foram formados **sem nenhuma informação de saída**. A saída histórica abaixo só descreve os grupos: a régua de 30/09 foi aplicada às mesmas variáveis montadas em 31/05/2026, e medimos quem desligou a renovação ou cancelou pelo site nos 60 dias seguintes (D-053), sem quem já tinha anunciado (D-052). Taxa da base: 14,8%.
 
 Qualidade (nos 14.016 do K-means): silhueta 0,24, estabilidade 0,97 (outra semente e metade da base).
 
-Janelas das variáveis: tempo de casa e seguidores no retrato de 30/09; treinos por semana e minutos por treino em jul–set/2026; % ao ar livre em jan–set/2026. O % ao ar livre usa a janela maior porque mede um hábito e precisa de treinos suficientes: em jul–set, 583 dos que treinaram têm um treino só (D-069; teste em `src/clusters_janela_ar_livre.py`).
+Janelas das variáveis: tempo de casa e seguidores no retrato de 30/09; treinos por semana e minutos por treino em jul–set/2026; % ao ar livre em jan–set/2026. O % ao ar livre usa a janela maior porque mede um hábito e precisa de treinos suficientes: em jul–set, 583 dos que treinaram têm um treino só (D-071; teste em `src/clusters_janela_ar_livre.py`).
 
 Cotovelo e silhueta, de 3 a 7 grupos (inércia: o espalhamento dentro dos grupos; quanto menor, mais juntos):
 
