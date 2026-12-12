@@ -26,9 +26,10 @@ Este caderno refaz, a partir do código do projeto, a análise que sustenta o re
 
 1. **A base**: quantos são os assinantes e como chegamos a eles.
 2. **Raio-x**: centro, dispersão, extremos e correlações das principais variáveis.
-3. **A escolha da segmentação**: os cenários de K-means comparados.
-4. **Os 5 grupos**: quem são, quanto valem e quanto costumam sair.
-5. **As 4 personas**: os números de cada uma.
+3. **As 5 variáveis da segmentação**: um histograma de cada uma, na janela usada hoje pelos grupos (opção A), mais uma prévia do % ao ar livre em 3 meses (opção B).
+4. **A escolha da segmentação**: os cenários de K-means comparados.
+5. **Os 5 grupos**: quem são, quanto valem e quanto costumam sair.
+6. **As 4 personas**: os números de cada uma.
 
 Os números vêm dos mesmos scripts que geram o painel (`src/`). Os dados são fictícios, gerados para o curso; nenhum dado pessoal (e-mail, data de nascimento) aparece aqui.
 
@@ -79,6 +80,109 @@ for i in range(len(cor)):
         ax.text(j, i, f'{cor.values[i, j]:.2f}'.replace('.', ','), ha='center', va='center', fontsize=8)
 ax.grid(False); fig.colorbar(im, shrink=.7); ax.set_title('Correlação de Pearson'); plt.tight_layout(); plt.show()"""),
     md("""**Para o negócio:** treinos, minutos, semanas ativas e aberturas do app formam um bloco: "quanto a pessoa usa". Idade quase não se correlaciona com nada. Para a segmentação, escolhemos **uma** variável de cada bloco."""),
+
+    md("""## 2.1 As 5 variáveis da segmentação (opção A)
+
+**O que vamos ver:** a distribuição de cada uma das 5 variáveis usadas pelo K-means (D-054), calculadas pela mesma função `montar_base` da segmentação. Assim, o que o gráfico mostra é o que o algoritmo "vê".
+
+Janelas da **opção A** (a que bate com os grupos de hoje):
+- tempo de casa e seguidores: retrato em 30/09;
+- treinos por semana e minutos por treino: jul–set/2026 (3 meses);
+- % ao ar livre: jan–set/2026.
+
+Um histograma mostra a "forma" da variável: quantos assinantes caem em cada faixa. A média sozinha esconde isso."""),
+    code("""from clusters_cenarios import montar_base
+B = montar_base()   # mesmas 5 variáveis da segmentação (opção A)
+print(f'Assinantes na base: {len(B):,}'.replace(',', '.'))
+
+# % ao ar livre em jul–set: PREVIEW (opção B). Não entra nos grupos de hoje.
+# A decisão de igualar as janelas é da frente de segmentação (Mario). O deck só usa o número decidido.
+at = pd.read_parquet(PROC / 'atividades.parquet', columns=['user_id', 'inicio', 'modalidade'])
+at3 = at[(at.inicio >= '2026-07-01') & (at.inicio < '2026-10-01')]
+tot3 = at3.groupby('user_id').size()
+ar3 = at3[at3.modalidade == 'ar_livre'].groupby('user_id').size()
+B = B.copy()
+B['pct_ar_livre_3m_preview'] = B.user_id.map(ar3).fillna(0) / B.user_id.map(tot3)
+
+fig, axs = plt.subplots(2, 3, figsize=(12, 7.2))
+axs = axs.ravel()
+
+def hist_num(ax, s, bins, titulo, xlabel, fmt=lambda v: f'{v:.0f}'):
+    v = s.dropna()
+    ax.hist(v, bins=bins, color='#2f6fb3', edgecolor='white')
+    med = v.median()
+    ax.axvline(med, color='#c0392b', ls='--', lw=1.5)
+    ax.set_title(titulo, fontsize=11)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel('assinantes')
+    ax.text(0.98, 0.92, f'mediana {fmt(med)}\\nsem dado: {s.isna().sum():,}'.replace(',', '.'),
+            transform=ax.transAxes, ha='right', va='top', fontsize=9,
+            bbox=dict(boxstyle='round', facecolor='white', alpha=.85, edgecolor='#ccc'))
+
+hist_num(axs[0], B.tempo_casa_meses, [0, 1, 2, 3, 6, 9, 12, 18, 24, 36, 80],
+         'Tempo de casa', 'meses', lambda v: f'{v:.1f}'.replace('.', ','))
+hist_num(axs[1], B.treinos_semana, [0, .5, 1, 1.5, 2, 3, 4, 6, 8, 14],
+         'Treinos por semana (jul–set)', 'treinos / semana', lambda v: f'{v:.2f}'.replace('.', ','))
+hist_num(axs[2], B.min_por_treino, [0, 20, 30, 40, 50, 60, 80, 120, 200],
+         'Minutos por treino (jul–set)', 'minutos', lambda v: f'{v:.0f}')
+hist_num(axs[3], B.pct_ar_livre_2026 * 100, [0, 10, 20, 40, 60, 80, 90, 100],
+         '% ao ar livre (jan–set) · opção A', '% dos treinos', lambda v: f'{v:.0f}%')
+hist_num(axs[4], B.seguidores.clip(upper=8), np.arange(-0.5, 9, 1),
+         'Seguidores na rede', 'seguidores (8+ no último)', lambda v: f'{v:.0f}')
+axs[5].axis('off')
+axs[5].text(0.05, 0.7, 'Fonte: montar_base()\\n(opção A = janelas da D-054).\\n\\nA linha vermelha pontilhada\\né a mediana.',
+            fontsize=11, va='top', family='monospace')
+fig.suptitle('As 5 variáveis da segmentação · opção A (bate com os grupos de hoje)', fontsize=13, y=1.01)
+plt.tight_layout(); plt.show()
+
+resumo = pd.DataFrame({
+    'variável': ['Tempo de casa', 'Treinos / semana', 'Minutos / treino', '% ao ar livre (A)', 'Seguidores'],
+    'janela': ['até 30/09', 'jul–set', 'jul–set', 'jan–set', '30/09'],
+    'mediana': [B.tempo_casa_meses.median(), B.treinos_semana.median(), B.min_por_treino.median(),
+                B.pct_ar_livre_2026.median(), B.seguidores.median()],
+    'quartil 1': [B.tempo_casa_meses.quantile(.25), B.treinos_semana.quantile(.25), B.min_por_treino.quantile(.25),
+                  B.pct_ar_livre_2026.quantile(.25), B.seguidores.quantile(.25)],
+    'sem dado': [B.tempo_casa_meses.isna().sum(), B.treinos_semana.isna().sum(), B.min_por_treino.isna().sum(),
+                 B.pct_ar_livre_2026.isna().sum(), B.seguidores.isna().sum()],
+})
+display(resumo.round(2))"""),
+    md("""**Para o negócio:** a mediana sozinha não conta a história. O **% ao ar livre** tem mediana de 75%, mas o 1º quartil fica em 16%: cerca de 1 em cada 4 assinantes treina quase só em casa. Os **737 sem minutos por treino** são quem não treinou em jul–set; a segmentação de hoje preenche esses buracos com a mediana (43 minutos), e é isso que os professores pediram para corrigir. Os **seguidores** se concentram em 0, 1 e 2: a maioria quase não tem rede no app."""),
+
+    md("""### Prévia: e se o % ao ar livre também usasse 3 meses? (opção B)
+
+**O que vamos ver:** o mesmo assinante, com o % ao ar livre em **jan–set (opção A, a dos grupos de hoje)** e em **jul–set (opção B, prévia)**. A opção B **não entra nos grupos atuais** e **não vai para o Board Deck** até o grupo decidir. Ela existe para a frente de segmentação (Mario) comparar as janelas com um número na mão.
+
+Atenção: em 3 meses, quem não treinou sobe de 176 para 737 "sem dado". São os mesmos assinantes "parados" que a correção da segmentação precisa tratar à parte."""),
+    code("""a = B.pct_ar_livre_2026
+b = B.pct_ar_livre_3m_preview
+dif = (b - a).abs()
+
+fig, axs = plt.subplots(1, 2, figsize=(11, 4.2))
+axs[0].hist(a.dropna() * 100, bins=[0, 10, 20, 40, 60, 80, 90, 100], color='#2f6fb3', alpha=.75,
+            edgecolor='white', label='A · jan–set (grupos de hoje)')
+axs[0].hist(b.dropna() * 100, bins=[0, 10, 20, 40, 60, 80, 90, 100], color='#e67e22', alpha=.55,
+            edgecolor='white', label='B · jul–set (PREVIEW)')
+axs[0].axvline(a.median() * 100, color='#2f6fb3', ls='--', lw=1.5)
+axs[0].axvline(b.median() * 100, color='#e67e22', ls='--', lw=1.5)
+axs[0].set_xlabel('% dos treinos ao ar livre'); axs[0].set_ylabel('assinantes')
+axs[0].set_title('% ao ar livre: opção A × prévia B'); axs[0].legend(fontsize=9)
+
+axs[1].hist((dif.dropna() * 100), bins=[0, 5, 10, 20, 30, 50, 100], color='#7f8c8d', edgecolor='white')
+axs[1].set_xlabel('|B − A| em pontos percentuais'); axs[1].set_ylabel('assinantes')
+axs[1].set_title('Quanto cada assinante muda ao trocar a janela')
+plt.tight_layout(); plt.show()
+
+comp = pd.DataFrame({
+    'versão': ['A · jan–set (oficial hoje)', 'B · jul–set (PREVIEW)'],
+    'mediana': [a.median(), b.median()],
+    'quartil 1': [a.quantile(.25), b.quantile(.25)],
+    'sem dado': [a.isna().sum(), b.isna().sum()],
+    '% abaixo de 16%': [(a < .16).mean(), (b < .16).mean()],
+})
+print(f'Assinantes que mudam mais de 20 p.p.: {(dif > .2).sum():,}'.replace(',', '.'))
+print('Status da opção B: PREVIEW · não usar no Board Deck até a decisão da segmentação.')
+display(comp.round(3))"""),
+    md("""**Para o negócio (e para a decisão do Mario):** a forma geral quase não muda (mediana 75% → 72%; 1º quartil 16% → 17%). O que muda de verdade é o buraco: **sem dado sobe de 176 para 737**, e **565 assinantes** trocam mais de 20 pontos percentuais. A prévia B deixa claro que "igualar as janelas" e "tratar quem parou de treinar" são a mesma conversa. Até o grupo registrar a decisão, o número do deck continua sendo o da **opção A**."""),
 
     md("""## 3. A escolha da segmentação (D-054)
 
@@ -182,7 +286,8 @@ plt.tight_layout(); plt.show()"""),
 - Cruzamentos apontam suspeitos, não provam causa; o único experimento sorteado da base é a campanha de agosto.
 - Receita mensal estimada pelo preço de tabela e pela taxa de cada canal (cupons não descontados).
 - O resumo mensal de uso e o detalhe de treinos discordam em 2026 (D-029); usamos o detalhe dos treinos.
-- Textos (objetivo, posts) foram lidos por palavras-chave; a leitura com IA generativa vem no objetivo 5."""),
+- Textos (objetivo, posts) foram lidos por palavras-chave; a leitura com IA generativa vem no objetivo 5.
+- A **opção B** do % ao ar livre (jul–set) é uma **prévia** para a decisão da segmentação. Os grupos e o Board Deck usam só a **opção A** até o grupo registrar a decisão no `DECISOES.md`."""),
 ]
 
 nb = nbf.v4.new_notebook(cells=C, metadata={'kernelspec': {'name': 'python3', 'display_name': 'Python 3', 'language': 'python'}, 'language_info': {'name': 'python'}})
