@@ -1,6 +1,6 @@
 # Personas da Vitaliza
 
-Quatro personas e um grupo à parte, a partir da segmentação escolhida (D-054) com a correção dos Parados (D-070). "O atleta" junta Intensos e Longões (D-055). Os **Parados** não viram persona: a régua não fala com eles ("não acordar"), então eles aparecem como **grupo à parte** (D-072, proposta).
+Quatro personas e um grupo à parte, a partir da segmentação escolhida (D-054) com a correção dos Parados (D-070). "O atleta" junta Intensos e Longões (D-055). Os **Parados** não viram persona: a régua não fala com eles ("não acordar"), então eles aparecem como **grupo à parte** (D-073, proposta).
 
 Cada cartão começa por **quem é** a pessoa (como treina, de onde veio, o que quer) e só depois mostra a saída. A persona muda o **tom** da mensagem; quem recebe, por qual canal e com qual oferta é decidido pela régua (`docs/playbook_regua.md`, D-068 e D-069).
 
@@ -181,7 +181,7 @@ As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das perso
 - **254 estão só nos Parados**: já desligaram, então a régua os coloca no grupo "já desligou" (D-052), e não no "não acordar".
 - **258 estão só no "não acordar"**: estão numa pausa de 1 a 3 meses (mediana de 51 dias sem treinar), mas treinaram em jul-set e por isso continuam na sua persona. São 101 da Rua no ritmo leve, 69 do Treino em casa, 60 Longões e 28 Novatos.
 
-**Os gatilhos seguem a régua.** Sem esse cuidado, 92 pessoas estariam no gatilho de uma persona e, ao mesmo tempo, no "não acordar" da régua: 69 do Treino em casa e 23 das outras três personas. Por isso todo gatilho vale só para quem treinou nos últimos 30 dias, e o total ficou em 920 (D-072).
+**Os gatilhos seguem a régua.** Sem esse cuidado, 92 pessoas estariam no gatilho de uma persona e, ao mesmo tempo, no "não acordar" da régua: 69 do Treino em casa e 23 das outras três personas. Por isso todo gatilho vale só para quem treinou nos últimos 30 dias, e o total ficou em 920 (D-073).
 
 ---
 

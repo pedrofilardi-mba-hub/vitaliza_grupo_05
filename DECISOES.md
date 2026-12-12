@@ -809,7 +809,7 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Efeito na contagem: 0; a segmentação não muda. Com a opção B, 558 assinantes (3,8% da base) mudariam de grupo. As duas medidas têm correlação de 0,96, e a diferença mediana por pessoa é de 2,7 pontos percentuais.
 - Impacto: `saidas/clusters.md` (cita as janelas); notebook do Charles (a prévia de jul-set pode sair ou ficar marcada como alternativa descartada); responde à pergunta "por que as janelas são diferentes?" na revisão.
 
-## D-072: personas com os Parados como grupo à parte, e gatilhos só com sinais confirmados em duas datas
+## D-073: personas com os Parados como grupo à parte, e gatilhos só com sinais confirmados em duas datas
 - Data: 2026-12-12 · Responsável: Mario · Status: proposta (rascunho, aguardando revisão)
 - Participantes: proposta Mario · revisão Felipe · decidida em <PR ou reunião>
 - Dimensão: — (personas, atividade 4.4; depende da D-070)
