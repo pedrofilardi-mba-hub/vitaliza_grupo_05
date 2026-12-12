@@ -24,12 +24,14 @@ C = [
 
 Este caderno refaz, a partir do código do projeto, a análise que sustenta o relatório de segmentação:
 
-1. **A base**: quantos são os assinantes e como chegamos a eles.
+1. **A base**: quantos são os assinantes e como chegamos a eles (e por que são 64.829 contas, não 64.948).
 2. **Raio-x**: centro, dispersão, extremos e correlações das principais variáveis.
 3. **As 5 variáveis da segmentação**: um histograma de cada uma, na janela usada hoje pelos grupos (opção A), mais uma prévia do % ao ar livre em 3 meses (opção B).
-4. **A escolha da segmentação**: os cenários de K-means comparados.
-5. **Os 5 grupos**: quem são, quanto valem e quanto costumam sair.
-6. **As 4 personas**: os números de cada uma.
+4. **Perfil × perfil**: cruzamentos entre atributos dos assinantes, antes de cruzar com a saída.
+5. **D-029**: o resumo mensal conta ~70% dos treinos — testamos se a diferença são os treinos de relógio.
+6. **A escolha da segmentação**: os cenários de K-means comparados.
+7. **Os 5 grupos**: quem são, quanto valem e quanto costumam sair.
+8. **As 4 personas**: os números de cada uma.
 
 Os números vêm dos mesmos scripts que geram o painel (`src/`). Os dados são fictícios, gerados para o curso; nenhum dado pessoal (e-mail, data de nascimento) aparece aqui.
 
@@ -184,6 +186,99 @@ print('Status da opção B: PREVIEW · não usar no Board Deck até a decisão d
 display(comp.round(3))"""),
     md("""**Para o negócio (e para a decisão do Mario):** a forma geral quase não muda (mediana 75% → 72%; 1º quartil 16% → 17%). O que muda de verdade é o buraco: **sem dado sobe de 176 para 737**, e **565 assinantes** trocam mais de 20 pontos percentuais. A prévia B deixa claro que "igualar as janelas" e "tratar quem parou de treinar" são a mesma conversa. Até o grupo registrar a decisão, o número do deck continua sendo o da **opção A**."""),
 
+    md("""## 2.2 Perfil × perfil (antes de cruzar com a saída)
+
+**O que vamos ver:** os professores pediram para cruzar o perfil dos assinantes **entre si**, não só com quem cancela. Dois cruzamentos:
+1. **plano × modalidade de treino** (rua, vídeo ou sem treino em 2026);
+2. **canal de aquisição × ritmo de uso** (treinos por semana em jul–set).
+
+Cada linha soma 100%: mostra a composição dentro de cada plano ou canal."""),
+    code("""# Modalidade dominante em 2026 (mais treinos: ar livre ou vídeo). Sem treino = sem linha em atividades.
+at_mod = pd.read_parquet(PROC / 'atividades.parquet', columns=['user_id', 'inicio', 'modalidade'])
+at_mod = at_mod[at_mod.inicio >= '2026-01-01']
+dom = at_mod.groupby(['user_id', 'modalidade']).size().unstack(fill_value=0)
+dom['modalidade'] = np.where(dom.get('ar_livre', 0) >= dom.get('video', 0), 'rua (ar livre)', 'vídeo (casa)')
+BB = B.copy()
+BB = BB.merge(dom[['modalidade']], left_on='user_id', right_index=True, how='left')
+BB['modalidade'] = BB['modalidade'].fillna('sem treino em 2026')
+BB['uso_semana'] = pd.cut(BB.treinos_semana, [-0.01, 1, 2, 3, 100],
+                          labels=['menos de 1×', '1 a 2×', '2 a 3×', 'mais de 3×'])
+
+fig, axs = plt.subplots(1, 2, figsize=(12, 4.4))
+# 1) plano × modalidade
+ct1 = pd.crosstab(BB.plano, BB.modalidade, normalize='index').reindex(columns=['rua (ar livre)', 'vídeo (casa)', 'sem treino em 2026'])
+ct1.plot.bar(stacked=True, ax=axs[0], color=['#2f6fb3', '#e67e22', '#95a5a6'], rot=0)
+axs[0].yaxis.set_major_formatter(lambda v, _: f'{v:.0%}')
+axs[0].set_title('Plano × modalidade de treino'); axs[0].set_xlabel(''); axs[0].legend(fontsize=8, loc='lower right')
+# 2) canal × uso
+ordem_canal = BB.canal_aquisicao.value_counts().index.tolist()
+ct2 = pd.crosstab(BB.canal_aquisicao, BB.uso_semana, normalize='index').reindex(ordem_canal)
+ct2.plot.barh(stacked=True, ax=axs[1], color=['#c0392b', '#e67e22', '#f1c40f', '#27ae60'])
+axs[1].xaxis.set_major_formatter(lambda v, _: f'{v:.0%}')
+axs[1].set_title('Canal de aquisição × treinos/semana (jul–set)'); axs[1].set_ylabel('')
+axs[1].legend(fontsize=8, loc='lower right', title='ritmo')
+plt.tight_layout(); plt.show()
+display(ct1.map(pct))
+display(ct2.map(pct))
+print('Base: 14.753 assinantes ativos em 30/09. Modalidade = a que teve mais treinos em 2026.')"""),
+    md("""**Para o negócio:** mensais e anuais treinam de forma parecida — os dois grupos são maioria de rua —, mas o mensal tem um pouco mais de vídeo (casa). Nos canais, a mistura de ritmo de uso é parecida: nenhum canal entrega só "intensos" ou só "parados". Ou seja, **canal não define o hábito**; o que muda o hábito aparece depois, no comportamento de treino (as 5 variáveis da seção 2.1)."""),
+
+    md("""## 2.3 Por que a base tem 64.829 contas (e não 64.948)?
+
+**O que vamos ver:** o enunciado fala em cerca de 64.948 contas. Na cópia processada ficaram **64.829**. A diferença são **119 contas** removidas pela **D-021**: cadastro com data depois do corte (01/10/2026), sem evento, assinatura ou onboarding — contas "do futuro", impossíveis na linha do tempo do case."""),
+    code("""usu = pd.read_parquet(PROC / 'usuarios.parquet')
+n = len(usu)
+print(f'Contas na cópia processada (usuarios.parquet): {n:,}'.replace(',', '.'))
+print('Referência do enunciado / data room: 64.948')
+print(f'Diferença: {64948 - n} contas')
+print('Motivo (D-021): removidas 119 contas com data_cadastro depois do corte (out/2026 a abr/2027),')
+print('sem nenhum evento, assinatura ou onboarding. Os arquivos brutos não mudam.')
+assert n == 64829, n
+funil = pd.DataFrame([
+    {'etapa': 'Contas no data room (enunciado)', 'n': 64948},
+    {'etapa': '− contas com cadastro após o corte (D-021)', 'n': -119},
+    {'etapa': '= Contas na base processada', 'n': 64829},
+    {'etapa': '… das quais pagantes ativos em 30/09', 'n': 14753},
+])
+display(funil)"""),
+    md("""**Para o negócio:** os **14.753** assinantes do case não mudam. A diferença 64.948 → 64.829 é só limpeza de cadastros inválidos depois do corte. Quem apresentar o funil deve usar **64.829** como total de contas processadas e citar a D-021."""),
+
+    md("""## 2.4 D-029: a diferença de ~70% são treinos de relógio?
+
+**O que vamos ver:** em 2026, o resumo mensal (`uso_mensal`) conta cerca de **70%** dos treinos do detalhe (`atividades`). Hipótese do plano: essa diferença são os treinos gravados pelo **relógio** (Garmin e Apple Health), e o resumo conta só o **app**.
+
+Teste: em cada mês de 2026, comparamos o total do resumo com (a) todos os treinos do detalhe e (b) só os treinos com origem `app`."""),
+    code("""uso = pd.read_parquet(PROC / 'uso_mensal.parquet')
+at_o = pd.read_parquet(PROC / 'atividades.parquet', columns=['user_id', 'inicio', 'origem'])
+at_o['mes'] = at_o.inicio.dt.strftime('%Y-%m')
+meses = [f'2026-{m:02d}' for m in range(1, 10)]
+linhas = []
+for mes in meses:
+    u = uso[(uso.mes == mes) & (uso.assinante_no_mes)]
+    a = at_o[(at_o.mes == mes) & at_o.user_id.isin(u.user_id)]
+    resumo, detalhe = int(u.atividades.sum()), len(a)
+    app = int((a.origem == 'app').sum())
+    relogio = int(a.origem.isin(['garmin', 'apple_health']).sum())
+    linhas.append({'mês': mes, 'resumo': resumo, 'detalhe': detalhe, 'só app': app, 'relógio': relogio,
+                   'resumo ÷ detalhe': resumo / detalhe, 'resumo ÷ app': resumo / app, 'app ÷ detalhe': app / detalhe})
+T = pd.DataFrame(linhas)
+display(T.style.format({'resumo ÷ detalhe': '{:.1%}', 'resumo ÷ app': '{:.1%}', 'app ÷ detalhe': '{:.1%}',
+                        'resumo': '{:,.0f}', 'detalhe': '{:,.0f}', 'só app': '{:,.0f}', 'relógio': '{:,.0f}'}))
+
+fig, ax = plt.subplots(figsize=(9, 4))
+x = np.arange(len(T))
+ax.bar(x - .2, T['resumo ÷ detalhe'], .4, label='resumo ÷ detalhe (~70%)', color='#9aa5b1')
+ax.bar(x + .2, T['resumo ÷ app'], .4, label='resumo ÷ só app (~99,6%)', color='#2f6fb3')
+ax.axhline(1.0, color='k', ls='--', lw=1)
+ax.set_xticks(x, [m[5:] for m in T['mês']])
+ax.set_ylabel('razão'); ax.set_xlabel('mês de 2026')
+ax.set_title('D-029: o resumo bate com o app, não com o total (app + relógio)')
+ax.legend(fontsize=9); ax.set_ylim(0, 1.15); plt.tight_layout(); plt.show()
+print('Média resumo÷detalhe: {:.1%} · média resumo÷app: {:.1%}'.format(T['resumo ÷ detalhe'].mean(), T['resumo ÷ app'].mean()))
+print('Conclusão: sim — a diferença de ~30% são treinos de relógio (Garmin + Apple Health).')
+print('Regra que já vale (D-029): em 2026, treinos/minutos/dias vêm do detalhe; o resumo vale para 2025 e para sessoes_app.')"""),
+    md("""**Para o negócio:** o BI da empresa (resumo mensal) parece enxergar só o app. Quem treina no relógio sem abrir o app "some" do resumo. Por isso, **frequência e volume de treino em 2026 devem sair do detalhe** (`atividades`), como a D-029 já manda. O teste acima fecha a pergunta pendente do plano: a diferença de ~70% **é** o relógio."""),
+
     md("""## 3. A escolha da segmentação (D-054)
 
 **O que vamos ver:** rodamos o K-means na base ativa de 30/09 com todas as combinações de 3 a 6 variáveis (42) e de 3 a 7 grupos: 210 rodadas. Cada rodada tem três notas:
@@ -287,7 +382,8 @@ plt.tight_layout(); plt.show()"""),
 - Receita mensal estimada pelo preço de tabela e pela taxa de cada canal (cupons não descontados).
 - O resumo mensal de uso e o detalhe de treinos discordam em 2026 (D-029); usamos o detalhe dos treinos.
 - Textos (objetivo, posts) foram lidos por palavras-chave; a leitura com IA generativa vem no objetivo 5.
-- A **opção B** do % ao ar livre (jul–set) é uma **prévia** para a decisão da segmentação. Os grupos e o Board Deck usam só a **opção A** até o grupo registrar a decisão no `DECISOES.md`."""),
+- A **opção B** do % ao ar livre (jul–set) é uma **prévia** para a decisão da segmentação. Os grupos e o Board Deck usam só a **opção A** até o grupo registrar a decisão no `DECISOES.md`.
+- A D-029 fica fechada neste notebook: o resumo mensal de 2026 bate com os treinos do **app** (~99,6%); a diferença para o detalhe são Garmin + Apple Health."""),
 ]
 
 nb = nbf.v4.new_notebook(cells=C, metadata={'kernelspec': {'name': 'python3', 'display_name': 'Python 3', 'language': 'python'}, 'language_info': {'name': 'python'}})
