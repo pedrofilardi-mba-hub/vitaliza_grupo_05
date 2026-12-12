@@ -787,9 +787,10 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Efeito na contagem: 12.503 no modelo = 11.762 contatados + 741 parados sem contato; 2.250 na regra à parte.
 - Limites: o número depende da máquina. Rodando de novo src/regua_contato.py em outro computador, o retorno foi de R$ 19,0 mil a R$ 57,3 mil; vale o saidas/regua_contato.json registrado no repositório. O controle do desafio por push e e-mail ainda precisa ser definido.
 - Impacto: Slide 5; docs/playbook_regua.md; saidas/regua_contato.md (valores atualizados).
+
 ## D-069: nota de corte · WhatsApp, como teste, para os 1.500 ativos de maior nota (nota a partir de 26,7%)
-- Data: 2026-12-12 · Responsável: Pedro Filardi · Status: proposta (ajustada após a revisão do Henrique, atividade 3.4)
-- Participantes: proposta Pedro Filardi, preparada com o Claude · revisão Henrique Barbosa (pediu três ajustes no PR nº 4, feitos) · decidida em: pendente
+- Data: 2026-12-12 · Responsável: Pedro Filardi · Status: aceita (aprovada pelo Henrique no PR nº 4, atividade 3.4)
+- Participantes: proposta Pedro Filardi, preparada com o Claude · revisão Henrique Barbosa (pediu três ajustes e duas correções no PR nº 4, feitos; aprovou) · decidida em: 2026-12-12
 - Dimensão: — (regra de decisão, objetivo 7)
 - Contexto: push e e-mail custam R$ 0,01 e vão para todos os ativos com o desafio (D-061). O WhatsApp custa R$ 0,40 e tem teto de 1.500 por mês; o CS custa R$ 18 e tem teto de 300. Faltava dizer quem recebe o contato que custa.
 - Decisão proposta:
