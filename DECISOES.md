@@ -755,3 +755,20 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Alternativas consideradas: manter a D-050 (cada um recria a base: lento para quem nunca rodou os scripts); compartilhar um zip pelo Google Drive (fica fora do controle de versão e pode desencontrar do código); Git LFS (exige instalação extra em cada máquina).
 - Efeito na contagem: 0 linhas; só muda o que vai para o GitHub. Os brutos continuam fora (D-001).
 - Impacto: README (passo 4 vira opcional); o repositório cresce cerca de 58 MB.
+
+## D-067: quanto vale um desligamento evitado · usar a saída efetiva no fim do período pago
+- Data: 2026-12-12 · Responsável: Henrique Barbosa · Status: proposta (a decidir com o Pedro ao juntar D-061 com D-064 e D-065)
+- Participantes: proposta Henrique Barbosa, preparada com o Claude · revisão Pedro Filardi (pendente) · decidida em: pendente
+- Dimensão: — (retorno, objetivo 7)
+- Contexto: as duas réguas medem o efeito da mensagem no desligamento da renovação (D-053) e convertem isso em dinheiro de jeitos diferentes. A D-065 multiplica pela chance de sair em 60 dias (99% no mensal e 20,8% no anual, D-052). A D-061 conta o valor inteiro de cada desligamento evitado. No anual, a maior parte das saídas acontece depois dos 60 dias, só na data de renovar.
+- Decisão proposta:
+  1. Converter cada desligamento evitado em saída efetiva no fim do período pago: **83,6% no anual e 96,7% no mensal**.
+  2. Usar a mesma conversão na régua única, junto com o valor de quem fica da D-061 (mensal: 3 meses; anual: 1 renovação).
+  3. Manter o cenário prudente.
+- Motivo (`src/conversao_desligamento.py`): ciclos pagos com desligamento ou cancelamento pelo site, cuja data de renovar passou há pelo menos 30 dias.
+  - Anual: 3.880 ciclos, 83,6% saíram, mas só 19,7% em até 60 dias. Mediana de 208 dias entre desligar e a data de renovar. Por trimestre, de 81,8% a 85,1% (3º tri de 2025 ao 3º tri de 2026).
+  - Mensal: 11.673 ciclos, 96,7% saíram.
+- Alternativas consideradas: conversão em 60 dias (D-065), que ignora as saídas anuais posteriores; 100% (D-061), que ignora quem religa ou renova.
+- Efeito na contagem: nenhuma linha muda. Evitar um desligamento anual (loja) passa a valer cerca de R$ 171 (83,6% × R$ 204,52). Aproximação sobre os totais da D-061, sem rodar de novo o script: lucro por onda de cerca de R$ 21 mil a R$ 58 mil, contra R$ 23,5 mil a R$ 64,3 mil. A D-064 e a D-065 precisam ser recalculadas.
+- Limites: a taxa vale para todos os que desligaram; não se sabe se quem a mensagem convence se comporta igual. A campanha mediu 51 a 60 dias, e a pessoa pode desligar mais tarde, antes de renovar. A renovação preservada só é cobrada meses depois.
+- Impacto: D-061, D-064, D-065; `src/regua_contato.py`, `src/regra_contato.py`; Slide 5.
