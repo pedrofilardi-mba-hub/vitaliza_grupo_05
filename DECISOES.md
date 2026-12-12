@@ -652,6 +652,95 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Efeito na contagem: 4 fotos novas em dados/processados (base_corte_2026-03-31, -04-15, -04-30 e -05-15). Nota nova para os 12.503 assinantes de 30/09: os 10% de maior risco são 1.250 (nota de 0,291 ou mais; 78% mensal), dos quais 125 estão parados há mais de 30 dias e saem da lista de contato. Os 1.500 primeiros sem os parados têm nota de 0,267 ou mais (83% mensal).
 - Impacto: objetivo 4 (modelo mais estável no tempo); D-058 (o grupo de mapa segue para descrever e para o tom da mensagem, mas sai do modelo); Board Deck (Slide 6: retreinar com fotos frequentes é a defesa contra o envelhecimento).
 
+## D-061: régua de contato e ROI · desafio para os ativos, sem cupom, sem acordar os parados
+- Data: 2026-12-09 · Responsável: Pedro Filardi · Status: proposta (a conciliar com D-064 e D-065 na revisão do PR)
+- Participantes: proposta de Pedro Filardi, preparada com o Claude; revisão: Henrique Barbosa (pendente)
+- Dimensão: — (objetivos 6 e 7, decisão e retorno)
+- Contexto: o modelo (D-060) diz quem tem mais risco. O sorteio de 10/08 (D-056) diz quem a mensagem segura. A régua junta os dois com os custos e os tetos da seção 03 do enunciado. Complementa a régua do Henrique (D-064 e D-065, de 01/12), que chega às mesmas conclusões principais (desafio sem cupom; WhatsApp e CS só com teste). O que esta decisão acrescenta: não acordar quem está parado há mais de 30 dias e o valor do anual por um ano de renovação. As duas precisam virar uma só no Slide 5, e a escolha entre elas fica para a revisão do PR.
+- Decisão:
+  1. Segmentos: plano × atividade (parado há mais de 30 dias) × faixa de risco. As faixas são os 10% do topo, os 20% seguintes e os 70% restantes. Mensal de risco médio e alto ficam juntos, porque o efeito é parecido e o controle de cada um é pequeno.
+  2. Desafio por push e e-mail para todos os ativos: mensal de risco médio ou alto, mensal de risco baixo e anual.
+  3. Não acordar os parados há mais de 30 dias (741 em 30/09).
+  4. Sem cupom.
+  5. WhatsApp para os 1.500 mensais de maior nota, com 300 sorteados como controle.
+  6. CS só em piloto de 100 atendimentos, também com controle.
+- Valor de quem fica (premissa):
+  - mensal: (mensalidade líquida − R$ 4,20) × 3 meses;
+  - anual: anuidade líquida − 12 × R$ 4,20.
+  - Cenário base: efeito medido. Cenário pessimista: limite do IC 95% mais perto de zero.
+- Motivo:
+  - O desafio reduziu a saída no mensal de maior risco (−9,4 pontos, ±4,2) e no anual (−2,8, ±1,9).
+  - O cupom aumentou a saída no anual (+1,6). No mensal, segurou só 49 pessoas a mais que o desafio, a um custo de R$ 86.870 em desconto.
+  - Nos parados, qualquer mensagem aumentou a saída em cerca de 23 pontos.
+  - Resultado por onda: R$ 718 de custo, 192 a 488 assinantes a mais e lucro de R$ 23.491 a R$ 64.311.
+  - Repetir agosto (cupom para todos) custaria R$ 343 mil de desconto, mais de 8 vezes o orçamento.
+- Alternativas consideradas:
+  - Cupom no mensal de maior risco: o desconto vai a quem ficaria de qualquer jeito.
+  - Conteúdo: efeito menor que o do desafio em todos os segmentos.
+  - Deixar o mensal de risco baixo sem contato: o custo é de R$ 0,01 e o efeito estimado é negativo, então no pior caso não perde.
+  - CS para o topo: precisaria de 19 pontos de efeito para se pagar.
+- Efeito na contagem: lista em dados/processados/regua_2026-09-30.parquet (user_id, segmento, acao) para os 12.503 assinantes de 30/09.
+- Impacto: Slide 5 (régua e ROI), Slide 4 (onde agir) e Slide 6 (o efeito medido numa campanha só; WhatsApp e CS precisam de teste). O custo de IA generativa da mensagem ainda será somado.
+
+> As decisões D-062 a D-065 foram registradas pelo Henrique Barbosa em 01/12/2026 como D-057 a D-060, no ramo `regra-contato-retorno`. Ganharam números novos ao entrar na versão principal, porque esses números já tinham sido usados para outras decisões.
+
+## D-062: Alvo churn_60d (saída da assinatura) a partir de eventos_assinatura.csv
+- Data: 2026-11-24 · Responsável: grupo · Status: proposta (a conciliar com D-052 e D-053, que definem o alvo do modelo como "desligar a renovação")
+- Contexto: o alvo do modelo é a saída nos 60 dias seguintes ao corte. O `assinaturas.csv` é um retrato de 01/10/2026 e não serve para reconstruir o passado (AGENTS.md). Os dados acabam em 30/09/2026, então o alvo de 01/10 a 29/11 ainda não existe e o modelo precisa treinar em cortes anteriores.
+- Decisão:
+  - **Assinante ativo** em uma data é quem tem, até o fim do dia, `assinatura_iniciada` ou `renovacao` como último evento entre início, renovação e fim (`assinatura_expirada`, `chargeback`, `reembolso`). Horários convertidos para Brasília.
+  - **Avisos de renovação** (`renovacao_automatica_desligada` e `renovacao_automatica_religada`), `cancelamento_web` e `trial_*` não definem se a assinatura está viva. Os avisos das lojas chegam fora de ordem (há "desligada" depois da expiração) e, no teste, vêm sem plano. O desligamento vira só um indicador, `renovacao_desligada`.
+  - **churn_60d = 1** se a assinatura termina (`assinatura_expirada`, `chargeback` ou `reembolso`) nos 60 dias após o corte.
+  - **Cortes de treino:** 31/03, 31/05 e 31/07/2026. O de 31/07 é o último cujos 60 dias fecham antes de 30/09 (até 29/09), e coincide com a data da primeira pasta de heatmaps. O corte de 30/09/2026 é só pontuado.
+- Alternativas consideradas: usar `status_atual` e `data_fim` de `assinaturas.csv`, descartado por ser retrato de 01/10 e vazar informação posterior ao corte. Contar só `assinatura_expirada` como perda, que é a métrica da empresa, foi descartado porque chargeback e reembolso (4 casos de jun a set/2026) também encerram a assinatura.
+- Impacto: `src/alvo_churn.py` e `dados/processados/alvo_churn_*.parquet`. Conferência com o enunciado: 14.237 ativos em 31/03/2026 e 14.319 em 31/08/2026 (exatos) e 14.752 em 30/09/2026 (enunciado: 14.753). Perdas de jun a set/2026: 3.389, igual ao enunciado. Antes de 07/2025 a base fica subcontada (7.176 em 31/12/2024 contra 8.540), porque os eventos começam em 01/07/2024 e assinaturas anuais antigas não têm evento na janela. Não usar cortes anteriores a 07/2025 sem corrigir isso. A campanha de 10/08 cai dentro da janela do corte de 31/07, e quem recebeu mensagem tem churn diferente. Esse corte precisa tratar o grupo da campanha.
+
+## D-063: ranking de risco de 30/09 com o alvo da D-053 (LightGBM, treino 28/02 a 31/05)
+- Data: 2026-12-01 · Responsável: grupo · Status: proposta
+- Dimensão: — (modelo, objetivos 4 e 6)
+- Contexto: o CRM precisa de uma lista ordenada de quem contatar em 30/09, com teto de 1.500 WhatsApps por mês. Uma primeira versão do ranking usou o alvo `churn_60d` da D-062 (fim da assinatura) e incluía quem já anunciou a saída. Ela chegou a 59% de precisão nos 1.500 primeiros, mas isso era inflado: 785 dessas 1.500 posições eram quem já tinha desligado a renovação, o óbvio que a D-052 tira do modelo. A D-062 está marcada para conciliação com a D-052 e a D-053.
+- Decisão:
+  - O ranking usa o alvo da D-053 (desligar a renovação ou cancelar pelo site em 60 dias) e só pontua quem não anunciou a saída (D-052).
+  - Os 2.250 que já anunciaram a saída aparecem no arquivo como `regra_a_parte`, sem risco calculado.
+  - Modelo: LightGBM, o de melhor resultado em `saidas/metricas_churn.md`. Treino nos cortes de 28/02, 31/03, 30/04 e 31/05, os mesmos do cenário principal de `src/modelo_churn.py`. As janelas de 60 dias fecham antes da campanha de 10/08, então a campanha não contamina o alvo.
+  - O arquivo traz só `user_id`, grupo, posição, risco, plano e canal. Sem e-mail nem data de nascimento (AGENTS.md).
+  - A frase de precisão para a apresentação usa as métricas fora da amostra: 31,5% nos 1.500 primeiros contra 15,7% ao acaso (teste 31/05), e 23,1% contra 11,7% (conferência 31/07).
+- Motivo: manter o ranking coerente com a D-052 e a D-053, para não "acertar o óbvio" e para que o teto de WhatsApp vá a quem ainda pode ser convencido.
+- Alternativas consideradas: manter o alvo `churn_60d` da D-062. Foi descartado porque inflava a precisão e gastava o teto de contato com quem já decidiu sair. Treinar também no corte de 31/07 foi descartado porque a campanha de 10/08 cai na janela dele.
+- Efeito na contagem: 14.753 assinantes ativos em 30/09 → 12.503 no modelo (1.500 em `modelo_top_1500` e 11.003 em `modelo`) + 2.250 em `regra_a_parte`. Desligamentos esperados pelo modelo nos 1.500 primeiros: cerca de 549.
+- Limites: o ranking não foi validado contra o que aconteceu de 01/10 a 29/11, porque os dados terminam em 30/09. O ROC-AUC fica entre 0,62 e 0,68 e a precisão varia por corte.
+- Impacto: `src/ranking_risco.py` e `saidas/ranking_risco_2026-09-30.csv`; objetivo 4 (lista ordenada por risco) e objetivo 6 (quem contatar dentro do teto do CRM).
+
+## D-064: regra de contato por plano e faixa de risco, com a mensagem de maior ganho líquido
+- Data: 2026-12-01 · Responsável: grupo · Status: proposta
+- Dimensão: — (decisão, objetivo 6)
+- Contexto: a campanha de 10/08 é o único sorteio da base. Medido como manda a D-038 (cada grupo contra o controle, todos os sorteados, eventos de 10/08 a 30/09), o efeito depende de quem recebe. Entre os mensais, as três mensagens reduzem o anúncio de saída (cupom −7,5 pp, desafio −5,9 pp, conteúdo −3,8 pp). Entre os anuais de risco baixo, conteúdo e cupom **aumentam** o anúncio de saída (+4,1 pp e +6,7 pp). Entre quem já tinha anunciado a saída em 31/07, nenhuma mensagem reduziu a saída. Ver `saidas/uplift_campanha.md`. Os efeitos por plano coincidem com os da D-056 (`saidas/campanha_ago26.md`); aqui a diferença é o recorte por faixa de risco do modelo, no lugar da persona.
+- Decisão:
+  - O efeito de cada mensagem é estimado por plano × faixa de risco (terços do risco de `src/ranking_risco.py`), na medida `anunciou_saida`, e cada pessoa recebe a mensagem de maior ganho líquido (D-065), ou nenhuma se todas forem negativas.
+  - Canal: push + e-mail, os únicos medidos na campanha. WhatsApp e CS **não entram na regra** até um teste medir o efeito deles; o `saidas/retorno_acao.md` mostra quanto cada um precisa render a mais para empatar (cerca de 0,4 pp no WhatsApp e 17,2 pp no CS).
+  - Quem já anunciou a saída (2.250, D-052) fica na regra à parte, sem mensagem de campanha e fora da conta de retorno, até haver um teste próprio.
+  - Dois cenários: **central** (efeito estimado) e **prudente** (limite do intervalo de 95% menos favorável).
+- Motivo: a mesma mensagem ajuda um perfil e prejudica outro; mandar tudo para todos perde dinheiro (o cupom para todos dá −R$ 24.945 no cenário central).
+- Alternativas consideradas: mandar a mesma mensagem a todos (desafio para todos fica perto da regra no cenário central, mas perde para ela no prudente: R$ 9.004 contra R$ 14.068, e manda mensagem a quem ela prejudica); estimar o efeito por persona (as personas são de 30/09 e a campanha é de 10/08, falta reconstruir os grupos em 10/08).
+- Efeito na contagem: 12.503 no modelo → 6.894 desafio, 2.189 conteúdo, 3.420 não contatar (todos os anuais de risco baixo); 2.250 na regra à parte. No cenário prudente, 3.918 contatados.
+- Impacto: `src/uplift.py`, `src/regra_contato.py`, `saidas/uplift_campanha.*`, `saidas/regra_contato_2026-09-30.csv`; objetivo 8 (a mensagem a escrever é a escolhida para cada pessoa).
+
+## D-065: premissas do retorno em reais da regra de contato
+- Atualização: a conversão em saída e o valor do anual foram substituídos pela D-067 (12/12/2026). Os valores abaixo são os anteriores.
+- Data: 2026-12-01 · Responsável: grupo · Status: proposta
+- Dimensão: — (retorno, objetivo 7)
+- Contexto: o objetivo 7 pede o ganho da regra contra não fazer nada, só com o efeito incremental, em receita líquida, e dentro do orçamento de CRM de R$ 40.000 por mês.
+- Decisão:
+  - **Valor de manter um assinante:** 3 meses de margem, ou seja, receita líquida (preço descontado da taxa da loja ou do meio de pagamento) menos R$ 4,20 de custo de servir. Mensal da loja: R$ 89,14; anual da loja: R$ 51,13. Sensibilidade: 1 mês dá R$ 10.872 e 6 meses dão R$ 65.689 de ganho da regra no cenário central.
+  - **Da mensagem à receita:** ganho = redução do anúncio de saída (medida da campanha) × chance de a saída se concretizar em 60 dias (99% no mensal e 20,8% no anual, D-052) × valor de manter.
+  - **Custos:** e-mail R$ 0,01; push desprezível; cupom = R$ 35,91 (mensal) ou R$ 25,00 (anual) × taxa de clique do grupo cupom na campanha (16,3% e 16,5%), usada como limite superior do resgate.
+  - **Fora da conta:** custo de IA generativa (objetivos 5 e 8) e custo de WhatsApp e CS, até serem medidos.
+- Motivo: horizonte curto e efeitos medidos em 51 dias evitam inflar o retorno; o valor de 3 meses fica abaixo do custo de reposição de cerca de 3,5 mensalidades do enunciado.
+- Alternativas consideradas: valor de 12 meses (otimista demais para um efeito medido em 51 dias); medir pela saída efetiva (`saiu`), que quase não aparece nos anuais em 51 dias.
+- Efeito na contagem: ganho líquido da regra de **R$ 32.799 (central)** e **R$ 14.068 (prudente)**, com cerca de 359 assinantes retidos em 60 dias, para um custo de contato de R$ 91 (sem oferta). A rodada cabe com folga nos R$ 40.000 mensais, antes do custo de IA.
+- Limites: uma só campanha, recortes de 150 a 800 pessoas por grupo, escolha da melhor entre três mensagens por recorte (tende a superestimar), sem validação contra 01/10 a 29/11.
+- Impacto: `saidas/retorno_acao.md`; objetivo 7.
+
 ## D-066: a base tratada vai para o repositório
 - Data: 2026-12-10 · Responsável: Pedro Filardi · Status: aceita
 - Participantes: proposta e decisão de Pedro Filardi, sem PR, para que o grupo tenha os dados antes da reunião de 10/12; a confirmar com o grupo na reunião
@@ -667,6 +756,37 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Alternativas consideradas: manter a D-050 (cada um recria a base: lento para quem nunca rodou os scripts); compartilhar um zip pelo Google Drive (fica fora do controle de versão e pode desencontrar do código); Git LFS (exige instalação extra em cada máquina).
 - Efeito na contagem: 0 linhas; só muda o que vai para o GitHub. Os brutos continuam fora (D-001).
 - Impacto: README (passo 4 vira opcional); o repositório cresce cerca de 58 MB.
+
+## D-067: quanto vale um desligamento evitado · usar a saída efetiva no fim do período pago
+- Data: 2026-12-12 · Responsável: Henrique Barbosa · Status: aceita
+- Participantes: proposta Henrique Barbosa, preparada com o Claude · revisão e aprovação Pedro Filardi · decidida em: 2026-12-12 (Henrique e Pedro)
+- Dimensão: — (retorno, objetivo 7)
+- Contexto: as duas réguas medem o efeito da mensagem no desligamento da renovação (D-053) e convertem isso em dinheiro de jeitos diferentes. A D-065 multiplica pela chance de sair em 60 dias (99% no mensal e 20,8% no anual, D-052). A D-061 conta o valor inteiro de cada desligamento evitado. No anual, a maior parte das saídas acontece depois dos 60 dias, só na data de renovar.
+- Decisão:
+  1. Converter cada desligamento evitado em saída efetiva no fim do período pago: **83,6% no anual e 96,7% no mensal**.
+  2. Usar a mesma conversão na régua única, junto com o valor de quem fica da D-061 (mensal: 3 meses; anual: 1 renovação).
+  3. Manter o cenário prudente.
+- Motivo (`src/conversao_desligamento.py`): ciclos pagos com desligamento ou cancelamento pelo site, cuja data de renovar passou há pelo menos 30 dias.
+  - Anual: 3.880 ciclos, 83,6% saíram, mas só 19,7% em até 60 dias. Mediana de 208 dias entre desligar e a data de renovar. Por trimestre, de 81,8% a 85,1% (3º tri de 2025 ao 3º tri de 2026).
+  - Mensal: 11.673 ciclos, 96,7% saíram.
+- Alternativas consideradas: conversão em 60 dias (D-065), que ignora as saídas anuais posteriores; 100% (D-061), que ignora quem religa ou renova.
+- Efeito na contagem: nenhuma linha muda. Evitar um desligamento anual (loja) passa a valer cerca de R$ 171 (83,6% × R$ 204,52). Aproximação sobre os totais da D-061, sem rodar de novo o script: lucro por onda de cerca de R$ 21 mil a R$ 58 mil, contra R$ 23,5 mil a R$ 64,3 mil. A D-064 e a D-065 precisam ser recalculadas.
+- Limites: a taxa vale para todos os que desligaram; não se sabe se quem a mensagem convence se comporta igual. A campanha mediu 51 a 60 dias, e a pessoa pode desligar mais tarde, antes de renovar. A renovação preservada só é cobrada meses depois.
+- Aplicação (2026-12-12): src/regua_contato.py (D-061) rodado de novo com a conversão: lucro por onda de R$ 21.252 a R$ 57.683 (antes R$ 23,5 mil a R$ 64,3 mil). src/regra_contato.py (D-064, D-065) já usa 83,6% e 96,7%, mas não roda até src/uplift.py ser adaptado ao modelo_churn atual (a função base_do_corte mudou de nome); os números da D-064 e da D-065 ficam para a régua única.
+- Régua do Henrique recalculada em seguida, com o `campanha_resultados.parquet` de 01/12 já existente (sem rodar `src/uplift.py`) e com o anual valendo uma renovação (`saidas/retorno_acao.md`): ganho líquido por rodada de R$ 46.799 no central e R$ 13.740 no prudente (antes, R$ 32.799 e R$ 14.068), com cerca de 406 retidos até o fim do período pago. Quem recebe cada mensagem no central não mudou. No prudente, mandar desafio para todos passa de R$ 9.004 para −R$ 22.878.
+- Impacto: D-061, D-064, D-065; `src/regua_contato.py`, `src/regra_contato.py`; Slide 5.
+
+## D-068: número oficial da régua · D-061 com a saída efetiva da D-067
+- Data: 2026-12-12 · Responsável: Henrique Barbosa · Status: aceita
+- Participantes: proposta e decisão Henrique Barbosa, preparada com o Claude · revisão e confirmação Pedro Filardi (12/12; números conferidos: o mesmo R$ 21.252 a R$ 57.683 rodando em outra máquina com o xgboost 3.4.1) · decidida em: 2026-12-12 (Henrique e Pedro)
+- Dimensão: — (decisão e retorno, objetivos 6 e 7)
+- Contexto: havia duas réguas com retornos diferentes (D-061: R$ 21,3 mil a R$ 57,7 mil; D-064 e D-065 recalculadas: R$ 13,7 mil a R$ 46,8 mil). O Slide 5 precisa de uma só.
+- Decisão: a régua única parte da D-061, com a conversão da D-067. Retorno por onda de R$ 21.252 (prudente) a R$ 57.683 (provável), custo de R$ 718. O playbook está em docs/playbook_regua.md. As D-064 e D-065 ficam como histórico e não alimentam o deck.
+- Motivo: a D-061 separa os parados há mais de 30 dias ("não acordar"), grupo em que qualquer mensagem aumentou a saída em cerca de 23 pontos.
+- Alternativas consideradas: a régua das D-064 e D-065 (não separa os parados).
+- Efeito na contagem: 12.503 no modelo = 11.762 contatados + 741 parados sem contato; 2.250 na regra à parte.
+- Limites: o número depende da máquina. Rodando de novo src/regua_contato.py em outro computador, o retorno foi de R$ 19,0 mil a R$ 57,3 mil; vale o saidas/regua_contato.json registrado no repositório. O controle do desafio por push e e-mail ainda precisa ser definido.
+- Impacto: Slide 5; docs/playbook_regua.md; saidas/regua_contato.md (valores atualizados).
 
 ## D-069: nota de corte · WhatsApp para os 1.500 ativos de maior nota (nota a partir de 26,7%)
 - Data: 2026-12-12 · Responsável: Pedro Filardi · Status: proposta (revisão do Henrique pendente, atividade 3.4)
