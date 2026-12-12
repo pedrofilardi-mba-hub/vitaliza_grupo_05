@@ -808,3 +808,23 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Efeito na contagem: nenhuma linha muda. Base de 30/09: 12.503 assinantes, 11.762 ativos, 1.500 com WhatsApp.
 - Limites: o ganho extra do WhatsApp é desconhecido até o teste medir; a nota mede a chance de desligar, não a de ser convencido.
 - Impacto: régua única (3.3, D-061), plano de 10 semanas (4.2), app (4.5), Slides 4 e 5.
+
+## D-072: plano de 10 semanas · teste em ondas, com regra de parada combinada antes
+- Data: 2026-12-12 · Responsável: Pedro Filardi · Status: proposta (para o grupo validar; revisão do Henrique, atividade 4.2)
+- Participantes: proposta Pedro Filardi (respostas às 7 perguntas do plano), preparada com o Claude · revisão Henrique Barbosa (pendente) · decidida em: pendente
+- Dimensão: — (plano de ação, Slide 4)
+- Contexto: a régua (D-068) e a nota de corte (D-069) dizem quem contatar e com o quê, mas o retorno de R$ 21,3 mil a R$ 57,7 mil por onda vem de efeitos estimados: o WhatsApp nunca foi medido e o desafio só foi medido em agosto. O Slide 4 pede os marcos de 10 semanas. Faltava dizer quando cada coisa acontece, como medir e o que faz parar.
+- Decisão proposta:
+  1. **Datas:** semana 1 em 02/11/2026, fim em 10/01/2027. Os tetos e as premissas do enunciado valem para novembro e dezembro.
+  2. **Régua de recuperação para os 2.250 que já desligaram a renovação** (a regra à parte da D-052, até aqui sem ação). Semanas 1 a 3, teste sorteado: lembrete do que a pessoa perde (push e e-mail), pausa de 60 dias, desconto no mensal ou 1 mês grátis no anual, CS para os anuais de maior valor (dentro dos 300 por mês) e um grupo sem contato. Semana 4: fica a oferta que mais fez religar a renovação, descontado o custo. Semanas 5 a 10: a oferta vencedora vai para todos que desligarem a renovação dali em diante.
+  3. **Grupo sem contato no desafio:** 10% dos ativos, sorteados, não recebem nada, para medir o desafio de novo.
+  4. **Métrica:** quem desligou a renovação (o mesmo que o modelo prevê, D-053), e não quem parou de pagar. Aparece em semanas, também no anual. Na régua de recuperação, a métrica é quem religou a renovação antes de expirar.
+  5. **Regra de parada do WhatsApp, combinada antes**, na semana 5 (quem recebeu × quem não recebeu): saída menor em cerca de 9 pontos ou mais, mantém; diferença zero ou contra o WhatsApp, para, e os R$ 600 por mês vão para a régua de recuperação; entre 0 e 9 pontos, inconclusivo: segue em dezembro, que dobra os grupos, e decide de novo na semana 9.
+  6. **Segundo mês:** retreinar o modelo com outubro (D-060), repontuar e dar o WhatsApp de dezembro aos novos de maior nota.
+  7. **Mensagem com IA (4.3):** a primeira onda usa os textos do playbook; a IA entra na segunda onda, comparada com o texto fixo, com o custo dentro dos R$ 40 mil por mês.
+- Motivo: com 1.200 que recebem e 300 que não recebem, só o acaso já faz os grupos diferirem alguns pontos; pela nossa conta, só uma diferença de cerca de 9 pontos ou mais é claramente efeito (saída esperada perto de 35% nos 1.500 de maior nota, `saidas/nota_corte.json`). Combinar a regra antes evita ler o resultado do jeito que se prefere. O teste em ondas transforma a recomendação numa aposta com prazo, custo e saída conhecidos.
+- Alternativas consideradas: calendário de envios sem ponto de decisão (não diz quando parar); rodar a régua inteira sem grupo sem contato (não prova o retorno); começar em outubro com a nota de 30/09 (fora do período das premissas do enunciado).
+- Restrição respeitada: no máximo um push por semana por assinante (enunciado), o que combina com o desafio de 6 semanas.
+- Efeito na contagem: nenhuma linha muda. Base de 30/09: 11.762 ativos na régua (cerca de 1.176 no grupo sem contato), 741 parados sem contato, 2.250 na régua de recuperação.
+- Limites: o limiar de cerca de 9 pontos é aproximado (a nota do modelo tende a superestimar a saída; com saída real de 25%, cai para cerca de 8); os tetos de janeiro são supostos iguais aos de dezembro.
+- Impacto: Slide 4 (marcos), Slide 5 (playbook e métricas), Slide 6 (riscos e plano B), D-052 (a regra à parte ganha ação), playbook da régua. Plano semana a semana: `docs/plano_10_semanas.md`.
