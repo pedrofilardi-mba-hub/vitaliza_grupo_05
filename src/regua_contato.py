@@ -145,7 +145,7 @@ def main():
     alto = b[(b.segmento == 'mensal · alto')].sort_values('score', ascending=False)
     wpp_n = min(TETO_WPP, len(b[b.seg_efeito == 'mensal · médio ou alto']))
     v = float(b[b.seg_efeito == 'mensal · médio ou alto'].valor.mean())
-    whatsapp = {'contatos': int(wpp_n), 'quem': 'os de maior nota no mensal de risco médio ou alto, depois do push',
+    whatsapp = {'contatos': int(wpp_n), 'quem': 'os 1.500 ativos de maior nota, mensais ou anuais (D-069), depois do push',
                 'custo': round(wpp_n * CUSTO['whatsapp'], 2), 'efeito_minimo_para_pagar_pp': round(CUSTO['whatsapp'] / v * 100, 2),
                 'se_somar_1pp': round(wpp_n * 0.01 * v - wpp_n * CUSTO['whatsapp'], 2),
                 'se_somar_3pp': round(wpp_n * 0.03 * v - wpp_n * CUSTO['whatsapp'], 2),

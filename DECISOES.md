@@ -777,8 +777,8 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Impacto: D-061, D-064, D-065; `src/regua_contato.py`, `src/regra_contato.py`; Slide 5.
 
 ## D-068: número oficial da régua · D-061 com a saída efetiva da D-067
-- Data: 2026-12-12 · Responsável: Henrique Barbosa · Status: aceita por Henrique; a confirmar com o Pedro
-- Participantes: proposta e decisão Henrique Barbosa, preparada com o Claude · revisão Pedro Filardi (pendente) · decidida em: 2026-12-12, fora de PR
+- Data: 2026-12-12 · Responsável: Henrique Barbosa · Status: aceita
+- Participantes: proposta e decisão Henrique Barbosa, preparada com o Claude · revisão e confirmação Pedro Filardi (12/12; números conferidos: o mesmo R$ 21.252 a R$ 57.683 rodando em outra máquina com o xgboost 3.4.1) · decidida em: 2026-12-12 (Henrique e Pedro)
 - Dimensão: — (decisão e retorno, objetivos 6 e 7)
 - Contexto: havia duas réguas com retornos diferentes (D-061: R$ 21,3 mil a R$ 57,7 mil; D-064 e D-065 recalculadas: R$ 13,7 mil a R$ 46,8 mil). O Slide 5 precisa de uma só.
 - Decisão: a régua única parte da D-061, com a conversão da D-067. Retorno por onda de R$ 21.252 (prudente) a R$ 57.683 (provável), custo de R$ 718. O playbook está em docs/playbook_regua.md. As D-064 e D-065 ficam como histórico e não alimentam o deck.
