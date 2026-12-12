@@ -94,14 +94,14 @@ E quem está há mais de 30 dias sem treinar ("não acordar") **não recebe** na
 
 ## 5. Exemplos por persona (aprovados na 2ª rodada)
 
-A régua é a mesma (desafio de 6 semanas, sem desconto); muda só o tom. Os textos abaixo foram escritos pelo Claude Opus 5.5 com este briefing e aprovados pelo revisor. A lista completa, com as notas, está em `saidas/mensagens_ia_r2.md`.
+A régua é a mesma (desafio de 6 semanas, sem desconto); muda só o tom. Os textos abaixo foram escritos pelo Claude Opus 5.5 com este briefing e aprovados pelo revisor. A lista completa, com as notas, está em `saidas/mensagens_ia_r2.md`. Na leitura humana, trocamos "você vai ter uma rotina de treino" por "treinar pode já caber no seu dia" no WhatsApp de quem treina em casa, porque a frase original prometia resultado (sugestão do Henrique no PR nº 11).
 
 | Persona | Push (título · texto) | WhatsApp (sem a frase final de descadastro) |
 |---|---|---|
 | O novato que ainda está chegando | **{primeiro_nome}, que tal começar leve?** · Seu desafio de 6 semanas tem uma meta curta por semana. Escolha o primeiro treino. | "Daqui a 6 semanas, treinar pode já fazer parte da sua rotina, {primeiro_nome}. Seu desafio de 6 semanas está pronto, com uma meta de treinos por semana para criar o hábito no seu ritmo. Comece hoje escolhendo o primeiro treino." |
 | O atleta | **Sua próxima meta já tem plano** · {primeiro_nome}, comece simples: entre no desafio de 6 semanas e escolha o 1º treino. | "6 semanas, uma meta de treinos por semana e um plano feito para você, {primeiro_nome}. No fim, você terá um ciclo completo de treinos registrado no app, com GPS ou relógio. Comece esta semana: entre no desafio e escolha o primeiro treino." |
 | O corredor de rua no ritmo leve | **{primeiro_nome}, bora pra rua?** · No seu ritmo, ao ar livre: 6 semanas montadas para você. Escolha o primeiro treino. | "{primeiro_nome}, no seu ritmo, ao ar livre: um desafio de 6 semanas já está montado para você, com uma meta de treinos por semana. O primeiro passo é simples: entre e escolha seu primeiro treino de {tipo_treino_favorito}. O GPS do celular registra tudo. 🏃" |
-| Quem treina em casa | **Daqui a 6 semanas, uma rotina sua** · {primeiro_nome}, 6 semanas de treinos guiados na sua sala. Escolha o primeiro agora. | "Daqui a 6 semanas, você vai ter uma rotina de treino que cabe no seu dia, {primeiro_nome}. Novo desafio montado para você: uma meta de treinos por semana, com vídeos guiados, na sua sala. Entre e escolha o primeiro treino." |
+| Quem treina em casa | **Daqui a 6 semanas, uma rotina sua** · {primeiro_nome}, 6 semanas de treinos guiados na sua sala. Escolha o primeiro agora. | "Daqui a 6 semanas, treinar pode já caber no seu dia, {primeiro_nome}. Novo desafio montado para você: uma meta de treinos por semana, com vídeos guiados, na sua sala. Entre e escolha o primeiro treino." |
 
 Cada exemplo segue a mensagem **prescritiva** da Aula 8: diz o que fazer, por que agora e o que a pessoa ganha. Nenhum fala de cancelamento, preço ou saúde.
 
