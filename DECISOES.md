@@ -832,8 +832,8 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Impacto: `saidas/clusters.md` (cita as janelas); notebook do Charles (a prévia de jul-set pode sair ou ficar marcada como alternativa descartada); responde à pergunta "por que as janelas são diferentes?" na revisão.
 
 ## D-072: plano de 10 semanas · teste em ondas, com regra de parada combinada antes
-- Data: 2026-12-12 · Responsável: Pedro Filardi · Status: proposta, ajustada na revisão do Henrique (PR nº 8)
-- Participantes: proposta Pedro Filardi (respostas às 7 perguntas do plano), preparada com o Claude · revisão Henrique Barbosa (pediu 4 ajustes no PR nº 8, todos aceitos; nova revisão pendente) · decidida em: pendente
+- Data: 2026-12-12 · Responsável: Pedro Filardi · Status: aceita (aprovada pelo Henrique no PR nº 8, depois dos 4 ajustes)
+- Participantes: proposta Pedro Filardi (respostas às 7 perguntas do plano), preparada com o Claude · revisão Henrique Barbosa (pediu 4 ajustes no PR nº 8, todos aceitos, e aprovou) · decidida em: PR nº 8, 12/12/2026
 - Dimensão: — (plano de ação, Slide 4)
 - Contexto: a régua (D-068) e a nota de corte (D-069) dizem quem contatar e com o quê, mas o retorno de R$ 21,3 mil a R$ 57,7 mil por onda vem de efeitos estimados: o WhatsApp nunca foi medido e o desafio só foi medido em agosto. O Slide 4 pede os marcos de 10 semanas. Faltava dizer quando cada coisa acontece, como medir e o que faz parar.
 - Decisão proposta:
