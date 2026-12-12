@@ -134,13 +134,13 @@
     }
    ],
    "gatilho": {
-    "regra": "treino caiu forte nas últimas 4 semanas",
-    "n": 170,
-    "pct_persona": 0.062,
-    "mensal": 109,
-    "anual": 61,
-    "loja": 0.718,
-    "mrr_mes": 5192.0
+    "regra": "treino caiu forte nas últimas 4 semanas (e treinou nos últimos 30 dias)",
+    "n": 164,
+    "pct_persona": 0.06,
+    "mensal": 106,
+    "anual": 58,
+    "loja": 0.713,
+    "mrr_mes": 5024.0
    },
    "hoje": {
     "no_1o_ou_2o_mes": 2018,
@@ -283,13 +283,13 @@
     }
    ],
    "gatilho": {
-    "regra": "14+ dias sem treinar (ainda treinou em 2026)",
-    "n": 193,
-    "pct_persona": 0.052,
-    "mensal": 70,
-    "anual": 123,
-    "loja": 0.725,
-    "mrr_mes": 5202.0
+    "regra": "de 14 a 30 dias sem treinar",
+    "n": 124,
+    "pct_persona": 0.033,
+    "mensal": 63,
+    "anual": 61,
+    "loja": 0.758,
+    "mrr_mes": 3571.0
    },
    "hoje": {
     "no_1o_ou_2o_mes": 49,
@@ -427,13 +427,13 @@
     }
    ],
    "gatilho": {
-    "regra": "treino caiu forte nas últimas 4 semanas",
-    "n": 383,
-    "pct_persona": 0.129,
-    "mensal": 174,
-    "anual": 209,
-    "loja": 0.726,
-    "mrr_mes": 10756.0
+    "regra": "treino caiu forte nas últimas 4 semanas (e treinou nos últimos 30 dias)",
+    "n": 367,
+    "pct_persona": 0.123,
+    "mensal": 166,
+    "anual": 201,
+    "loja": 0.728,
+    "mrr_mes": 10294.0
    },
    "hoje": {
     "no_1o_ou_2o_mes": 6,
@@ -576,13 +576,13 @@
     }
    ],
    "gatilho": {
-    "regra": "treino caiu forte ou post de prova concluída nos últimos 30 dias",
-    "n": 266,
-    "pct_persona": 0.102,
+    "regra": "treino caiu forte ou post de prova concluída nos últimos 30 dias (e treinou nos últimos 30 dias)",
+    "n": 265,
+    "pct_persona": 0.101,
     "mensal": 125,
-    "anual": 141,
-    "loja": 0.688,
-    "mrr_mes": 7558.0
+    "anual": 140,
+    "loja": 0.687,
+    "mrr_mes": 7537.0
    },
    "hoje": {
     "no_1o_ou_2o_mes": 116,
@@ -705,6 +705,6 @@
    }
   }
  ],
- "gatilho_total": 1012,
+ "gatilho_total": 920,
  "anunciados_total": 2250
 }

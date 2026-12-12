@@ -16,13 +16,13 @@ Cada cartão começa por **quem é** a pessoa (como treina, de onde veio, o que 
 
 | | Quem é, em uma frase | % base | Saída em 60 dias | % das saídas | % da receita mensal | Com o gatilho hoje |
 |---|---|---|---|---|---|---|
-| **O novato que ainda está chegando** | Chegou há pouco, muitas vezes por influenciador, e ainda não tem rotina nem rede | 20,3% | **19,0%** | 28% | 22% | 170 (e 2.018 no 1º ou 2º mês) |
-| **O atleta** | Treina muito ou longe, quase tudo na rua, com uma meta de prova | 19,7% | **17,8%** | 26% | 20% | 266 |
-| **O corredor de rua no ritmo leve** | Veterano anual que corre pouco, mas ainda corre | 26,3% | 14,0% | 23% | 25% | 383 |
-| **Quem treina em casa** | Treina em vídeo, com regularidade, buscando saúde e bem-estar | 28,7% | 10,5% (a menor) | 20% | 29% | 193 |
+| **O novato que ainda está chegando** | Chegou há pouco, muitas vezes por influenciador, e ainda não tem rotina nem rede | 20,3% | **19,0%** | 28% | 22% | 164 (e 2.018 no 1º ou 2º mês) |
+| **O atleta** | Treina muito ou longe, quase tudo na rua, com uma meta de prova | 19,7% | **17,8%** | 26% | 20% | 265 |
+| **O corredor de rua no ritmo leve** | Veterano anual que corre pouco, mas ainda corre | 26,3% | 14,0% | 23% | 25% | 367 |
+| **Quem treina em casa** | Treina em vídeo, com regularidade, buscando saúde e bem-estar | 28,7% | 10,5% (a menor) | 20% | 29% | 124 |
 | *Parados (grupo à parte)* | *Anual antigo que não treina há meses* | *5,0%* | *10,7%* | *3%* | *4%* | *483 sem contato* |
 
-As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das personas somam **1.012 pessoas hoje**, dentro do teto de **1.500 WhatsApps por mês** do CRM. Os **2.250** que já desligaram a renovação seguem a regra à parte (D-052).
+As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das personas somam **920 pessoas hoje**, dentro do teto de **1.500 WhatsApps por mês** do CRM. Todo gatilho vale só para quem treinou nos últimos 30 dias, a mesma linha da régua: quem passou disso está no "não acordar" (veja o quadro dos Parados). Os **2.250** que já desligaram a renovação seguem a regra à parte (D-052).
 
 ---
 
@@ -45,7 +45,7 @@ As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das perso
 - **Sinal confirmado nas duas datas:** quando o treino **cai forte** nas últimas 4 semanas, a saída sobe para 24,1% (contra 18,6% sem a queda) em 31/05, e para 24,5% (contra 19,4%) em 31/03.
 - **Um alarme que não funciona aqui:** ficar 14 dias sem treinar **não** se confirma. Em março aumentava a saída (30,1% contra 19,3%), em maio não (18,2% contra 19,0%). Para o novato, o alarme é a queda do treino, e não a pausa.
 
-**Gatilho.** Treino caiu forte nas últimas 4 semanas: **170 pessoas hoje** (109 mensais, 61 anuais). Além disso, os **2.018** no 1º ou 2º mês são o público da trilha de boas-vindas.
+**Gatilho.** Treino caiu forte nas últimas 4 semanas, entre quem treinou nos últimos 30 dias: **164 pessoas hoje** (106 mensais, 58 anuais). Além disso, os **2.018** no 1º ou 2º mês são o público da trilha de boas-vindas.
 
 **Tom da mensagem.** Criar o hábito, com uma meta curta: *"Seu desafio de 6 semanas para criar o hábito: 3 treinos curtos por semana."*
 
@@ -76,7 +76,7 @@ As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das perso
 - **Por plano:** mensal 21,1%; anual 14,9%.
 - **Sinal confirmado nas duas datas:** com **queda forte** do treino, 24,0% (contra 17,3%) em 31/05 e 29,9% (contra 18,0%) em 31/03.
 
-**Gatilho.** Treino caiu forte ou post de prova concluída nos últimos 30 dias: **266 pessoas hoje** (125 mensais, 141 anuais).
+**Gatilho.** Treino caiu forte ou post de prova concluída nos últimos 30 dias, entre quem treinou nos últimos 30 dias: **265 pessoas hoje** (125 mensais, 140 anuais).
 
 **Tom da mensagem.** A próxima meta: *"Correu a meia? Sua próxima meta está pronta: um plano de 10 semanas para baixar o seu tempo."*
 
@@ -112,7 +112,7 @@ As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das perso
   - **queda forte** do treino: 23,5% (contra 12,6%) em 31/05 e 17,1% (contra 13,7%) em 31/03;
   - **14 dias ou mais sem treinar:** 18,3% (contra 13,7%) e 19,2% (contra 13,6%).
 
-**Gatilho.** Treino caiu forte nas últimas 4 semanas: **383 pessoas hoje** (174 mensais, 209 anuais).
+**Gatilho.** Treino caiu forte nas últimas 4 semanas, entre quem treinou nos últimos 30 dias: **367 pessoas hoje** (166 mensais, 201 anuais).
 
 **Tom da mensagem.** Retomar o ritmo antes da renovação: *"Que tal voltar ao seu ritmo? 6 semanas, começando com uma saída leve."* Como a companhia pesa, vale convidar para um grupo de corrida.
 
@@ -143,7 +143,7 @@ As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das perso
 - **Sinal confirmado nas duas datas:** ficar **14 dias ou mais sem treinar** dobra a saída: 21,4% (contra 9,9%) em 31/05 e 26,9% (contra 13,7%) em 31/03.
 - **Já decidiram:** 528 já desligaram a renovação (12,5%).
 
-**Gatilho.** 14 dias ou mais sem treinar, para quem treinou nos últimos 3 meses: **193 pessoas hoje** (70 mensais, 123 anuais).
+**Gatilho.** De 14 a 30 dias sem treinar: **124 pessoas hoje** (63 mensais, 61 anuais). Quem passou dos 30 dias (69 pessoas) fica no "não acordar" da régua. O sinal medido em 31/03 e 31/05 foi "14 dias ou mais"; a faixa de 14 a 30 dias ainda não foi medida à parte.
 
 **Tom da mensagem.** Novidade no catálogo, com cuidado de bem-estar: *"Chegou programa novo em vídeo: 6 semanas para fazer na sala."*
 
@@ -170,7 +170,18 @@ As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das perso
 
 **A ação.** **Não acordar**: nenhum contato. Acompanhar a saída deles contra a de agosto.
 
-**Limite.** A régua usa uma regra mais ampla para "não acordar" (mais de 30 dias sem treinar, 741 pessoas no playbook). Os Parados (zero treinos em 3 meses) são a parte que parou de vez; quem está numa pausa de 1 ou 2 meses continua na sua persona (D-070).
+**Dois "parados" diferentes: não confundir.**
+
+| Nome | Regra | Quem decide | Quantos (30/09) |
+|---|---|---|---|
+| **Parados** (segmentação) | Zero treinos nos 3 meses antes do corte | A persona: tirar do K-means (D-070) | 737, contando os 254 que já desligaram |
+| **Não acordar** (régua) | Mais de 30 dias sem treinar, entre quem ainda não desligou | O contato: ninguém recebe mensagem (`docs/playbook_regua.md`) | 741 |
+
+- **483 pessoas estão nos dois**: os Parados que ainda não desligaram a renovação.
+- **254 estão só nos Parados**: já desligaram, então a régua os coloca no grupo "já desligou" (D-052), e não no "não acordar".
+- **258 estão só no "não acordar"**: estão numa pausa de 1 a 3 meses (mediana de 51 dias sem treinar), mas treinaram em jul-set e por isso continuam na sua persona. São 101 da Rua no ritmo leve, 69 do Treino em casa, 60 Longões e 28 Novatos.
+
+**Os gatilhos seguem a régua.** Sem esse cuidado, 92 pessoas estariam no gatilho de uma persona e, ao mesmo tempo, no "não acordar" da régua: 69 do Treino em casa e 23 das outras três personas. Por isso todo gatilho vale só para quem treinou nos últimos 30 dias, e o total ficou em 920 (D-072).
 
 ---
 

@@ -819,14 +819,15 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
   2. Medir cada sinal em duas datas, 31/03 e 31/05 (régua de 30/09 aplicada às duas, gabarito D-053, sem quem já tinha anunciado a saída). Um sinal só vira gatilho se aumentar a saída nas duas.
   3. Tirar o chamado técnico dos gatilhos do Novato, da Rua no ritmo leve e do Atleta.
   4. Comparar o objetivo "bem-estar" sempre na mesma base: entre quem informou o objetivo e, à parte, sobre todos.
+  5. Todo gatilho vale só para quem treinou nos últimos 30 dias, a mesma linha do "não acordar" da régua (`PARADO = 30` em `src/regua_contato.py`). No Treino em casa, o gatilho vira "de 14 a 30 dias sem treinar".
 - Motivo:
   - **Parados:** a persona serve para dar o tom da mensagem, e a régua não manda mensagem para quem está parado. Em agosto, a mensagem fez a saída de quem estava parado havia mais de 30 dias subir de 7,7% para 30,4% (D-059).
   - **Chamado técnico:** só teve gente suficiente para medir (40 pessoas ou mais com o sinal) em 31/05, então não se confirma em duas datas. Em 30/09, quase sumiu: 14 novatos, 8 da Rua e 4 atletas.
   - **"Treino caiu forte" e "plano mensal"** aumentam a saída nas duas datas em todas as personas. "14+ dias sem treinar" se confirma no Treino em casa e na Rua, mas não no Novato (30,1% contra 19,3% em 31/03; 18,2% contra 19,0% em 31/05).
   - **Bem-estar:** o cartão antigo comparava 24% entre quem informou com 6% a 8% sobre todos, misturando bases. Na mesma base: 25% contra 8% a 10% entre quem informou, e 17% contra 6% a 7% sobre todos.
 - Alternativas consideradas: (A) uma quinta persona "Parados": descartada, porque não há mensagem para ela; (C) devolver os Parados às personas de origem: descartada, porque contradiz a D-070; manter o chamado técnico nos gatilhos: descartada, pelo motivo acima.
-- Efeito na contagem: os gatilhos de hoje (30/09) somam 1.012 pessoas, contra 1.049 na versão antiga (segmentação sem os Parados e com o chamado técnico): Novato 170, Treino em casa 193, Rua no ritmo leve 383, Atleta 266. Sem o chamado técnico, o total cai 25 (de 1.037 para 1.012). Cabe no teto de 1.500 WhatsApps por mês. Os 483 Parados que ainda não desligaram ficam sem contato.
-- Limite: "confirmado nas duas datas" só quer dizer que o sinal aumenta a saída nas duas, e não o quanto. "Nenhum seguidor" no Treino em casa, por exemplo, dá 10,6% contra 10,5% em 31/05.
+- Efeito na contagem: os gatilhos de hoje (30/09) somam 920 pessoas, contra 1.049 na versão antiga (segmentação sem os Parados e com o chamado técnico): Novato 164, Treino em casa 124, Rua no ritmo leve 367, Atleta 265. Sem o chamado técnico, o total caiu 25 (de 1.037 para 1.012); com o limite de 30 dias, caiu mais 92 (69 do Treino em casa e 23 das outras personas, que a régua não contataria). Cabe no teto de 1.500 WhatsApps por mês. Os 483 Parados que ainda não desligaram ficam sem contato.
+- Limite: o sinal do Treino em casa foi medido em 31/03 e 31/05 como "14 dias ou mais", e não na faixa de 14 a 30 dias. "Confirmado nas duas datas" só quer dizer que o sinal aumenta a saída nas duas, e não o quanto. "Nenhum seguidor" no Treino em casa, por exemplo, dá 10,6% contra 10,5% em 31/05.
 - Impacto:
   - `src/clusters.py` ganhou `segmentar()`, `grupos_em()` e `base_em()`, sem mudar nenhum resultado;
   - `src/personas.py` usa essas funções;

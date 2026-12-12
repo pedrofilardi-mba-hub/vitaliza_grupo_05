@@ -53,6 +53,7 @@ def main():
     fp = fp[(fp.data_hora > '2026-08-31') & (fp.data_hora <= '2026-09-30 23:59:59')]
     b['prova_concluida_30d'] = b.user_id.isin(fp[fp.texto.str.lower().str.contains(PROVA_CONCLUIDA.replace('(', '(?:'), regex=True, na=False)].user_id)
     b['parado_14d'] = b.dias_desde_ultimo_treino.fillna(999) >= 14
+    b['ate_30d'] = b.dias_desde_ultimo_treino.fillna(999) <= 30   # a régua só contata quem treinou nos últimos 30 dias (PARADO em src/regua_contato.py)
     b['mrr_liq'] = np.where(b.plano == 'mensal', 39.90, 299.90 / 12) * b.canal_cobranca.map(LIQ).fillna(.85)
 
     # saída histórica (31/05)
@@ -66,11 +67,12 @@ def main():
 
     # gatilho de cada persona: o sinal que mais aumentou a saída dentro dela, desde que se confirme em 31/03 e em 31/05.
     # O chamado técnico saiu dos gatilhos: só aparece em 31/05 e quase sumiu em 30/09 (4 a 14 pessoas por persona).
+    # Todo gatilho vale só para quem treinou nos últimos 30 dias: quem passou disso está no "não acordar" da régua.
     gatilhos = {
-        'O novato que ainda está chegando': ('treino caiu forte nas últimas 4 semanas', lambda s: s.queda_forte),
-        'Quem treina em casa': ('14+ dias sem treinar (ainda treinou em 2026)', lambda s: s.parado_14d & (s.treinos_3m > 0)),
-        'O corredor de rua no ritmo leve': ('treino caiu forte nas últimas 4 semanas', lambda s: s.queda_forte),
-        'O atleta': ('treino caiu forte ou post de prova concluída nos últimos 30 dias', lambda s: s.queda_forte | s.prova_concluida_30d),
+        'O novato que ainda está chegando': ('treino caiu forte nas últimas 4 semanas (e treinou nos últimos 30 dias)', lambda s: s.queda_forte & s.ate_30d),
+        'Quem treina em casa': ('de 14 a 30 dias sem treinar', lambda s: s.parado_14d & s.ate_30d),
+        'O corredor de rua no ritmo leve': ('treino caiu forte nas últimas 4 semanas (e treinou nos últimos 30 dias)', lambda s: s.queda_forte & s.ate_30d),
+        'O atleta': ('treino caiu forte ou post de prova concluída nos últimos 30 dias (e treinou nos últimos 30 dias)', lambda s: (s.queda_forte | s.prova_concluida_30d) & s.ate_30d),
         # D-070: os parados não recebem contato (régua: "não acordar"); o "gatilho" aqui só conta quem fica sem contato
         'Parados (grupo à parte)': ('nenhum contato ("não acordar"); quem já desligou segue a regra de reversão (D-052)', lambda s: s.user_id.notna()),
     }
