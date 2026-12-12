@@ -800,7 +800,7 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
   4. **CS: só piloto com grupo controle**, não regra: cada atendimento precisaria evitar 1 saída a cada 5,5 atendimentos para pagar os R$ 18, um efeito grande e nunca medido.
   5. Matriz Valor × Risco de 30/09, com risco alto = nota a partir do corte e valor alto = valor preservado acima da mediana dos ativos (R$ 102,41; critério de valor presente, com a saída efetiva da D-067): Priorizar 259 (anuais de nota alta), Monitorar 1.241 (mensais de nota alta), Proteger 5.423, Manter 4.839, Não acordar 741.
 - Motivo (`src/nota_corte.py`, `saidas/nota_corte.md`):
-  1. **O custo é pequeno e a perda é limitada:** R$ 600 por mês, 1,5% do orçamento. O WhatsApp se paga se evitar cerca de 6 saídas em 1.500 contatos (1 a cada 265).
+  1. **O custo é pequeno e a perda é limitada:** dos 1.500, 300 ficam de controle; 1.200 recebem, a R$ 480 por mês, 1,2% do orçamento. O WhatsApp se paga se evitar cerca de 4,5 saídas nesses 1.200 contatos (1 a cada 265).
   2. **Maiores notas primeiro:** o desafio funcionou mais no risco alto (redução de 40,9%) que no baixo (27,4%). Se o WhatsApp tiver efeito, ele tende a ser maior em quem tem nota alta.
   3. **Usar o teto inteiro melhora o teste:** quanto maior o grupo, melhor ele mede. Mesmo assim, com 1.200 contra 300, o teste só enxerga com segurança diferenças a partir de cerca de 9 pontos de saída; um efeito menor aparece como inconclusivo (regra de parada no plano de 10 semanas).
   4. No teste em 31/07, só no grupo controle (como na D-060), os 10% de maior nota têm precisão de 22,7%, recall de 20,1% e lift de 2,01; os 15%, perto do corte, precisão de 22,6% e recall de 29,9%.
