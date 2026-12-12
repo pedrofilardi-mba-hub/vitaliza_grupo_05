@@ -54,6 +54,8 @@ def main():
 
     L = ['# Caminho A × B (atividade 4.1, Slide 3)', '',
          'Gerado por `src/caminho_ab.py`. Base: 30/09/2026. Valores em margem líquida, por onda de contato.', '',
+         f"**O achado:** no cenário provável, B no lugar de A precisaria evitar {fmt(100 * empate['provavel'] / desligam)}% dos desligamentos "
+         'esperados no seu público: não empata nem se salvar todos.', '',
          '| | A: barato para muitos | B: caro para poucos (no lugar de A) |', '|---|---|---|',
          '| Canal | push e e-mail | WhatsApp e atendimento (CS) |',
          f'| Quem | {fmt(a_pessoas)} ativos | {fmt(N_WHATSAPP)} de maior nota ({fmt(N_CS)} deles também com CS) |',
@@ -70,6 +72,17 @@ def main():
          '| Cenário de A | Desligamentos que B precisa evitar | Parte dos que desligariam |', '|---|---|---|']
     for c, nome in [('prudente', 'prudente'), ('provavel', 'provável')]:
         L.append(f'| {nome} | {fmt(empate[c])} | {fmt(100 * empate[c] / desligam)}% |')
+    pagar = b_custo / valor_medio
+    L += ['', '## E se B vier por cima de A (A + B)?', '',
+          f'Todos os ativos recebem o desafio por push e e-mail e os {fmt(N_WHATSAPP)} de maior nota recebem também WhatsApp e CS. '
+          'Aqui B não precisa empatar com A: só precisa pagar o próprio custo.', '',
+          '| | Prudente | Provável |', '|---|---|---|',
+          f"| Retorno de A | R$ {fmt(a['prudente'])} | R$ {fmt(a['provavel'])} |",
+          f"| Retorno de A + B se B não tiver efeito | R$ {fmt(a['prudente'] - b_custo)} | R$ {fmt(a['provavel'] - b_custo)} |", '',
+          f'Para se pagar, B precisa evitar **{fmt(pagar)}** desligamentos além dos que A já evita ({fmt(100 * pagar / desligam)}% dos {fmt(desligam)}): '
+          f"{fmt(N_WHATSAPP * rc.CUSTO['whatsapp'] / valor_medio)} pelo WhatsApp (R$ {fmt(N_WHATSAPP * rc.CUSTO['whatsapp'])}) e "
+          f"{fmt(N_CS * rc.CUSTO['cs'] / valor_medio)} pelo CS (R$ {fmt(N_CS * rc.CUSTO['cs'])}). O CS é a parte cara. "
+          'O efeito extra dos dois canais nunca foi medido. No teste da D-069, com 1.200 WhatsApps, o custo do WhatsApp é R$ 480.']
     L += ['', 'Referência: na campanha de agosto, o desafio por push e e-mail reduziu a saída em cerca de 36% '
           'nos mensais ativos e 34% nos anuais (`saidas/nota_corte.md`, D-069).', '',
           '## Proposta para o Slide 3', '',
