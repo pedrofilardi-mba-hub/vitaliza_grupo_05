@@ -60,7 +60,7 @@ A métrica principal é **quem desligou a renovação**, a mesma coisa que o mod
 | Decisão | Se... | Então |
 |---|---|---|
 | WhatsApp (semana 5) | quem recebeu saiu cerca de 9 pontos ou mais a menos | Mantém o WhatsApp |
-| | saiu igual ou mais | Para; os R$ 600 por mês vão para a régua de recuperação |
+| | saiu igual ou mais | Para; os R$ 480 por mês vão para a régua de recuperação |
 | | ficou no meio | Inconclusivo: segue em dezembro e decide de novo na semana 9 |
 | Recuperação (semana 4) | uma oferta trouxe mais gente de volta que o grupo sem contato, pagando o custo | Ela vira regra para todos que desligarem a renovação |
 | | nenhuma oferta pagou o custo | Fica só o lembrete por push e e-mail, que quase não custa |

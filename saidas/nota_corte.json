@@ -200,6 +200,12 @@
  ],
  "nota_corte": 0.2673,
  "whatsapp_teste_menor_diferenca_pp": 0.086,
+ "whatsapp_teste": {
+  "recebem": 1200,
+  "controle": 300,
+  "custo_mes": 480.0,
+  "saidas_para_pagar": 4.5
+ },
  "cs_um_atendimento_a_cada_para_pagar": 5.5,
  "matriz_30_09": [
   {
