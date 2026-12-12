@@ -1,4 +1,4 @@
-"""Nota de corte: a partir de qual risco agir com o contato que custa (atividade 3.4; decisão D-068).
+"""Nota de corte: a partir de qual risco agir com o contato que custa (atividade 3.4; decisão D-069).
 
 A pergunta: o push e o e-mail custam quase nada (R$ 0,01) e vão para todos os ativos (régua da D-061). O WhatsApp
 custa R$ 0,40 e tem teto de 1.500 por mês; o CS custa R$ 18. A nota de corte diz quem recebe o contato que custa.
@@ -144,7 +144,7 @@ def main():
     # relatório
     m = escolha['maximin']; c10 = next(x for x in curva if x['top'] == 0.10)
     L = ['# Nota de corte: a partir de qual risco agir (atividade 3.4)', '',
-         'Código: `src/nota_corte.py` · números: `saidas/nota_corte.json` · decisão: D-068.', '',
+         'Código: `src/nota_corte.py` · números: `saidas/nota_corte.json` · decisão: D-069.', '',
          '## Em uma frase', '',
          f"**O WhatsApp vai para os {fmt(m['contatos_whatsapp'], 0)} ativos de maior nota (nota a partir de {fmt(corte * 100)}%).** "
          'Push e e-mail com o desafio vão para todos os ativos, porque custam quase nada; quem está parado há mais de 30 dias não recebe nada.', '',

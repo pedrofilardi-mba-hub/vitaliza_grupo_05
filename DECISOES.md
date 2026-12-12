@@ -668,7 +668,7 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Efeito na contagem: 0 linhas; só muda o que vai para o GitHub. Os brutos continuam fora (D-001).
 - Impacto: README (passo 4 vira opcional); o repositório cresce cerca de 58 MB.
 
-## D-068: nota de corte · WhatsApp para os 1.500 ativos de maior nota (nota a partir de 26,7%)
+## D-069: nota de corte · WhatsApp para os 1.500 ativos de maior nota (nota a partir de 26,7%)
 - Data: 2026-12-12 · Responsável: Pedro Filardi · Status: proposta (revisão do Henrique pendente, atividade 3.4)
 - Participantes: proposta Pedro Filardi, preparada com o Claude · revisão Henrique Barbosa (pendente) · decidida em: pendente
 - Dimensão: — (regra de decisão, objetivo 7)

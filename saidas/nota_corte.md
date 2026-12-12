@@ -1,6 +1,6 @@
 # Nota de corte: a partir de qual risco agir (atividade 3.4)
 
-Código: `src/nota_corte.py` · números: `saidas/nota_corte.json` · decisão: D-068.
+Código: `src/nota_corte.py` · números: `saidas/nota_corte.json` · decisão: D-069.
 
 ## Em uma frase
 
