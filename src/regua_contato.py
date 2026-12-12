@@ -39,6 +39,7 @@ LIQ_MENSAL = {'app_store': 33.92, 'google_play': 33.92, 'web_cartao': 38.50, 'we
 LIQ_ANUAL = {'app_store': 254.92, 'google_play': 254.92, 'web_cartao': round(299.90 * 0.965, 2), 'web_pix': round(299.90 * 0.9901, 2)}
 SERVIR = 4.20
 MESES_MENSAL, ANOS_ANUAL = 3, 1
+SAIDA_EFETIVA = {'mensal': 0.967, 'anual': 0.836}  # D-067: de quem desliga, quantos saem de fato no fim do período pago
 CUSTO = {'push': 0.0, 'email': 0.01, 'whatsapp': 0.40, 'cs': 18.00}
 CUPOM = {'mensal': 35.91, 'anual': 25.00}
 TETO_WPP, TETO_CS, ORCAMENTO = 1500, 300, 40000
@@ -67,7 +68,8 @@ def efeito(g, msg):
 
 def valor_retido(b):
     liq = np.where(b.plano == 'mensal', b.canal_cobranca.map(LIQ_MENSAL), b.canal_cobranca.map(LIQ_ANUAL))
-    return np.where(b.plano == 'mensal', (liq - SERVIR) * MESES_MENSAL, (liq - 12 * SERVIR) * ANOS_ANUAL)
+    bruto = np.where(b.plano == 'mensal', (liq - SERVIR) * MESES_MENSAL, (liq - 12 * SERVIR) * ANOS_ANUAL)
+    return bruto * b.plano.map(SAIDA_EFETIVA).values  # D-067: só vale o desligamento que viraria saída
 
 
 def main():
@@ -173,7 +175,7 @@ def main():
     total['dentro_do_orcamento'] = total['custo'] <= ORCAMENTO
 
     out = {'premissas': {'liquido_mensal': LIQ_MENSAL, 'liquido_anual': LIQ_ANUAL, 'custo_servir_mes': SERVIR, 'meses_a_mais_mensal': MESES_MENSAL,
-                         'anos_a_mais_anual': ANOS_ANUAL, 'custo_contato': CUSTO, 'custo_cupom': CUPOM, 'tetos': {'whatsapp': TETO_WPP, 'cs': TETO_CS},
+                         'anos_a_mais_anual': ANOS_ANUAL, 'saida_efetiva': SAIDA_EFETIVA, 'custo_contato': CUSTO, 'custo_cupom': CUPOM, 'tetos': {'whatsapp': TETO_WPP, 'cs': TETO_CS},
                          'orcamento': ORCAMENTO, 'parado_dias': PARADO},
            'efeitos_31_07': efeitos, 'regua_30_09': linhas, 'cupom_mensal': cupom, 'whatsapp': whatsapp, 'cs': cs, 'parados_nao_acordar': parados, 'repetir_agosto': agosto, 'total_por_onda': total,
            'base_30_09': {'n': int(len(b)), 'por_segmento': b.segmento.value_counts().to_dict()}}

@@ -15,6 +15,10 @@
   "custo_servir_mes": 4.2,
   "meses_a_mais_mensal": 3,
   "anos_a_mais_anual": 1,
+  "saida_efetiva": {
+   "mensal": 0.967,
+   "anual": 0.836
+  },
   "custo_contato": {
    "push": 0.0,
    "email": 0.01,
@@ -135,7 +139,7 @@
    "porque": "a mensagem reduz a saída; desafio e cupom empatam dentro do ruído, e o desafio não custa nada",
    "n_30_09": 2712,
    "mensal": 1.0,
-   "valor_medio_retido": 93.68,
+   "valor_medio_retido": 90.59,
    "efeito_medido": {
     "efeito_pp": -9.4,
     "ic95_pp": 4.2,
@@ -146,8 +150,8 @@
    "custo": 27.12,
    "retidos_base": 254.9,
    "retidos_pess": 141.0,
-   "receita_base": 23882.62,
-   "receita_pess": 13211.66
+   "receita_base": 23094.49,
+   "receita_pess": 12775.68
   },
   {
    "segmento": "anual · ativo",
@@ -157,7 +161,7 @@
    "porque": "só o desafio reduz a saída no anual; cupom e conteúdo aumentam",
    "n_30_09": 5682,
    "mensal": 0.0,
-   "valor_medio_retido": 215.05,
+   "valor_medio_retido": 179.78,
    "efeito_medido": {
     "efeito_pp": -2.8,
     "ic95_pp": 1.9,
@@ -168,8 +172,8 @@
    "custo": 56.82,
    "retidos_base": 159.1,
    "retidos_pess": 51.1,
-   "receita_base": 34214.09,
-   "receita_pess": 10997.39
+   "receita_base": 28602.98,
+   "receita_pess": 9193.82
   },
   {
    "segmento": "mensal · baixo",
@@ -179,7 +183,7 @@
    "porque": "efeito pequeno e incerto (−2,2 pontos), mas o contato custa R$ 0,01: no cenário pessimista rende zero, não perde",
    "n_30_09": 3368,
    "mensal": 1.0,
-   "valor_medio_retido": 93.56,
+   "valor_medio_retido": 90.47,
    "efeito_medido": {
     "efeito_pp": -2.2,
     "ic95_pp": 2.8,
@@ -190,7 +194,7 @@
    "custo": 33.68,
    "retidos_base": 74.1,
    "retidos_pess": 0.0,
-   "receita_base": 6932.16,
+   "receita_base": 6703.4,
    "receita_pess": 0.0
   },
   {
@@ -201,7 +205,7 @@
    "porque": "qualquer mensagem aumentou a saída em cerca de 23 pontos (7% para 30%)",
    "n_30_09": 741,
    "mensal": 0.036,
-   "valor_medio_retido": 211.79,
+   "valor_medio_retido": 177.51,
    "efeito_medido": null
   }
  ],
@@ -210,7 +214,7 @@
   "efeito_cupom_pp": -11.2,
   "efeito_desafio_pp": -9.4,
   "retidos_a_mais_que_desafio": 48.8,
-  "receita_a_mais": 4573.27,
+  "receita_a_mais": 4422.35,
   "custo_desconto": 86870.02,
   "leitura": "o desconto vai para todos que ficam, inclusive quem ficaria de qualquer jeito"
  },
@@ -218,13 +222,13 @@
   "contatos": 1500,
   "quem": "os de maior nota no mensal de risco médio ou alto, depois do push",
   "custo": 600.0,
-  "efeito_minimo_para_pagar_pp": 0.43,
-  "se_somar_1pp": 805.26,
-  "se_somar_3pp": 3615.77,
+  "efeito_minimo_para_pagar_pp": 0.44,
+  "se_somar_1pp": 758.88,
+  "se_somar_3pp": 3476.65,
   "teste": "1.200 recebem e 300 sorteados ficam sem WhatsApp, para medir o efeito"
  },
  "cs": {
-  "efeito_minimo_para_pagar_pp": 19.2,
+  "efeito_minimo_para_pagar_pp": 19.9,
   "n_mensal_alto": 949,
   "leitura": "precisa reduzir a saída em cerca de 20 pontos além do push; nada no dado sugere isso. Piloto de 100 com grupo controle."
  },
@@ -232,14 +236,14 @@
   "n": 741,
   "efeito_de_qualquer_msg_pp": 22.8,
   "saidas_evitadas": 168.7,
-  "receita_preservada": 35728.85
+  "receita_preservada": 29945.89
  },
  "repetir_agosto": {
   "retidos": 204.74,
-  "receita": -11126.18,
+  "receita": -3748.98,
   "custo_desconto": 343174.38,
   "custo_envio": 125.03,
-  "lucro": -354425.59,
+  "lucro": -347048.39,
   "leitura": "repetir agosto: cupom por push e e-mail para todos os 12.503"
  },
  "total_por_onda": {
@@ -247,10 +251,10 @@
   "custo": 717.62,
   "retidos_base": 488.1,
   "retidos_pess": 192.1,
-  "receita_base": 65028.87,
-  "receita_pess": 24209.05,
-  "lucro_base": 64311.25,
-  "lucro_pess": 23491.43,
+  "receita_base": 58400.87,
+  "receita_pess": 21969.5,
+  "lucro_base": 57683.25,
+  "lucro_pess": 21251.88,
   "dentro_do_orcamento": true
  },
  "base_30_09": {

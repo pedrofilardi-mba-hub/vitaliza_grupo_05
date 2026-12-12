@@ -757,8 +757,8 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Impacto: README (passo 4 vira opcional); o repositório cresce cerca de 58 MB.
 
 ## D-067: quanto vale um desligamento evitado · usar a saída efetiva no fim do período pago
-- Data: 2026-12-12 · Responsável: Henrique Barbosa · Status: proposta (a decidir com o Pedro ao juntar D-061 com D-064 e D-065)
-- Participantes: proposta Henrique Barbosa, preparada com o Claude · revisão Pedro Filardi (pendente) · decidida em: pendente
+- Data: 2026-12-12 · Responsável: Henrique Barbosa · Status: aceita
+- Participantes: proposta Henrique Barbosa, preparada com o Claude · revisão e aprovação Pedro Filardi · decidida em: 2026-12-12 (Henrique e Pedro)
 - Dimensão: — (retorno, objetivo 7)
 - Contexto: as duas réguas medem o efeito da mensagem no desligamento da renovação (D-053) e convertem isso em dinheiro de jeitos diferentes. A D-065 multiplica pela chance de sair em 60 dias (99% no mensal e 20,8% no anual, D-052). A D-061 conta o valor inteiro de cada desligamento evitado. No anual, a maior parte das saídas acontece depois dos 60 dias, só na data de renovar.
 - Decisão proposta:
@@ -771,4 +771,5 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Alternativas consideradas: conversão em 60 dias (D-065), que ignora as saídas anuais posteriores; 100% (D-061), que ignora quem religa ou renova.
 - Efeito na contagem: nenhuma linha muda. Evitar um desligamento anual (loja) passa a valer cerca de R$ 171 (83,6% × R$ 204,52). Aproximação sobre os totais da D-061, sem rodar de novo o script: lucro por onda de cerca de R$ 21 mil a R$ 58 mil, contra R$ 23,5 mil a R$ 64,3 mil. A D-064 e a D-065 precisam ser recalculadas.
 - Limites: a taxa vale para todos os que desligaram; não se sabe se quem a mensagem convence se comporta igual. A campanha mediu 51 a 60 dias, e a pessoa pode desligar mais tarde, antes de renovar. A renovação preservada só é cobrada meses depois.
+- Aplicação (2026-12-12): src/regua_contato.py (D-061) rodado de novo com a conversão: lucro por onda de R$ 21.252 a R$ 57.683 (antes R$ 23,5 mil a R$ 64,3 mil). src/regra_contato.py (D-064, D-065) já usa 83,6% e 96,7%, mas não roda até src/uplift.py ser adaptado ao modelo_churn atual (a função base_do_corte mudou de nome); os números da D-064 e da D-065 ficam para a régua única.
 - Impacto: D-061, D-064, D-065; `src/regua_contato.py`, `src/regra_contato.py`; Slide 5.

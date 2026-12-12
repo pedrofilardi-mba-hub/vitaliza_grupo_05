@@ -24,7 +24,7 @@ LIQ = {"app_store": 0.85, "google_play": 0.85, "web_cartao": 0.965, "web_pix": 0
 PRECO = {"mensal": 39.90, "anual": 299.90 / 12}  # receita bruta por mês (anual: anuidade dividida em 12)
 CUSTO_SERVIR_MES = 4.20
 MESES_VALOR = 3  # horizonte do valor de manter um assinante (D-065); sensibilidade abaixo
-CONVERSAO = {"mensal": 0.99, "anual": 0.208}  # parte de quem anuncia a saída que sai em 60 dias (D-052, 31/05)
+CONVERSAO = {"mensal": 0.967, "anual": 0.836}  # D-067: de quem desliga, quantos saem de fato no fim do período pago (antes: saída em 60 dias, D-052)
 CUSTO_OFERTA = {"mensal": 35.91, "anual": 25.00}  # cupom: 30% por 3 meses no mensal; 1 mês grátis no anual
 CUSTO_EMAIL = 0.01  # push é desprezível (enunciado, seção 03)
 CUSTO_WHATSAPP, TETO_WHATSAPP = 0.40, 1500
@@ -149,7 +149,7 @@ if __name__ == "__main__":
          "que sai do mesmo orçamento.\n",
          "## Premissas\n",
          f"- Valor de manter um assinante: {MESES_VALOR} meses de margem (receita líquida da loja ou do meio de pagamento menos R$ 4,20 de custo de servir). Mensal da loja: R$ {n1(3*(39.90*0.85-4.2),2)}; anual da loja: R$ {n1(3*(299.90/12*0.85-4.2),2)}.",
-         f"- Parte de quem anuncia a saída que de fato sai em 60 dias: mensal {n1(100*CONVERSAO['mensal'],0)}%, anual {n1(100*CONVERSAO['anual'])}% (D-052).",
+         f"- Parte de quem desliga a renovação que de fato sai no fim do período pago: mensal {n1(100*CONVERSAO['mensal'])}%, anual {n1(100*CONVERSAO['anual'])}% (D-067).",
          f"- Cupom: custo de R$ {n1(CUSTO_OFERTA['mensal'],2)} (mensal) ou R$ {n1(CUSTO_OFERTA['anual'],2)} (anual) vezes a taxa de clique do grupo cupom na campanha "
          f"(mensal {n1(100*clique['mensal'])}%, anual {n1(100*clique['anual'])}%), usada como limite superior do resgate. Desafio e conteúdo não têm custo direto. E-mail: R$ 0,01; push: desprezível.",
          "- **Central**: efeito estimado de cada mensagem. **Prudente**: o limite do intervalo de 95% menos favorável, para não apostar num acaso.\n",
