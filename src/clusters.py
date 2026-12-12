@@ -85,10 +85,20 @@ def bruto_30(b):
 
 def base_31_05():
     """As mesmas 5 variáveis, montadas com o que se sabia em 31/05/2026, mais o gabarito da D-053."""
-    T = pd.Timestamp('2026-05-31 23:59:59')
-    b = pd.read_parquet(PROC / 'base_corte_2026-05-31.parquet')
+    return base_em('2026-05-31')
+
+
+def base_em(data):
+    """As mesmas 5 variáveis numa data de fim de mês (ex.: '2026-03-31'), mais o gabarito da D-053.
+
+    Treinos e minutos: os 3 meses que terminam na data. % ao ar livre: de 01/01/2026 até a data (D-071).
+    Precisa de dados/processados/base_corte_<data>.parquet.
+    """
+    T = pd.Timestamp(data + ' 23:59:59')
+    b = pd.read_parquet(PROC / f'base_corte_{data}.parquet')
     pu = pd.read_parquet(PROC / 'painel_uso_assinantes.parquet')
-    g = pu[pu.mes.isin(['2026-03', '2026-04', '2026-05'])].groupby('user_id')
+    meses = [str(p) for p in pd.period_range(end=pd.Period(data, 'M'), periods=3, freq='M')]
+    g = pu[pu.mes.isin(meses)].groupby('user_id')
     tre, minu = b.user_id.map(g.atividades.sum()).fillna(0), b.user_id.map(g.minutos.sum()).fillna(0)
     at = pd.read_parquet(PROC / 'atividades.parquet', columns=['user_id', 'inicio', 'modalidade'])
     at = at[(at.inicio >= '2026-01-01') & (at.inicio <= T)]
@@ -137,16 +147,18 @@ def ic95(p, n):
     return [round(max(0, p - e), 4), round(min(1, p + e), 4)]
 
 
-def main():
-    sys.stdout.reconfigure(encoding='utf-8')
+def segmentar():
+    """Monta os grupos de 30/09 (D-054 com a D-070). Use esta função em qualquer script que precise dos grupos.
+
+    1) os parados saem antes do K-means (D-070); 2) o K-means roda só em quem treinou.
+    Devolve: a base com 'grupo' e 'nome_grupo', as 5 variáveis brutas, a marca de quem entrou no K-means,
+    a régua (para aplicar a outras datas com grupos_em) e o dicionário de nomes.
+    """
     b = montar_base()
     raw = bruto_30(b)
-    # 1) os parados saem antes do K-means (D-070); 2) o K-means roda só em quem treinou
-    parado = eh_parado(raw)
-    ativo = ~parado
+    ativo = ~eh_parado(raw)
     ba = b[ativo]
     regua = Regua().fit(raw[ativo])
-    z = regua.z(raw[ativo])
     lab = regua.km.labels_
     prof0 = ba.assign(g=lab).groupby('g')[['tempo_casa_meses', 'treinos_semana', 'min_por_treino']].median()
     prof0['pct_ar_livre'] = ba.assign(g=lab).groupby('g').pct_ar_livre_2026.median()
@@ -155,6 +167,24 @@ def main():
     b['grupo'] = K
     b.loc[ativo, 'grupo'] = lab
     b['nome_grupo'] = b.grupo.map(nomes)
+    return b, raw, ativo, regua, nomes
+
+
+def grupos_em(raw, regua, nomes):
+    """Aplica a régua de 30/09 às 5 variáveis de outra data: parado pela regra, os outros pelos centros do K-means."""
+    p = eh_parado(raw)
+    g = np.full(len(raw), K)
+    g[~p] = regua.prever(raw[~p])
+    return pd.Series(g, index=raw.index).map(nomes)
+
+
+def main():
+    sys.stdout.reconfigure(encoding='utf-8')
+    b, raw, ativo, regua, nomes = segmentar()
+    parado = ~ativo
+    ba = b[ativo]
+    z = regua.z(raw[ativo])
+    lab = regua.km.labels_
     b[['user_id', 'grupo', 'nome_grupo']].to_parquet(PROC / 'clusters_2026-09-30.parquet', index=False)
 
     # ------------------------------------------------ qualidade da segmentação (só em quem entrou no K-means)
@@ -174,10 +204,7 @@ def main():
 
     # ------------------------------------------------ régua aplicada a 31/05 (saída histórica, D-053)
     b5, raw5 = base_31_05()
-    p5 = eh_parado(raw5)                    # parado em 31/05: nenhum treino de março a maio
-    g5 = np.full(len(b5), K)
-    g5[~p5] = regua.prever(raw5[~p5])
-    b5['nome_grupo'] = pd.Series(g5, index=b5.index).map(nomes)
+    b5['nome_grupo'] = grupos_em(raw5, regua, nomes)   # parado em 31/05: nenhum treino de março a maio
     m5 = b5[~b5.saida_anunciada]
     taxa_base = float(m5.desligou_60d.mean())
     total_des = int(m5.desligou_60d.sum())
