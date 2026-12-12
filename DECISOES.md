@@ -775,3 +775,15 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Aplicação (2026-12-12): src/regua_contato.py (D-061) rodado de novo com a conversão: lucro por onda de R$ 21.252 a R$ 57.683 (antes R$ 23,5 mil a R$ 64,3 mil). src/regra_contato.py (D-064, D-065) já usa 83,6% e 96,7%, mas não roda até src/uplift.py ser adaptado ao modelo_churn atual (a função base_do_corte mudou de nome); os números da D-064 e da D-065 ficam para a régua única.
 - Régua do Henrique recalculada em seguida, com o `campanha_resultados.parquet` de 01/12 já existente (sem rodar `src/uplift.py`) e com o anual valendo uma renovação (`saidas/retorno_acao.md`): ganho líquido por rodada de R$ 46.799 no central e R$ 13.740 no prudente (antes, R$ 32.799 e R$ 14.068), com cerca de 406 retidos até o fim do período pago. Quem recebe cada mensagem no central não mudou. No prudente, mandar desafio para todos passa de R$ 9.004 para −R$ 22.878.
 - Impacto: D-061, D-064, D-065; `src/regua_contato.py`, `src/regra_contato.py`; Slide 5.
+
+## D-068: número oficial da régua · D-061 com a saída efetiva da D-067
+- Data: 2026-12-12 · Responsável: Henrique Barbosa · Status: aceita por Henrique; a confirmar com o Pedro
+- Participantes: proposta e decisão Henrique Barbosa, preparada com o Claude · revisão Pedro Filardi (pendente) · decidida em: 2026-12-12, fora de PR
+- Dimensão: — (decisão e retorno, objetivos 6 e 7)
+- Contexto: havia duas réguas com retornos diferentes (D-061: R$ 21,3 mil a R$ 57,7 mil; D-064 e D-065 recalculadas: R$ 13,7 mil a R$ 46,8 mil). O Slide 5 precisa de uma só.
+- Decisão: a régua única parte da D-061, com a conversão da D-067. Retorno por onda de R$ 21.252 (prudente) a R$ 57.683 (provável), custo de R$ 718. O playbook está em docs/playbook_regua.md. As D-064 e D-065 ficam como histórico e não alimentam o deck.
+- Motivo: a D-061 separa os parados há mais de 30 dias ("não acordar"), grupo em que qualquer mensagem aumentou a saída em cerca de 23 pontos.
+- Alternativas consideradas: a régua das D-064 e D-065 (não separa os parados).
+- Efeito na contagem: 12.503 no modelo = 11.762 contatados + 741 parados sem contato; 2.250 na regra à parte.
+- Limites: o número depende da máquina. Rodando de novo src/regua_contato.py em outro computador, o retorno foi de R$ 19,0 mil a R$ 57,3 mil; vale o saidas/regua_contato.json registrado no repositório. O controle do desafio por push e e-mail ainda precisa ser definido.
+- Impacto: Slide 5; docs/playbook_regua.md; saidas/regua_contato.md (valores atualizados).
