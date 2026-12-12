@@ -808,3 +808,28 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Alternativas consideradas: jul-set para todos (opção B: silhueta 0,236 contra 0,240, estabilidade 0,98 contra 0,97, saída por grupo quase igual, mas o percentual fica instável para quem treina pouco); jul-set com reserva em jan-set para quem tem até 3 treinos (mais uma regra a explicar, com um limite escolhido por nós).
 - Efeito na contagem: 0; a segmentação não muda. Com a opção B, 558 assinantes (3,8% da base) mudariam de grupo. As duas medidas têm correlação de 0,96, e a diferença mediana por pessoa é de 2,7 pontos percentuais.
 - Impacto: `saidas/clusters.md` (cita as janelas); notebook do Charles (a prévia de jul-set pode sair ou ficar marcada como alternativa descartada); responde à pergunta "por que as janelas são diferentes?" na revisão.
+
+## D-072: personas com os Parados como grupo à parte, e gatilhos só com sinais confirmados em duas datas
+- Data: 2026-12-12 · Responsável: Mario · Status: proposta (rascunho, aguardando revisão)
+- Participantes: proposta Mario · revisão Felipe · decidida em <PR ou reunião>
+- Dimensão: — (personas, atividade 4.4; depende da D-070)
+- Contexto: com a D-070, os 737 assinantes sem nenhum treino em jul-set saíram do K-means e viraram o grupo "Parados". O `src/personas.py` ainda refazia a segmentação antiga e parou com erro. Faltava decidir onde os Parados entram nas personas e conferir se os gatilhos de cada persona se repetem em mais de uma data (item 7 da atividade).
+- Decisão:
+  1. Manter as 4 personas (Novato, Treino em casa, Rua no ritmo leve e O atleta, D-055). Os Parados entram como **grupo à parte**, e não como persona: a ação para eles é "não acordar", e quem já desligou a renovação segue a regra à parte (D-052).
+  2. Medir cada sinal em duas datas, 31/03 e 31/05 (régua de 30/09 aplicada às duas, gabarito D-053, sem quem já tinha anunciado a saída). Um sinal só vira gatilho se aumentar a saída nas duas.
+  3. Tirar o chamado técnico dos gatilhos do Novato, da Rua no ritmo leve e do Atleta.
+  4. Comparar o objetivo "bem-estar" sempre na mesma base: entre quem informou o objetivo e, à parte, sobre todos.
+- Motivo:
+  - **Parados:** a persona serve para dar o tom da mensagem, e a régua não manda mensagem para quem está parado. Em agosto, a mensagem fez a saída de quem estava parado havia mais de 30 dias subir de 7,7% para 30,4% (D-059).
+  - **Chamado técnico:** só teve gente suficiente para medir (40 pessoas ou mais com o sinal) em 31/05, então não se confirma em duas datas. Em 30/09, quase sumiu: 14 novatos, 8 da Rua e 4 atletas.
+  - **"Treino caiu forte" e "plano mensal"** aumentam a saída nas duas datas em todas as personas. "14+ dias sem treinar" se confirma no Treino em casa e na Rua, mas não no Novato (30,1% contra 19,3% em 31/03; 18,2% contra 19,0% em 31/05).
+  - **Bem-estar:** o cartão antigo comparava 24% entre quem informou com 6% a 8% sobre todos, misturando bases. Na mesma base: 25% contra 8% a 10% entre quem informou, e 17% contra 6% a 7% sobre todos.
+- Alternativas consideradas: (A) uma quinta persona "Parados": descartada, porque não há mensagem para ela; (C) devolver os Parados às personas de origem: descartada, porque contradiz a D-070; manter o chamado técnico nos gatilhos: descartada, pelo motivo acima.
+- Efeito na contagem: os gatilhos de hoje (30/09) somam 1.012 pessoas, contra 1.049 na versão antiga (segmentação sem os Parados e com o chamado técnico): Novato 170, Treino em casa 193, Rua no ritmo leve 383, Atleta 266. Sem o chamado técnico, o total cai 25 (de 1.037 para 1.012). Cabe no teto de 1.500 WhatsApps por mês. Os 483 Parados que ainda não desligaram ficam sem contato.
+- Limite: "confirmado nas duas datas" só quer dizer que o sinal aumenta a saída nas duas, e não o quanto. "Nenhum seguidor" no Treino em casa, por exemplo, dá 10,6% contra 10,5% em 31/05.
+- Impacto:
+  - `src/clusters.py` ganhou `segmentar()`, `grupos_em()` e `base_em()`, sem mudar nenhum resultado;
+  - `src/personas.py` usa essas funções;
+  - `saidas/personas.json` e `docs/personas.md` foram refeitos;
+  - `docs/playbook_regua.md` (Henrique) pode apontar para as personas novas;
+  - `src/campanha.py` ainda refaz a segmentação antiga, e trocar para `segmentar()` muda os números da D-056 (responsável: Pedro ou Henrique).

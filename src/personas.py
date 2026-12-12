@@ -1,11 +1,14 @@
-"""Números das personas (a partir da segmentação escolhida, D-054).
+"""Números das personas (a partir da segmentação escolhida, D-054, com os Parados da D-070).
 
 4 personas: Novatos, Treino em casa, Rua no ritmo leve e "O atleta" (Intensos + Longões, D-055).
-Para cada persona calcula, só com agregados:
+Os Parados (D-070) entram como GRUPO À PARTE, e não como persona: a régua não fala com eles ("não acordar").
+Para cada persona (e para o grupo à parte) calcula, só com agregados:
   - perfil e valor em 30/09 (tamanho, plano, canal de cobrança, objetivo, receita mensal estimada);
   - saída histórica (régua de 30/09 aplicada em 31/05, gabarito D-053, sem saída anunciada, D-052) e sinais;
+  - cada sinal medido em DUAS datas (31/03 e 31/05): só vale como gatilho se aumentar a saída nas duas;
   - o gatilho de cada persona HOJE (30/09): quantas pessoas estão com o sinal e ainda não anunciaram a saída,
     para dimensionar a ação contra a capacidade do CRM (WhatsApp 1.500/mês, CS 300/mês, enunciado seção 03).
+  - o objetivo "bem-estar" sempre na mesma base (entre quem informou o objetivo, e também sobre todos).
 
 Grava saidas/personas.json. Uso, da raiz:  .venv\\Scripts\\python.exe src\\personas.py
 """
@@ -19,8 +22,7 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[1]
 PROC = RAIZ / 'dados' / 'processados'
 sys.path.insert(0, str(RAIZ / 'src'))
-from clusters import LIQ, Regua, base_31_05, bruto_30, nomear  # noqa: E402
-from clusters_cenarios import montar_base  # noqa: E402
+from clusters import LIQ, PARADOS, base_em, grupos_em, segmentar  # noqa: E402
 
 PROVA_CONCLUIDA = r'completei|conclu[ií]d|feita ✅|terminei (minha|uma|um|a) |medalha no peito'   # mesma regra de src/motivos.py
 PERSONAS = {
@@ -29,6 +31,8 @@ PERSONAS = {
     'O corredor de rua no ritmo leve': ['Rua no ritmo leve'],
     'O atleta': ['Intensos', 'Longões'],
 }
+GRUPO_A_PARTE = {'Parados (grupo à parte)': [PARADOS]}   # D-070: sem persona; a ação é não acordar
+DATAS_SINAL = ['2026-03-31', '2026-05-31']               # item 7: o sinal precisa aparecer nas duas
 
 
 def taxa(s):
@@ -37,14 +41,7 @@ def taxa(s):
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
-    b = montar_base()
-    regua = Regua().fit(bruto_30(b))
-    lab = regua.km.labels_
-    g = b.assign(g=lab)
-    prof = g.groupby('g')[['tempo_casa_meses', 'treinos_semana', 'min_por_treino']].median()
-    prof['pct_ar_livre'] = g.groupby('g').pct_ar_livre_2026.median()
-    nomes = nomear(prof)
-    b['nome_grupo'] = pd.Series(lab, index=b.index).map(nomes)
+    b, _, _, regua, nomes = segmentar()      # a mesma regra do src/clusters.py (D-070), num lugar só
     conf = pd.read_parquet(PROC / 'clusters_2026-09-30.parquet').set_index('user_id').nome_grupo
     assert (b.set_index('user_id').nome_grupo == conf.reindex(b.user_id).values).all(), 'grupos diferentes do arquivo gravado'
 
@@ -59,17 +56,23 @@ def main():
     b['mrr_liq'] = np.where(b.plano == 'mensal', 39.90, 299.90 / 12) * b.canal_cobranca.map(LIQ).fillna(.85)
 
     # saída histórica (31/05)
-    b5, raw5 = base_31_05()
-    b5['nome_grupo'] = pd.Series(regua.prever(raw5), index=b5.index).map(nomes)
-    m5 = b5[~b5.saida_anunciada]
+    hist = {}                                # por data: quem ainda não tinha anunciado a saída, com o grupo naquela data
+    for data in DATAS_SINAL:
+        bd, rawd = base_em(data)
+        bd['nome_grupo'] = grupos_em(rawd, regua, nomes)
+        hist[data] = bd[~bd.saida_anunciada]
+    m5 = hist['2026-05-31']
     base_taxa, total_des = float(m5.desligou_60d.mean()), int(m5.desligou_60d.sum())
 
-    # gatilho de cada persona: o sinal que mais aumentou a saída dentro dela em 31/05 (seção 7 da aba Segmentação escolhida)
+    # gatilho de cada persona: o sinal que mais aumentou a saída dentro dela, desde que se confirme em 31/03 e em 31/05.
+    # O chamado técnico saiu dos gatilhos: só aparece em 31/05 e quase sumiu em 30/09 (4 a 14 pessoas por persona).
     gatilhos = {
-        'O novato que ainda está chegando': ('treino caiu forte nas últimas 4 semanas (ou chamado técnico)', lambda s: s.queda_forte | s.chamado_tecnico_90d),
+        'O novato que ainda está chegando': ('treino caiu forte nas últimas 4 semanas', lambda s: s.queda_forte),
         'Quem treina em casa': ('14+ dias sem treinar (ainda treinou em 2026)', lambda s: s.parado_14d & (s.treinos_3m > 0)),
-        'O corredor de rua no ritmo leve': ('treino caiu forte nas últimas 4 semanas (ou chamado técnico)', lambda s: s.queda_forte | s.chamado_tecnico_90d),
-        'O atleta': ('treino caiu forte, chamado técnico ou post de prova concluída nos últimos 30 dias', lambda s: s.queda_forte | s.chamado_tecnico_90d | s.prova_concluida_30d),
+        'O corredor de rua no ritmo leve': ('treino caiu forte nas últimas 4 semanas', lambda s: s.queda_forte),
+        'O atleta': ('treino caiu forte ou post de prova concluída nos últimos 30 dias', lambda s: s.queda_forte | s.prova_concluida_30d),
+        # D-070: os parados não recebem contato (régua: "não acordar"); o "gatilho" aqui só conta quem fica sem contato
+        'Parados (grupo à parte)': ('nenhum contato ("não acordar"); quem já desligou segue a regra de reversão (D-052)', lambda s: s.user_id.notna()),
     }
     extras = {  # contagens de apoio, hoje, entre quem ainda não anunciou a saída
         'no_1o_ou_2o_mes': lambda s: s.tempo_casa_meses <= 2,
@@ -87,25 +90,39 @@ def main():
         'Nenhum seguidor': lambda h: h.seguidores.fillna(0) == 0,
         'Anual que renova nos 60 dias': lambda h: (h.plano == 'anual') & h.renova_em_60d,
     }
-    out = {'base_taxa': round(base_taxa, 4), 'n_base': len(b), 'mrr_total': round(float(b.mrr_liq.sum()), 0), 'personas': []}
-    for nome, grupos in PERSONAS.items():
+    out = {'base_taxa': round(base_taxa, 4), 'n_base': len(b), 'mrr_total': round(float(b.mrr_liq.sum()), 0),
+           'datas_sinal': DATAS_SINAL, 'personas': [], 'grupo_a_parte': []}
+    informou = ~b.objetivo.isin(['nao_informado', 'sem_onboarding'])
+    for nome, grupos in {**PERSONAS, **GRUPO_A_PARTE}.items():
         s = b[b.nome_grupo.isin(grupos)]
         h = m5[m5.nome_grupo.isin(grupos)]
         livre = s[~s.saida_anunciada]
         txt, regra = gatilhos[nome]
         gat = livre[regra(livre)]
+        # item 7: cada sinal medido em 31/03 e em 31/05; "confirmado" se aumenta a saída nas duas datas
         drv = []
         for sn, f in sinais5.items():
-            mk = f(h)
-            if mk.sum() >= 40 and (~mk).sum() >= 40:
-                drv.append({'sinal': sn, 'pct': round(float(mk.mean()), 3), 'com': taxa(h[mk].desligou_60d), 'sem': taxa(h[~mk].desligou_60d), 'n_com': int(mk.sum())})
+            por_data = {}
+            for data, md in hist.items():
+                hd = md[md.nome_grupo.isin(grupos)]
+                mk = f(hd)
+                if mk.sum() >= 40 and (~mk).sum() >= 40:
+                    por_data[data] = {'com': taxa(hd[mk].desligou_60d), 'sem': taxa(hd[~mk].desligou_60d), 'n_com': int(mk.sum())}
+            if '2026-05-31' in por_data:
+                d5 = por_data['2026-05-31']
+                drv.append({'sinal': sn, 'pct': round(float(f(h).mean()), 3), 'com': d5['com'], 'sem': d5['sem'], 'n_com': d5['n_com'],
+                            'por_data': por_data,
+                            'confirmado': len(por_data) == len(hist) and all(v['com'] > v['sem'] for v in por_data.values())})
         drv.sort(key=lambda d: -(d['com'] - d['sem']))
         obj = s.objetivo[~s.objetivo.isin(['nao_informado', 'sem_onboarding'])].value_counts(normalize=True)
         p = {
             'persona': nome, 'grupos': grupos, 'n': int(len(s)), 'pct': round(len(s) / len(b), 4),
+            # item 6: bem-estar sempre na mesma base, nas duas leituras
+            'bem_estar': {'entre_quem_informou': round(float((s[informou[s.index]].objetivo == 'bem_estar').mean()), 3),
+                          'sobre_todos': round(float((s.objetivo == 'bem_estar').mean()), 3)},
             'sub': {gr: {'n': int((s.nome_grupo == gr).sum()), 'saida': taxa(h[h.nome_grupo == gr].desligou_60d)} for gr in grupos},
             'mediana': {'tempo_casa_meses': round(float(s.tempo_casa_meses.median()), 1), 'treinos_semana': round(float(s.treinos_semana.median()), 2),
-                        'min_por_treino': round(float(s.min_por_treino.median()), 1), 'pct_ar_livre': round(float(s.pct_ar_livre_2026.median()), 2),
+                        'min_por_treino': None if s.min_por_treino.isna().all() else round(float(s.min_por_treino.median()), 1), 'pct_ar_livre': round(float(s.pct_ar_livre_2026.median()), 2),
                         'seguidores': float(s.seguidores.median()), 'idade': float(s.idade.median())},
             'mensal': round(float((s.plano == 'mensal').mean()), 3),
             'loja': round(float(s.canal_cobranca.isin(['app_store', 'google_play']).mean()), 3),
@@ -127,13 +144,13 @@ def main():
                         'mrr_mes': round(float(gat.mrr_liq.sum()), 0)},
             'hoje': {k: int(f(livre).sum()) for k, f in extras.items()},
         }
-        out['personas'].append(p)
+        out['grupo_a_parte' if nome in GRUPO_A_PARTE else 'personas'].append(p)
         print(f"{nome:34s} {p['pct']:6.1%} saída {p['saida']:6.1%} gatilho hoje {p['gatilho']['n']:5d} ({p['gatilho']['pct_persona']:.0%}) anunciados {p['saida_anunciada']}")
         print('     hoje', p['hoje'], 'gatilho', p['gatilho'])
-        print('    ', p['sub'], 'mensal', p['mensal'], 'loja', p['loja'], 'obj', p['objetivo_top'], 'prova30', p['prova_concluida_30d'], 'chamado', p['chamado_tecnico_90d'])
+        print('    ', p['sub'], 'mensal', p['mensal'], 'loja', p['loja'], 'obj', p['objetivo_top'], 'bem-estar', p['bem_estar'], 'prova30', p['prova_concluida_30d'], 'chamado', p['chamado_tecnico_90d'])
         for d in p['drivers']:
-            print('      ', d)
-    out['gatilho_total'] = sum(p['gatilho']['n'] for p in out['personas'])
+            print('      ', d['sinal'], '| 31/05', d['com'], 'x', d['sem'], '| por data', {k[5:]: (v['com'], v['sem']) for k, v in d['por_data'].items()}, '| confirmado' if d['confirmado'] else '| NÃO confirmado')
+    out['gatilho_total'] = sum(p['gatilho']['n'] for p in out['personas'])   # só as personas: os parados não recebem contato
     out['anunciados_total'] = int(b.saida_anunciada.sum())
     (RAIZ / 'saidas' / 'personas.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     print('gatilho total', out['gatilho_total'], 'anunciados', out['anunciados_total'])

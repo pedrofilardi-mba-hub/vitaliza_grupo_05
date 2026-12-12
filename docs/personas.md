@@ -1,23 +1,28 @@
 # Personas da Vitaliza
 
-Quatro personas a partir da segmentação escolhida (D-054), no formato da Aula 4: contexto, conflito, evidência, resolução, decisão e limite. "O atleta" junta Intensos e Longões (D-055, aceita).
+Quatro personas e um grupo à parte, a partir da segmentação escolhida (D-054) com a correção dos Parados (D-070). "O atleta" junta Intensos e Longões (D-055). Os **Parados** não viram persona: a régua não fala com eles ("não acordar"), então eles aparecem como **grupo à parte** (D-072, proposta).
+
+Cada cartão começa por **quem é** a pessoa (como treina, de onde veio, o que quer) e só depois mostra a saída. A persona muda o **tom** da mensagem; quem recebe, por qual canal e com qual oferta é decidido pela régua (`docs/playbook_regua.md`, D-068 e D-069).
 
 **De onde vêm os números:**
 - `src/personas.py` → `saidas/personas.json`.
 - **Perfil, valor e gatilho:** base ativa de 30/09/2026 (14.753 assinantes).
+- **Objetivo:** entre quem informou o objetivo no cadastro (cerca de 70% em todas as personas).
 - **Saída:** a régua de 30/09 aplicada à base de 31/05/2026. Mede quem desligou a renovação ou cancelou pelo site nos 60 dias seguintes (D-053), sem quem já tinha anunciado a saída (D-052). A média da base é **14,8%**.
+- **Sinais:** medidos em **duas datas**, 31/03 e 31/05. Um sinal só vira gatilho se aumentar a saída nas duas.
 - **Gatilho:** quantas pessoas estão com o sinal **hoje** (30/09) e ainda não anunciaram a saída.
 
 ## Resumo
 
-| Persona | Grupos | % base | Saída em 60 dias | % das saídas | % da receita mensal | Prioridade | Com o gatilho hoje |
-|---|---|---|---|---|---|---|---|
-| O novato que ainda está chegando | Novatos | 20,3% | **19,0%** | 28% | 22% | **Agir já** | 182 (e 2.026 no 1º ou 2º mês) |
-| O atleta | Intensos + Longões | 21,6% | **17,4%** | 28% | 22% | **Agir já** | 308 |
-| O corredor de rua no ritmo leve | Rua no ritmo leve | 28,2% | 13,6% | 24% | 26% | Monitorar com gatilho | 365 (e 1.105 já desligaram) |
-| Quem treina em casa | Treino em casa | 29,8% | 10,5% (a menor) | 20% | 30% | Proteger | 194 |
+| | Quem é, em uma frase | % base | Saída em 60 dias | % das saídas | % da receita mensal | Com o gatilho hoje |
+|---|---|---|---|---|---|---|
+| **O novato que ainda está chegando** | Chegou há pouco, muitas vezes por influenciador, e ainda não tem rotina nem rede | 20,3% | **19,0%** | 28% | 22% | 170 (e 2.018 no 1º ou 2º mês) |
+| **O atleta** | Treina muito ou longe, quase tudo na rua, com uma meta de prova | 19,7% | **17,8%** | 26% | 20% | 266 |
+| **O corredor de rua no ritmo leve** | Veterano anual que corre pouco, mas ainda corre | 26,3% | 14,0% | 23% | 25% | 383 |
+| **Quem treina em casa** | Treina em vídeo, com regularidade, buscando saúde e bem-estar | 28,7% | 10,5% (a menor) | 20% | 29% | 193 |
+| *Parados (grupo à parte)* | *Anual antigo que não treina há meses* | *5,0%* | *10,7%* | *3%* | *4%* | *483 sem contato* |
 
-As quatro personas cobrem 100% da base. Os gatilhos somam **1.049 pessoas hoje**, um número que cabe no teto de **1.500 WhatsApps por mês** do CRM. Os **2.250** que já desligaram a renovação seguem a regra à parte (D-052).
+As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das personas somam **1.012 pessoas hoje**, dentro do teto de **1.500 WhatsApps por mês** do CRM. Os **2.250** que já desligaram a renovação seguem a regra à parte (D-052).
 
 ---
 
@@ -25,34 +30,30 @@ As quatro personas cobrem 100% da base. Os gatilhos somam **1.049 pessoas hoje**
 
 > "Assinei porque vi o perfil de uma influenciadora. Ainda estou descobrindo o app e não conheço ninguém por aqui."
 
-**Contexto.**
+**Quem é.**
+- **Como treina:** mediana de 1,1 treino por semana, 43 minutos por treino, 72% ao ar livre.
+- **De onde veio:** **27% vieram por influenciador**, contra 13% a 16% nas outras personas. Mediana de **1,3 mês de casa** e **nenhum seguidor**.
+- **O que quer:** estética 23%, saúde 22%, companhia 16%.
+- **Contrato:** 57% no plano mensal; 70% pagam pela loja do celular.
 - **Tamanho:** 3.002 assinantes (20,3% da base), 22% da receita mensal.
-- **Uso:** mediana de **1,3 mês de casa**, 1,1 treino por semana, 43 minutos por treino, 71% ao ar livre e **nenhum seguidor**.
-- **Contrato:** 58% no plano mensal; 70% pagam pela loja do celular.
-- **Origem:** **27% vieram por influenciador**, o dobro dos outros grupos.
-- **Objetivo** (de quem informou): estética 23%, saúde 22%, companhia 16%.
 
 **Conflito.** Ainda não criou rotina nem rede no app. Quem está no mensal decide de novo a cada mês. Quem veio por influenciador chega com uma expectativa que o app precisa cumprir rápido.
 
 **Evidência.**
-- **Saída:** **19,0%** em 60 dias, a maior das personas. Responde por **28% de todas as saídas**.
-- **Por plano:** mensal 22,0%; anual 14,8%. Um novato anual sai tanto quanto a média da base.
-- **Sinal que mais pesa:** quando o treino **cai forte** nas últimas 4 semanas, a saída sobe para 24,9% (contra 18,5% sem a queda).
-- **Problema técnico:** em maio, quem abriu chamado técnico saiu **35,8%** (contra 18,3%). Em setembro, quase não há chamados (14 pessoas).
-- **Um alarme que não funciona aqui:** ficar 14 dias sem treinar **não** muda a saída do novato (19,1% contra 19,0%). Para ele, o alarme é a queda do treino, e não a pausa.
+- **Saída:** **19,0%** em 60 dias, a maior das personas, e **28% de todas as saídas**.
+- **Por plano:** mensal 22,0%; anual 14,7%.
+- **Sinal confirmado nas duas datas:** quando o treino **cai forte** nas últimas 4 semanas, a saída sobe para 24,1% (contra 18,6% sem a queda) em 31/05, e para 24,5% (contra 19,4%) em 31/03.
+- **Um alarme que não funciona aqui:** ficar 14 dias sem treinar **não** se confirma. Em março aumentava a saída (30,1% contra 19,3%), em maio não (18,2% contra 19,0%). Para o novato, o alarme é a queda do treino, e não a pausa.
 
-**Resolução.** Primeiras semanas guiadas, uma primeira meta curta, conexão com outras pessoas e suporte rápido quando algo falha.
+**Gatilho.** Treino caiu forte nas últimas 4 semanas: **170 pessoas hoje** (109 mensais, 61 anuais). Além disso, os **2.018** no 1º ou 2º mês são o público da trilha de boas-vindas.
 
-**Decisão.**
-- **Preventiva, para todos:** os **2.026** no 1º ou 2º mês recebem uma trilha de boas-vindas por push e e-mail. A trilha traz um plano de treino personalizado (sem custo) e uma sugestão de quem seguir. Custo de e-mail: cerca de R$ 80 por mês (4 envios a R$ 0,01).
-- **Gatilho:** treino caiu forte nas últimas 4 semanas, ou chamado técnico. São **182 pessoas hoje** (119 mensais, 63 anuais).
-- **Ação no gatilho:** WhatsApp (R$ 0,40) com o plano personalizado e um convite para um grupo de treino. **Sem desconto de primeira:** o problema é rotina, não preço.
-- **Hipótese a testar:** o novato que segue pelo menos uma pessoa no 1º mês sai menos. Teste sorteado: metade recebe a sugestão de quem seguir.
+**Tom da mensagem.** Criar o hábito, com uma meta curta: *"Seu desafio de 6 semanas para criar o hábito: 3 treinos curtos por semana."*
+
+**Ação de produto (sem custo de contato).** Trilha de boas-vindas com plano de treino personalizado e sugestão de quem seguir. Hipótese a testar: o novato que segue pelo menos uma pessoa no 1º mês sai menos.
 
 **Limite.**
 - Não sabemos o que o influenciador prometeu.
-- A saída é a de maio medida com a régua de hoje.
-- O problema técnico, forte em maio, quase sumiu em setembro.
+- O chamado técnico pesava em maio (36,0% de saída com chamado, contra 18,2%), mas não tinha gente suficiente para medir em março e quase sumiu em setembro (14 pessoas). Saiu do gatilho; vale confirmar com a empresa se o app foi corrigido.
 
 ---
 
@@ -60,40 +61,31 @@ As quatro personas cobrem 100% da base. Os gatilhos somam **1.049 pessoas hoje**
 
 > "Treino para provas. Quando termino uma, preciso da próxima meta, senão perco o motivo."
 
-**Contexto.**
-- **Tamanho:** 3.194 assinantes (21,6% da base), 22% da receita mensal. São dois jeitos de treinar:
-  - **Intensos** (2.359): 3,9 treinos por semana;
-  - **Longões** (835): 84 minutos por treino.
-- **Uso:** cerca de 9 a 10 meses de casa, quase tudo ao ar livre.
-- **Perfil:** os mais avançados (21% dos intensos e 30% dos longões).
-- **Objetivo:** desempenho 20% e saúde 23%.
+**Quem é.**
+- **Como treina:** dois jeitos. Os **Intensos** (2.088) treinam 4 vezes por semana; os **Longões** (813) fazem treinos de 84 minutos. Quase tudo ao ar livre (80%).
+- **De onde veio:** cerca de 9 meses de casa; 24% se declaram avançados, a maior fatia entre as personas.
+- **O que quer:** saúde 22% e **desempenho 21%**, o dobro das outras personas.
+- **Prova recente:** **5,0%** postaram uma prova concluída em setembro, contra 1,3% dos novatos.
 - **Contrato:** 45% no plano mensal.
-- **Prova recente:** 4,9% postaram uma **prova concluída** em setembro (129 pessoas), contra 1,3% dos novatos.
+- **Tamanho:** 2.901 assinantes (19,7% da base), 20% da receita mensal.
 
-**Conflito.**
-- Treina para uma meta, e quando a meta é cumprida o motivo para pagar some. "Objetivo cumprido" foi a resposta mais comum na pesquisa de saída (82 respostas), e o post de prova concluída é 7,9 vezes mais comum entre quem desliga.
-- Quem treina muito também sente mais qualquer falha do app (GPS, relógio).
+**Conflito.** Treina para uma meta, e quando a meta é cumprida o motivo para pagar some. O post de prova concluída é **7,9 vezes** mais comum entre quem desliga a renovação (`saidas/motivos_desligamento.md`). Quem treina muito também sente mais qualquer falha do app (GPS, relógio).
 
 **Evidência.**
-- **Saída:** **17,4%** em 60 dias (intensos 17,9%, longões 15,5%), 28% das saídas. Treinar muito **não** segura a pessoa.
-- **Queda do treino:** com queda forte, 25,1% (contra 16,8%).
-- **Problema técnico:** com chamado técnico em maio, 24,8% (contra 16,6%).
-- **Longões sem rede:** nos longões, quem não tem nenhum seguidor sai 24,4% (contra 12,8%).
+- **Saída:** **17,8%** em 60 dias (Intensos 18,6%, Longões 14,9%), 26% das saídas. Treinar muito **não** segura a pessoa.
+- **Por plano:** mensal 21,1%; anual 14,9%.
+- **Sinal confirmado nas duas datas:** com **queda forte** do treino, 24,0% (contra 17,3%) em 31/05 e 29,9% (contra 18,0%) em 31/03.
 
-**Resolução.** A próxima meta, logo depois de cumprir a anterior. Para quem treina sozinho e longe, uma comunidade.
+**Gatilho.** Treino caiu forte ou post de prova concluída nos últimos 30 dias: **266 pessoas hoje** (125 mensais, 141 anuais).
 
-**Decisão.**
-- **Gatilhos:** post de prova concluída, queda forte do treino ou chamado técnico. São **308 pessoas hoje**.
-- **Ação no gatilho:**
-  - **prova concluída:** push e e-mail com a "próxima prova" e um plano personalizado para ela;
-  - **queda forte:** WhatsApp;
-  - **longão sem seguidor:** convite para um grupo de treino longo.
-- **Sem desconto:** o motivo não é preço.
-- **Hipótese a testar:** oferecer a próxima meta na semana seguinte à prova reduz o desligamento. Comparar com quem recebe a mensagem 30 dias depois.
+**Tom da mensagem.** A próxima meta: *"Correu a meia? Sua próxima meta está pronta: um plano de 10 semanas para baixar o seu tempo."*
+
+**Ação de produto.** Oferecer a próxima prova logo depois da anterior. Hipótese a testar: a próxima meta na semana seguinte à prova reduz o desligamento, comparando com quem recebe 30 dias depois.
 
 **Limite.**
-- Junta quem treina muito e quem treina longe. O cartão mostra os dois.
-- A leitura de "prova concluída" é por palavras-chave; a leitura com IA vem no objetivo 5.
+- Junta quem treina muito e quem treina longe; o cartão mostra os dois.
+- A leitura de "prova concluída" é por palavras-chave.
+- "Nenhum seguidor" aumenta a saída nas duas datas, mas pouco (19,2% contra 17,4% em 31/05).
 
 ---
 
@@ -101,34 +93,34 @@ As quatro personas cobrem 100% da base. Os gatilhos somam **1.049 pessoas hoje**
 
 > "Corro há mais de um ano, mas ultimamente saio menos. O plano anual se renova sozinho."
 
-**Contexto.**
-- **Tamanho:** 4.165 assinantes (28,2% da base), 26% da receita mensal.
-- **Uso:** 13,2 meses de casa, 1,4 treino por semana, 45 minutos por treino, 81% ao ar livre, 2 seguidores.
-- **Contrato:** o grupo mais anual (71%). A maior receita acumulada por pessoa (mediana de R$ 472).
-- **Objetivo:** saúde 26%, companhia 19%.
+**Quem é.**
+- **Como treina:** 1,6 treino por semana, 46 minutos por treino, 80% ao ar livre. **Todos treinaram nos últimos 3 meses**: quem parou de vez agora está nos Parados (D-070).
+- **De onde veio:** veterano, com 12,9 meses de casa e 2 seguidores.
+- **O que quer:** saúde 27%, **companhia 19%**, estética 15%.
+- **Contrato:** a persona mais anual (65%). A maior receita acumulada por pessoa entre as personas (mediana de R$ 463).
+- **Tamanho:** 3.880 assinantes (26,3% da base), 25% da receita mensal.
 
 **Conflito.**
-- É veterano, mas está em ritmo baixo: 13% não treinaram nenhuma vez em 3 meses.
-- Como é anual, pode parar de treinar e continuar pagando sem sentir. A decisão só chega na renovação.
-- **1 em cada 4 já desligou a renovação** (1.105 pessoas).
+- É veterano, mas está em ritmo baixo: 21% estão há 14 dias ou mais sem treinar.
+- Como é anual, pode diminuir o ritmo e continuar pagando sem sentir. A decisão só chega na renovação.
+- **907 (23%) já desligaram a renovação.**
 
 **Evidência.**
-- **Saída:** 13,6% em 60 dias, abaixo da média. Mas, por ser grande, o grupo responde por **24% das saídas**.
-- **Queda do treino:** com queda forte, a saída quase dobra (22,6% contra 12,4%).
-- **Por plano:** mensal 18,2%; anual 10,9%.
+- **Saída:** 14,0% em 60 dias, abaixo da média. Mas, por ser grande, a persona responde por **23% das saídas**.
+- **Por plano:** mensal 17,9%; anual 11,1%.
+- **Sinais confirmados nas duas datas:**
+  - **queda forte** do treino: 23,5% (contra 12,6%) em 31/05 e 17,1% (contra 13,7%) em 31/03;
+  - **14 dias ou mais sem treinar:** 18,3% (contra 13,7%) e 19,2% (contra 13,6%).
 
-**Resolução.** Um desafio que traga o ritmo de volta **antes** da renovação.
+**Gatilho.** Treino caiu forte nas últimas 4 semanas: **383 pessoas hoje** (174 mensais, 209 anuais).
 
-**Decisão.**
-- **Gatilho:** treino caiu forte nas últimas 4 semanas. São **365 pessoas hoje** (165 mensais e 200 anuais).
-- **Ação no gatilho:** push com um desafio de 6 semanas. O desafio é uma das mensagens da campanha de agosto, e o resultado da campanha dirá se funciona.
-- **Anual a até 60 dias da renovação e com risco alto:** WhatsApp e, só então, 1 mês grátis (R$ 25).
-- **Os 1.105 que já desligaram:** regra à parte (D-052). Tentar reverter antes do fim do período pago.
-- **Cuidado com os parados há 3 meses (372):** lembrar que pagam por algo que não usam pode **precipitar** a saída (os "não perturbe" do enunciado). Testar antes de contatar.
-- **Hipótese a testar:** o desafio na janela de queda reativa mais que o desafio para todos.
+**Tom da mensagem.** Retomar o ritmo antes da renovação: *"Que tal voltar ao seu ritmo? 6 semanas, começando com uma saída leve."* Como a companhia pesa, vale convidar para um grupo de corrida.
+
+**Ação de produto.** Grupos de corrida e desafios coletivos, que dão companhia e ritmo.
 
 **Limite.**
-- É o grupo mais "médio" da base e pode esconder subgrupos: quem parou de vez e quem só desacelerou.
+- Com a correção, a persona perdeu os 548 parados e recebeu 280 pessoas que antes eram Intensos: treinam cerca de 3 vezes por semana e estavam na fronteira entre os dois grupos. No saldo, foi de 4.165 para 3.880 (D-070).
+- O chamado técnico pesava em maio, mas não se confirma em março; saiu do gatilho.
 
 ---
 
@@ -136,50 +128,67 @@ As quatro personas cobrem 100% da base. Os gatilhos somam **1.049 pessoas hoje**
 
 > "Treino na sala, com os vídeos, umas duas vezes por semana. É o meu momento."
 
-**Contexto.**
-- **Tamanho:** 4.392 assinantes (29,8% da base), a **maior fatia da receita mensal (30%)**.
-- **Uso:** 11,4 meses de casa, 2 treinos por semana, 42 minutos por treino, **só 15% ao ar livre** (o resto em vídeo), 2 seguidores.
-- **Contrato:** 43% no plano mensal.
-- **Objetivo:** saúde 26%, **bem-estar 24%** (contra 6% a 8% nos outros grupos), companhia 20%.
+**Quem é.**
+- **Como treina:** 2,1 treinos por semana, 42 minutos por treino, **só 15% ao ar livre** (o resto em vídeo), 2 seguidores.
+- **De onde veio:** 11,4 meses de casa.
+- **O que quer:** saúde 26%, **bem-estar 25%**, companhia 20%. O bem-estar pesa 2 a 3 vezes mais que nas outras personas: 25% contra 8% a 10% entre quem informou o objetivo (17% contra 6% a 7% sobre todos).
+- **Contrato:** 45% no plano mensal.
+- **Tamanho:** 4.233 assinantes (28,7% da base), a **maior fatia da receita mensal (29%)**.
 
 **Conflito.** A rotina é regular, mas depende de conteúdo novo. Quando a pessoa para por duas semanas, o hábito se rompe.
 
 **Evidência.**
 - **Saída:** **10,5%**, a menor das personas, e 20% das saídas.
-- **Por plano:** mensal 13,6%; anual 7,5%.
-- **Sinal que mais pesa:** ficar **14 dias ou mais sem treinar** dobra a saída (19,6% contra 9,8%).
-- **Já decidiram:** 598 já desligaram a renovação (13,6%).
+- **Por plano:** mensal 13,7%; anual 7,4%.
+- **Sinal confirmado nas duas datas:** ficar **14 dias ou mais sem treinar** dobra a saída: 21,4% (contra 9,9%) em 31/05 e 26,9% (contra 13,7%) em 31/03.
+- **Já decidiram:** 528 já desligaram a renovação (12,5%).
 
-**Resolução.** Novidade no catálogo e um lembrete gentil quando a rotina para.
+**Gatilho.** 14 dias ou mais sem treinar, para quem treinou nos últimos 3 meses: **193 pessoas hoje** (70 mensais, 123 anuais).
 
-**Decisão.**
-- **Gatilho:** 14 dias ou mais sem treinar, para quem treinou nos últimos 3 meses. São **194 pessoas hoje**.
-- **Ação no gatilho:** push e e-mail com um programa novo em vídeo (plano personalizado, sem custo).
-- **Sem desconto e sem WhatsApp:** é o grupo a **proteger**. Gastar contato caro aqui tira contato de quem precisa.
-- **Hipótese a testar:** o lembrete depois de 14 dias aumenta a retomada sem aumentar o desligamento. Testar contra um grupo sem lembrete.
+**Tom da mensagem.** Novidade no catálogo, com cuidado de bem-estar: *"Chegou programa novo em vídeo: 6 semanas para fazer na sala."*
+
+**Ação de produto.** Programas novos em vídeo com frequência. É a persona a **proteger**: a menor saída e a maior receita.
 
 **Limite.**
 - O % de vídeo não diz se a pessoa prefere treinar em casa ou se não tem onde treinar.
-- O objetivo falta para 30% da base.
+- O objetivo falta para cerca de 30% da base.
 
 ---
 
-## Prioridade preliminar: agir já × monitorar
+## Grupo à parte: os Parados
 
-| Ordem | Persona | Por quê | Canal principal | Oferta |
-|---|---|---|---|---|
-| 1 | O novato | A maior saída (19,0%) e 28% das saídas; ainda dá tempo de criar o hábito | Push e e-mail para todos; WhatsApp no gatilho | Plano personalizado; sem desconto de primeira |
-| 2 | O atleta | Saída alta (17,4%) apesar de treinar muito; o motivo (meta cumprida) é previsível | Push e e-mail; WhatsApp na queda forte | Próxima meta e plano para a prova |
-| 3 | O corredor de rua no ritmo leve | Saída menor, mas 24% das saídas e 1.105 já desligaram | Push; WhatsApp ou CS para anual perto da renovação | Desafio; 1 mês grátis só no anual de risco alto |
-| 4 | Quem treina em casa | A menor saída e a maior receita: proteger, sem gastar contato caro | Push e e-mail | Programa novo em vídeo |
+**Quem são.** Os **737** assinantes (5,0% da base) que **não treinaram nenhuma vez** nos 3 meses antes de 30/09 (D-070).
+- **99,6% anuais**, com a maior antiguidade da base (mediana de 15,7 meses de casa) e mediana de **134 dias sem treinar**.
+- O objetivo é parecido com o das outras personas (estética 22%, saúde 20%): o que os define é o comportamento, não o perfil.
+- Respondem por 4% da receita mensal e têm a maior receita acumulada por pessoa (mediana de R$ 510).
 
-**Esta prioridade é preliminar.**
-- A regra final de quem contatar junta três coisas: o risco de cada pessoa (modelo de churn, objetivo 4), o efeito de cada mensagem medido na campanha de agosto (objetivo 6) e o custo dos canais e das ofertas (objetivo 7).
-- As personas dizem **qual mensagem** usar; o modelo diz **em quem**.
+**Por que não são uma persona.** A persona serve para dar o tom da mensagem, e a régua não manda mensagem para quem está parado. Em agosto, quem estava parado havia mais de 30 dias e recebeu mensagem saiu muito mais (de 7,7% para 30,4%, D-059): lembrar que paga por algo que não usa precipita a saída.
+
+**Os números.**
+- **254 (34,5%) já desligaram a renovação**: seguem a regra de reversão (D-052).
+- **Os outros 483 seguem pagando em silêncio.** Em 31/05, quem estava parado e ainda não tinha desligado saiu **menos** que a média nos 60 dias seguintes: 10,7%, contra 14,8% da base. É o retrato do "não perturbe".
+
+**A ação.** **Não acordar**: nenhum contato. Acompanhar a saída deles contra a de agosto.
+
+**Limite.** A régua usa uma regra mais ampla para "não acordar" (mais de 30 dias sem treinar, 741 pessoas no playbook). Os Parados (zero treinos em 3 meses) são a parte que parou de vez; quem está numa pausa de 1 ou 2 meses continua na sua persona (D-070).
+
+---
+
+## Prioridade preliminar
+
+| Ordem | Persona | Por quê |
+|---|---|---|
+| 1 | O novato | A maior saída (19,0%) e 28% das saídas; ainda dá tempo de criar o hábito |
+| 2 | O atleta | Saída alta (17,8%) apesar de treinar muito; o motivo (meta cumprida) é previsível |
+| 3 | O corredor de rua no ritmo leve | Saída menor, mas 23% das saídas e 907 já desligaram |
+| 4 | Quem treina em casa | A menor saída e a maior receita: proteger, sem gastar contato caro |
+| — | *Parados* | *Não acordar; quem já desligou segue a regra de reversão* |
+
+**Esta prioridade é preliminar.** Quem recebe contato, por qual canal e com qual oferta vem da régua: o risco de cada pessoa (modelo de churn), o efeito de cada mensagem na campanha de agosto e o custo dos canais (`docs/playbook_regua.md`). As personas dizem **como falar**; a régua diz **com quem**.
 
 ## Limites gerais
 
 - **A saída vem de 31/05**, com a régua de hoje: uma pessoa pode ter mudado de grupo entre as datas.
 - **Cruzamentos apontam suspeitos, não provam causa.** O efeito de cada ação só se mede com teste sorteado.
 - **Idade, sexo e relógio não mudam entre as personas.** As citações acima são ilustrativas, e não falas reais.
-- **Chamados técnicos** pesavam em maio e quase sumiram em setembro. Vale confirmar com a empresa se houve correção no app.
+- **Um sinal "confirmado" nas duas datas** só quer dizer que ele aumenta a saída nas duas; o tamanho da diferença também importa.
