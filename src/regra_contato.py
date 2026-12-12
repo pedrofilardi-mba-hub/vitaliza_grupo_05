@@ -23,8 +23,9 @@ RAIZ = Path(__file__).resolve().parent.parent
 LIQ = {"app_store": 0.85, "google_play": 0.85, "web_cartao": 0.965, "web_pix": 0.9901}  # enunciado, seção 03
 PRECO = {"mensal": 39.90, "anual": 299.90 / 12}  # receita bruta por mês (anual: anuidade dividida em 12)
 CUSTO_SERVIR_MES = 4.20
-MESES_VALOR = 3  # horizonte do valor de manter um assinante (D-065); sensibilidade abaixo
-CONVERSAO = {"mensal": 0.99, "anual": 0.208}  # parte de quem anuncia a saída que sai em 60 dias (D-052, 31/05)
+MESES_VALOR = 3  # meses de margem de quem fica no mensal (D-065); sensibilidade abaixo
+MESES_VALOR_ANUAL = 12  # no anual, quem fica paga uma renovação inteira (D-067)
+CONVERSAO = {"mensal": 0.967, "anual": 0.836}  # parte de quem anuncia a saída que sai no fim do período pago (D-067)
 CUSTO_OFERTA = {"mensal": 35.91, "anual": 25.00}  # cupom: 30% por 3 meses no mensal; 1 mês grátis no anual
 CUSTO_EMAIL = 0.01  # push é desprezível (enunciado, seção 03)
 CUSTO_WHATSAPP, TETO_WHATSAPP = 0.40, 1500
@@ -44,9 +45,10 @@ def n1(x, casas=1):
 
 
 def valor_de_manter(r, meses=MESES_VALOR):
-    """Margem líquida de `meses` meses de um assinante: receita sem a taxa da loja ou do meio, menos o custo de servir."""
+    """Margem líquida de quem fica: `meses` meses no mensal e uma renovação (12 meses) no anual, sem taxa e sem custo de servir."""
     liquida = r["plano"].map(PRECO) * r["canal_cobranca"].map(LIQ)
-    return meses * (liquida - CUSTO_SERVIR_MES)
+    horizonte = np.where(r["plano"] == "anual", MESES_VALOR_ANUAL, meses)
+    return horizonte * (liquida - CUSTO_SERVIR_MES)
 
 
 def efeitos(uplift, clique):
@@ -148,8 +150,8 @@ if __name__ == "__main__":
          "Valores em receita **líquida** e **só o efeito incremental** do contato. **Não inclui o custo de IA generativa** (objetivos 5 e 8), "
          "que sai do mesmo orçamento.\n",
          "## Premissas\n",
-         f"- Valor de manter um assinante: {MESES_VALOR} meses de margem (receita líquida da loja ou do meio de pagamento menos R$ 4,20 de custo de servir). Mensal da loja: R$ {n1(3*(39.90*0.85-4.2),2)}; anual da loja: R$ {n1(3*(299.90/12*0.85-4.2),2)}.",
-         f"- Parte de quem anuncia a saída que de fato sai em 60 dias: mensal {n1(100*CONVERSAO['mensal'],0)}%, anual {n1(100*CONVERSAO['anual'])}% (D-052).",
+         f"- Valor de manter um assinante: {MESES_VALOR} meses de margem no mensal e uma renovação inteira no anual (D-067), em receita líquida da loja ou do meio de pagamento menos R$ 4,20 por mês de custo de servir. Mensal da loja: R$ {n1(MESES_VALOR*(39.90*0.85-4.2),2)}; anual da loja: R$ {n1(MESES_VALOR_ANUAL*(299.90/12*0.85-4.2),2)}.",
+         f"- Parte de quem anuncia a saída que de fato sai quando o período pago acaba: mensal {n1(100*CONVERSAO['mensal'])}%, anual {n1(100*CONVERSAO['anual'])}% (D-067, `src/conversao_desligamento.py`). No anual, a renovação preservada só é cobrada meses depois.",
          f"- Cupom: custo de R$ {n1(CUSTO_OFERTA['mensal'],2)} (mensal) ou R$ {n1(CUSTO_OFERTA['anual'],2)} (anual) vezes a taxa de clique do grupo cupom na campanha "
          f"(mensal {n1(100*clique['mensal'])}%, anual {n1(100*clique['anual'])}%), usada como limite superior do resgate. Desafio e conteúdo não têm custo direto. E-mail: R$ 0,01; push: desprezível.",
          "- **Central**: efeito estimado de cada mensagem. **Prudente**: o limite do intervalo de 95% menos favorável, para não apostar num acaso.\n",
@@ -170,7 +172,7 @@ if __name__ == "__main__":
     L += ["", "## Cabe no orçamento de CRM?\n",
           f"- Custo da rodada (cenário central): contatos R$ {n0(custo_contato)} + ofertas R$ {n0(custo_cupom)} = **R$ {n0(custo_contato + custo_cupom)}**, "
           f"contra o orçamento de R$ {n0(ORCAMENTO_MES)} por mês. Esse total ainda não inclui o custo de IA nem o de WhatsApp e CS.",
-          f"- Assinantes retidos pela regra (efeito esperado): cerca de **{n0(retidos)}** em 60 dias, entre {n0(int((esc_c != 'nenhuma').sum()))} contatados.",
+          f"- Assinantes retidos pela regra (efeito esperado): cerca de **{n0(retidos)}** até o fim do período pago, entre {n0(int((esc_c != 'nenhuma').sum()))} contatados.",
           "", "## WhatsApp e atendimento (CS): o que eles precisam render\n",
           "A campanha de agosto só usou push e e-mail. **Não existe medida do efeito do WhatsApp nem do CS**, então não dá para dizer quanto eles retêm. "
           "O que dá para calcular é o quanto cada um precisaria **a mais** que o push+e-mail para pagar o próprio custo, nas pessoas de maior valor:\n",
@@ -179,7 +181,7 @@ if __name__ == "__main__":
           f"| CS (ligação/chat) | {TETO_CS} | R$ {n1(CUSTO_CS,2)} | cerca de {n1(equil_cs.median())} |",
           "", "Leitura: o WhatsApp só precisa de um efeito extra pequeno para compensar, então vale testar. O CS exige um efeito extra grande, "
           "então só se justifica para quem tem valor alto e se um teste mostrar isso.\n",
-          "## Sensibilidade ao horizonte do valor de manter (cenário central)\n", "| Meses de margem | Ganho líquido (R$) | Contatados |", "|---|---|---|"]
+          "## Sensibilidade ao horizonte do valor de manter (cenário central)\n", "| Meses de margem no mensal (anual fixo em 1 renovação) | Ganho líquido (R$) | Contatados |", "|---|---|---|"]
     for meses, ganho, nc in sens:
         L.append(f"| {meses} | {ganho:,.0f} | {nc:,} |".replace(",", "."))
     L += ["", "## Limites e cuidados\n",

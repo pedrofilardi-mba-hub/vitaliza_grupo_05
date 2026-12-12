@@ -726,6 +726,7 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Impacto: `src/uplift.py`, `src/regra_contato.py`, `saidas/uplift_campanha.*`, `saidas/regra_contato_2026-09-30.csv`; objetivo 8 (a mensagem a escrever é a escolhida para cada pessoa).
 
 ## D-065: premissas do retorno em reais da regra de contato
+- Atualização: a conversão em saída e o valor do anual foram substituídos pela D-067 (12/12/2026). Os valores abaixo são os anteriores.
 - Data: 2026-12-01 · Responsável: grupo · Status: proposta
 - Dimensão: — (retorno, objetivo 7)
 - Contexto: o objetivo 7 pede o ganho da regra contra não fazer nada, só com o efeito incremental, em receita líquida, e dentro do orçamento de CRM de R$ 40.000 por mês.
@@ -757,11 +758,11 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Impacto: README (passo 4 vira opcional); o repositório cresce cerca de 58 MB.
 
 ## D-067: quanto vale um desligamento evitado · usar a saída efetiva no fim do período pago
-- Data: 2026-12-12 · Responsável: Henrique Barbosa · Status: proposta (a decidir com o Pedro ao juntar D-061 com D-064 e D-065)
-- Participantes: proposta Henrique Barbosa, preparada com o Claude · revisão Pedro Filardi (pendente) · decidida em: pendente
+- Data: 2026-12-12 · Responsável: Henrique Barbosa · Status: aceita
+- Participantes: proposta Henrique Barbosa, preparada com o Claude · revisão Pedro Filardi (aprovada) · decidida em: 12/12/2026, fora de PR (aprovação informada por Henrique Barbosa)
 - Dimensão: — (retorno, objetivo 7)
 - Contexto: as duas réguas medem o efeito da mensagem no desligamento da renovação (D-053) e convertem isso em dinheiro de jeitos diferentes. A D-065 multiplica pela chance de sair em 60 dias (99% no mensal e 20,8% no anual, D-052). A D-061 conta o valor inteiro de cada desligamento evitado. No anual, a maior parte das saídas acontece depois dos 60 dias, só na data de renovar.
-- Decisão proposta:
+- Decisão:
   1. Converter cada desligamento evitado em saída efetiva no fim do período pago: **83,6% no anual e 96,7% no mensal**.
   2. Usar a mesma conversão na régua única, junto com o valor de quem fica da D-061 (mensal: 3 meses; anual: 1 renovação).
   3. Manter o cenário prudente.
@@ -771,4 +772,5 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Alternativas consideradas: conversão em 60 dias (D-065), que ignora as saídas anuais posteriores; 100% (D-061), que ignora quem religa ou renova.
 - Efeito na contagem: nenhuma linha muda. Evitar um desligamento anual (loja) passa a valer cerca de R$ 171 (83,6% × R$ 204,52). Aproximação sobre os totais da D-061, sem rodar de novo o script: lucro por onda de cerca de R$ 21 mil a R$ 58 mil, contra R$ 23,5 mil a R$ 64,3 mil. A D-064 e a D-065 precisam ser recalculadas.
 - Limites: a taxa vale para todos os que desligaram; não se sabe se quem a mensagem convence se comporta igual. A campanha mediu 51 a 60 dias, e a pessoa pode desligar mais tarde, antes de renovar. A renovação preservada só é cobrada meses depois.
+- Régua do Henrique recalculada com esta decisão (`saidas/retorno_acao.md`): ganho líquido por rodada de R$ 46.799 no central e R$ 13.740 no prudente (antes, R$ 32.799 e R$ 14.068), com cerca de 406 retidos até o fim do período pago. Quem recebe cada mensagem no central não mudou. No prudente, mandar desafio para todos passa de R$ 9.004 para −R$ 22.878.
 - Impacto: D-061, D-064, D-065; `src/regua_contato.py`, `src/regra_contato.py`; Slide 5.
