@@ -1,5 +1,8 @@
 """Segmentação escolhida (D-054): K-means com 5 variáveis de comportamento, sem o plano, 5 grupos.
 
+Correção da avaliação da parcial (D-068, proposta): quem não treinou nenhuma vez nos 3 meses antes do corte
+vira o grupo "Parados" por regra, ANTES do K-means, e o K-means roda só em quem treinou.
+
 Visão geral da base ativa de 30/09/2026. Os grupos são formados SEM nenhuma informação de saída
 (objetivo 3 do enunciado). Só depois de formados, eles são descritos: perfil, valor, engajamento e,
 para dar evidência às personas, a saída histórica de cada grupo (régua de 30/09 aplicada à base de
@@ -32,6 +35,17 @@ VARS = ['tempo_casa', 'treinos_semana', 'min_por_treino', 'pct_ar_livre', 'segui
 NOMES_VARS = {'tempo_casa': 'Tempo de casa', 'treinos_semana': 'Treinos por semana', 'min_por_treino': 'Minutos por treino',
               'pct_ar_livre': '% ao ar livre', 'seguidores': 'Seguidores'}
 K = 5
+# D-068 (proposta): sem treino não existe "minutos por treino" e, para quem não treinou em 2026, nem "% ao ar livre".
+# Antes, o código punha a mediana de todos nesses buracos (43 min e 75% ao ar livre), e o K-means via um parado como
+# alguém que treina pouco: 548 dos 737 parados caíam na "Rua no ritmo leve". Agora eles formam um grupo à parte.
+PARADOS = 'Parados'
+
+
+def eh_parado(raw):
+    """Parado = nenhum treino nos 3 meses antes do corte. Para mudar a definição, mude só esta linha."""
+    return raw.treinos_semana.fillna(0).eq(0).values
+
+
 DIA = pd.Timedelta(days=1)
 LIQ = {'app_store': .85, 'google_play': .85, 'web_cartao': .965, 'web_pix': .9901}   # enunciado, seção 03
 
@@ -106,7 +120,7 @@ def nomear(prof):
     return nomes
 
 
-ORDEM = ['Novatos', 'Treino em casa', 'Rua no ritmo leve', 'Intensos', 'Longões']
+ORDEM = ['Novatos', 'Treino em casa', 'Rua no ritmo leve', 'Intensos', 'Longões', PARADOS]
 
 
 def dist(s, cats=None, top=None):
@@ -127,28 +141,43 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     b = montar_base()
     raw = bruto_30(b)
-    regua = Regua().fit(raw)
-    z = regua.z(raw)
+    # 1) os parados saem antes do K-means (D-068); 2) o K-means roda só em quem treinou
+    parado = eh_parado(raw)
+    ativo = ~parado
+    ba = b[ativo]
+    regua = Regua().fit(raw[ativo])
+    z = regua.z(raw[ativo])
     lab = regua.km.labels_
-    prof0 = b.assign(g=lab).groupby('g')[['tempo_casa_meses', 'treinos_semana', 'min_por_treino']].median()
-    prof0['pct_ar_livre'] = b.assign(g=lab).groupby('g').pct_ar_livre_2026.median()
+    prof0 = ba.assign(g=lab).groupby('g')[['tempo_casa_meses', 'treinos_semana', 'min_por_treino']].median()
+    prof0['pct_ar_livre'] = ba.assign(g=lab).groupby('g').pct_ar_livre_2026.median()
     nomes = nomear(prof0)
-    b['grupo'] = lab
+    nomes[K] = PARADOS                      # os parados ganham o número 5, depois dos grupos 0 a 4 do K-means
+    b['grupo'] = K
+    b.loc[ativo, 'grupo'] = lab
     b['nome_grupo'] = b.grupo.map(nomes)
     b[['user_id', 'grupo', 'nome_grupo']].to_parquet(PROC / 'clusters_2026-09-30.parquet', index=False)
 
-    # ------------------------------------------------ qualidade da segmentação
+    # ------------------------------------------------ qualidade da segmentação (só em quem entrou no K-means)
     rng = np.random.RandomState(42)
-    amostra = rng.choice(len(b), 8000, replace=False)
-    sil = pd.Series(silhouette_samples(z[amostra], lab[amostra]), index=b.index[amostra])
+    amostra = rng.choice(len(ba), 8000, replace=False)
+    sil = pd.Series(silhouette_samples(z[amostra], lab[amostra]), index=ba.index[amostra])
     ari_sem = adjusted_rand_score(lab, KMeans(K, n_init=10, random_state=1).fit_predict(z))
-    metade = rng.choice(len(b), len(b) // 2, replace=False)
+    metade = rng.choice(len(ba), len(ba) // 2, replace=False)
     ari_met = adjusted_rand_score(lab, KMeans(K, n_init=10, random_state=0).fit(z[metade]).predict(z))
     centros = pd.DataFrame(regua.km.cluster_centers_, columns=VARS)
+    # cotovelo: quanto o espalhamento dentro dos grupos (inércia) cai a cada grupo a mais, ao lado da silhueta
+    cotovelo = []
+    for k in range(3, 8):
+        km = KMeans(k, n_init=10, random_state=0).fit(z)
+        cotovelo.append({'k': k, 'inercia': round(float(km.inertia_), 0),
+                         'silhueta': round(float(silhouette_samples(z[amostra], km.labels_[amostra]).mean()), 3)})
 
     # ------------------------------------------------ régua aplicada a 31/05 (saída histórica, D-053)
     b5, raw5 = base_31_05()
-    b5['nome_grupo'] = pd.Series(regua.prever(raw5), index=b5.index).map(nomes)
+    p5 = eh_parado(raw5)                    # parado em 31/05: nenhum treino de março a maio
+    g5 = np.full(len(b5), K)
+    g5[~p5] = regua.prever(raw5[~p5])
+    b5['nome_grupo'] = pd.Series(g5, index=b5.index).map(nomes)
     m5 = b5[~b5.saida_anunciada]
     taxa_base = float(m5.desligou_60d.mean())
     total_des = int(m5.desligou_60d.sum())
@@ -174,7 +203,7 @@ def main():
     grupos = []
     for nome in ORDEM:
         s = b[b.nome_grupo == nome]
-        gi = s.grupo.iloc[0]
+        gi = int(s.grupo.iloc[0])
         h = m5[m5.nome_grupo == nome]
         taxa = float(h.desligou_60d.mean())
         drv = []
@@ -188,13 +217,15 @@ def main():
         q = lambda c: [round(float(v), 2) for v in s[c].quantile([.1, .25, .5, .75, .9])]
         grupos.append({
             'nome': nome, 'grupo': int(gi), 'n': int(len(s)), 'pct': round(len(s) / len(b), 4),
-            'centro_z': {v: round(float(centros.loc[gi, v]), 2) for v in VARS},
+            # os parados não têm centro nem silhueta: o grupo vem de uma regra, não do K-means
+            'centro_z': {v: round(float(centros.loc[gi, v]), 2) for v in VARS} if gi < K else None,
             'quantis': {'tempo_casa_meses': q('tempo_casa_meses'), 'treinos_semana': q('treinos_semana'),
-                        'min_por_treino': [round(float(v), 1) for v in s.min_por_treino.dropna().quantile([.1, .25, .5, .75, .9])],
+                        'min_por_treino': [round(float(v), 1) for v in s.min_por_treino.dropna().quantile([.1, .25, .5, .75, .9])]
+                                          if s.min_por_treino.notna().any() else [],
                         'pct_ar_livre_2026': [round(float(v), 2) for v in s.pct_ar_livre_2026.dropna().quantile([.1, .25, .5, .75, .9])],
                         'seguidores': q('seguidores')},
             'mediana': {'tempo_casa_meses': round(float(s.tempo_casa_meses.median()), 1), 'treinos_semana': round(float(s.treinos_semana.median()), 2),
-                        'min_por_treino': round(float(s.min_por_treino.median()), 1), 'pct_ar_livre': round(float(s.pct_ar_livre_2026.median()), 2),
+                        'min_por_treino': None if s.min_por_treino.isna().all() else round(float(s.min_por_treino.median()), 1), 'pct_ar_livre': round(float(s.pct_ar_livre_2026.median()), 2),
                         'seguidores': float(s.seguidores.median()), 'idade': float(s.idade.median())},
             'plano': dist(s.plano, ['mensal', 'anual']),
             'canal_cobranca': dist(s.canal_cobranca, ['app_store', 'google_play', 'web_cartao', 'web_pix']),
@@ -218,12 +249,15 @@ def main():
                           'mensal_taxa': round(float(h[h.plano == 'mensal'].desligou_60d.mean()), 4),
                           'anual_taxa': round(float(h[h.plano == 'anual'].desligou_60d.mean()), 4)},
             'drivers': drv[:4],
-            'silhueta': round(float(sil[b.loc[sil.index, 'nome_grupo'] == nome].mean()), 3),
+            'silhueta': round(float(sil[b.loc[sil.index, 'nome_grupo'] == nome].mean()), 3) if gi < K else None,
         })
         print(f"{nome:18s} {len(s)/len(b):6.1%}  saída 31/05 {taxa:6.1%} (n={len(h)})  MRR {s.mrr_liq.sum()/mrr_total:6.1%}")
 
     out = {'cenario': 'escolhido', 'variaveis': VARS, 'nomes_vars': NOMES_VARS, 'k': K, 'n': int(len(b)),
+           'parados': {'n': int(parado.sum()), 'regra': 'nenhum treino nos 3 meses antes do corte (D-068, proposta)'},
+           'n_kmeans': int(ativo.sum()),
            'qualidade': {'silhueta': round(float(sil.mean()), 3), 'ari_semente': round(ari_sem, 3), 'ari_metade': round(ari_met, 3)},
+           'cotovelo': cotovelo,
            'historico': {'corte': '31/05/2026', 'n': int(len(m5)), 'taxa_base': round(taxa_base, 4), 'desligamentos': total_des,
                          'regua': 'escala e centros de 30/09 aplicados às mesmas 5 variáveis montadas em 31/05'},
            'mrr_total': round(mrr_total, 0), 'grupos': grupos}
@@ -234,17 +268,33 @@ def main():
 
 def escrever_md(o):
     pc = lambda v: f'{v * 100:.1f}%'.replace('.', ',')
-    L = ['# Segmentação escolhida (D-054)', '',
+    mil = lambda v: f'{v:,}'.replace(',', '.')   # separador de milhar só no número (antes trocava as vírgulas do texto)
+    dec = lambda v, c: f'{v:.{c}f}'.replace('.', ',')
+    L = ['# Segmentação escolhida (D-054, com a correção da D-068)', '',
          'Cenário escolhido: K-means com **5 variáveis de comportamento, sem o plano**, e **5 grupos**, na base ativa de 30/09/2026 '
-         f'({o["n"]:,} assinantes). Processo de escolha: `saidas/clusters_cenarios.md`. Código: `src/clusters.py`.'.replace(',', '.'), '',
+         f'({mil(o["n"])} assinantes). Processo de escolha: `saidas/clusters_cenarios.md`. Código: `src/clusters.py`.', '',
+         f'**Parados (D-068, proposta):** antes do K-means, quem não treinou nenhuma vez nos 3 meses antes do corte ({mil(o["parados"]["n"])} assinantes) '
+         'vira o grupo **Parados**, por regra. Sem treino não existe "minutos por treino", e a versão anterior punha a mediana de todos nesse buraco '
+         f'(43 minutos), o que levava os parados para a "Rua no ritmo leve". O K-means roda nos outros {mil(o["n_kmeans"])}.', '',
          'Os grupos foram formados **sem nenhuma informação de saída**. A saída histórica abaixo só descreve os grupos: a régua de 30/09 '
          f'foi aplicada às mesmas variáveis montadas em 31/05/2026, e medimos quem desligou a renovação ou cancelou pelo site nos 60 dias seguintes (D-053), sem quem já tinha anunciado (D-052). Taxa da base: {pc(o["historico"]["taxa_base"])}.', '',
-         f'Qualidade: silhueta {o["qualidade"]["silhueta"]:.2f}, estabilidade {min(o["qualidade"]["ari_semente"], o["qualidade"]["ari_metade"]):.2f} (outra semente e metade da base).'.replace('.', ',', 2), '',
+         f'Qualidade (nos {mil(o["n_kmeans"])} do K-means): silhueta {dec(o["qualidade"]["silhueta"], 2)}, '
+         f'estabilidade {dec(min(o["qualidade"]["ari_semente"], o["qualidade"]["ari_metade"]), 2)} (outra semente e metade da base).', '',
+         'Janelas das variáveis: tempo de casa e seguidores no retrato de 30/09; treinos por semana e minutos por treino em jul–set/2026; '
+         '% ao ar livre em jan–set/2026. O % ao ar livre usa a janela maior porque mede um hábito e precisa de treinos suficientes: '
+         'em jul–set, 583 dos que treinaram têm um treino só (D-069; teste em `src/clusters_janela_ar_livre.py`).', '',
+         'Cotovelo e silhueta, de 3 a 7 grupos (inércia: o espalhamento dentro dos grupos; quanto menor, mais juntos):', '',
+         '| Grupos | Inércia | Queda | Silhueta |', '|---|---|---|---|']
+    ant = None
+    for c in o['cotovelo']:
+        L.append(f"| {c['k']} | {mil(int(c['inercia']))} | {'—' if ant is None else mil(int(c['inercia'] - ant))} | {dec(c['silhueta'], 3)} |")
+        ant = c['inercia']
+    L += ['', 'O cotovelo não é nítido: a maior queda é de 3 para 4 grupos. Com silhuetas parecidas, ficamos com 5 pela estabilidade e pelo sentido de negócio (D-054).', '',
          '| Grupo | % base | Meses de casa | Treinos/sem | Min/treino | % ar livre | Seguidores | % mensal | % receita mensal | Saída 60d (31/05) | % das saídas |',
          '|---|---|---|---|---|---|---|---|---|---|---|']
     for g in o['grupos']:
         m = g['mediana']
-        L.append(f"| {g['nome']} | {pc(g['pct'])} | {m['tempo_casa_meses']} | {m['treinos_semana']} | {m['min_por_treino']} | {pc(m['pct_ar_livre'])} | {m['seguidores']:.0f} | "
+        L.append(f"| {g['nome']} | {pc(g['pct'])} | {m['tempo_casa_meses']} | {m['treinos_semana']} | {'—' if m['min_por_treino'] is None else m['min_por_treino']} | {pc(m['pct_ar_livre'])} | {m['seguidores']:.0f} | "
                  f"{pc(g['plano']['mensal'])} | {pc(g['valor']['mrr_pct'])} | {pc(g['historico']['taxa'])} | {pc(g['historico']['pct_dos_desligamentos'])} |")
     L += ['', '## O que mais pesa na saída, dentro de cada grupo (31/05)', '']
     for g in o['grupos']:

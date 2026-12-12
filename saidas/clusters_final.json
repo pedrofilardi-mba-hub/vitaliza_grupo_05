@@ -16,11 +16,43 @@
  },
  "k": 5,
  "n": 14753,
- "qualidade": {
-  "silhueta": 0.241,
-  "ari_semente": 0.988,
-  "ari_metade": 0.952
+ "parados": {
+  "n": 737,
+  "regra": "nenhum treino nos 3 meses antes do corte (D-068, proposta)"
  },
+ "n_kmeans": 14016,
+ "qualidade": {
+  "silhueta": 0.24,
+  "ari_semente": 0.996,
+  "ari_metade": 0.969
+ },
+ "cotovelo": [
+  {
+   "k": 3,
+   "inercia": 46280.0,
+   "silhueta": 0.221
+  },
+  {
+   "k": 4,
+   "inercia": 38926.0,
+   "silhueta": 0.242
+  },
+  {
+   "k": 5,
+   "inercia": 34381.0,
+   "silhueta": 0.24
+  },
+  {
+   "k": 6,
+   "inercia": 30608.0,
+   "silhueta": 0.228
+  },
+  {
+   "k": 7,
+   "inercia": 27769.0,
+   "silhueta": 0.234
+  }
+ ],
  "historico": {
   "corte": "31/05/2026",
   "n": 11965,
@@ -32,23 +64,23 @@
  "grupos": [
   {
    "nome": "Novatos",
-   "grupo": 4,
+   "grupo": 2,
    "n": 3002,
    "pct": 0.2035,
    "centro_z": {
-    "tempo_casa": -1.37,
-    "treinos_semana": -0.51,
+    "tempo_casa": -1.32,
+    "treinos_semana": -0.59,
     "min_por_treino": -0.19,
-    "pct_ar_livre": 0.05,
-    "seguidores": -0.9
+    "pct_ar_livre": 0.08,
+    "seguidores": -0.89
    },
    "quantis": {
     "tempo_casa_meses": [
-     0.2,
+     0.21,
      0.6,
      1.3,
      2.4,
-     4.2
+     4.39
     ],
     "treinos_semana": [
      0.31,
@@ -58,16 +90,16 @@
      2.31
     ],
     "min_por_treino": [
-     35.4,
-     39.0,
+     35.3,
+     38.9,
      43.2,
-     48.6,
-     54.9
+     48.7,
+     55.1
     ],
     "pct_ar_livre_2026": [
-     0.08,
+     0.09,
      0.2,
-     0.71,
+     0.72,
      0.83,
      0.9
     ],
@@ -83,137 +115,137 @@
     "tempo_casa_meses": 1.3,
     "treinos_semana": 1.08,
     "min_por_treino": 43.2,
-    "pct_ar_livre": 0.71,
+    "pct_ar_livre": 0.72,
     "seguidores": 0.0,
     "idade": 46.0
    },
    "plano": {
-    "mensal": 0.576,
-    "anual": 0.424
+    "mensal": 0.573,
+    "anual": 0.427
    },
    "canal_cobranca": {
-    "app_store": 0.357,
-    "google_play": 0.346,
-    "web_cartao": 0.207,
-    "web_pix": 0.09
+    "app_store": 0.36,
+    "google_play": 0.344,
+    "web_cartao": 0.205,
+    "web_pix": 0.091
    },
    "canal_aquisicao": {
     "organico": 0.284,
-    "influenciador": 0.271,
-    "meta_ads": 0.14,
-    "indicacao": 0.133,
-    "google_ads": 0.09,
-    "parceria_corporativa": 0.083
+    "influenciador": 0.269,
+    "meta_ads": 0.138,
+    "indicacao": 0.134,
+    "google_ads": 0.089,
+    "parceria_corporativa": 0.085
    },
    "objetivo": {
-    "prova_com_prazo": 0.074,
-    "desempenho": 0.067,
-    "estetica": 0.16,
-    "saude": 0.151,
-    "bem_estar": 0.072,
-    "companhia": 0.113,
-    "outro": 0.054,
+    "prova_com_prazo": 0.076,
+    "desempenho": 0.069,
+    "estetica": 0.161,
+    "saude": 0.149,
+    "bem_estar": 0.071,
+    "companhia": 0.112,
+    "outro": 0.053,
     "nao_informado": 0.31,
     "sem_onboarding": 0.0
    },
    "nivel": {
-    "iniciante": 0.38,
-    "intermediario": 0.405,
+    "iniciante": 0.381,
+    "intermediario": 0.403,
     "avancado": 0.152,
-    "nao_informado": 0.063
+    "nao_informado": 0.064
    },
-   "sexo_f": 0.49,
-   "relogio": 0.394,
+   "sexo_f": 0.491,
+   "relogio": 0.396,
    "engajamento": {
-    "sem_treino_3m": 0.012,
+    "sem_treino_3m": 0.0,
     "dias_sem_treinar_mediana": 2.0,
-    "parado_30d": 0.039,
+    "parado_30d": 0.033,
     "posts_90d": 0.96,
-    "sessoes_mes": 5.2,
-    "com_post": 0.584
+    "sessoes_mes": 5.1,
+    "com_post": 0.586
    },
    "valor": {
     "receita_total_mediana": 116.0,
-    "receita_total_pct": 0.0847,
-    "mrr_liq": 89344.0,
-    "mrr_pct": 0.218,
-    "mrr_por_pessoa": 29.76
+    "receita_total_pct": 0.0851,
+    "mrr_liq": 89193.0,
+    "mrr_pct": 0.2176,
+    "mrr_por_pessoa": 29.71
    },
-   "saida_anunciada_30_09": 0.087,
+   "saida_anunciada_30_09": 0.093,
    "historico": {
-    "n": 2645,
-    "pct_base_31_05": 0.2084,
-    "taxa": 0.1898,
+    "n": 2627,
+    "pct_base_31_05": 0.2085,
+    "taxa": 0.19,
     "ic95": [
-     0.1748,
-     0.2047
+     0.175,
+     0.205
     ],
-    "desligamentos": 502,
-    "pct_dos_desligamentos": 0.2831,
-    "mensal_taxa": 0.2196,
-    "anual_taxa": 0.1477
+    "desligamentos": 499,
+    "pct_dos_desligamentos": 0.2814,
+    "mensal_taxa": 0.2203,
+    "anual_taxa": 0.1467
    },
    "drivers": [
     {
      "sinal": "Chamado técnico (90 dias)",
-     "n_com": 109,
-     "pct_grupo": 0.041,
-     "taxa_com": 0.3578,
-     "taxa_sem": 0.1826
+     "n_com": 111,
+     "pct_grupo": 0.042,
+     "taxa_com": 0.3604,
+     "taxa_sem": 0.1824
     },
     {
      "sinal": "Plano mensal",
-     "n_com": 1548,
-     "pct_grupo": 0.585,
-     "taxa_com": 0.2196,
-     "taxa_sem": 0.1477
+     "n_com": 1543,
+     "pct_grupo": 0.587,
+     "taxa_com": 0.2203,
+     "taxa_sem": 0.1467
     },
     {
      "sinal": "Treino caiu forte (4 semanas)",
-     "n_com": 193,
+     "n_com": 191,
      "pct_grupo": 0.073,
-     "taxa_com": 0.2487,
-     "taxa_sem": 0.1852
+     "taxa_com": 0.2408,
+     "taxa_sem": 0.186
     },
     {
      "sinal": "Pagava o preço antigo (reajuste)",
-     "n_com": 238,
-     "pct_grupo": 0.09,
-     "taxa_com": 0.2227,
-     "taxa_sem": 0.1865
+     "n_com": 243,
+     "pct_grupo": 0.093,
+     "taxa_com": 0.2222,
+     "taxa_sem": 0.1867
     }
    ],
    "silhueta": 0.275
   },
   {
    "nome": "Treino em casa",
-   "grupo": 1,
-   "n": 4392,
-   "pct": 0.2977,
+   "grupo": 4,
+   "n": 4233,
+   "pct": 0.2869,
    "centro_z": {
-    "tempo_casa": 0.36,
-    "treinos_semana": 0.05,
-    "min_por_treino": -0.39,
-    "pct_ar_livre": -1.22,
-    "seguidores": 0.26
+    "tempo_casa": 0.38,
+    "treinos_semana": 0.02,
+    "min_por_treino": -0.4,
+    "pct_ar_livre": -1.19,
+    "seguidores": 0.27
    },
    "quantis": {
     "tempo_casa_meses": [
-     4.4,
-     6.9,
+     4.3,
+     6.8,
      11.4,
-     20.3,
-     37.0
+     20.2,
+     37.16
     ],
     "treinos_semana": [
-     0.24,
-     1.23,
-     2.0,
-     2.77,
+     0.54,
+     1.31,
+     2.08,
+     2.85,
      3.54
     ],
     "min_por_treino": [
-     37.3,
+     37.4,
      39.5,
      41.5,
      43.5,
@@ -236,150 +268,150 @@
    },
    "mediana": {
     "tempo_casa_meses": 11.4,
-    "treinos_semana": 2.0,
+    "treinos_semana": 2.08,
     "min_por_treino": 41.5,
     "pct_ar_livre": 0.15,
     "seguidores": 2.0,
     "idade": 47.0
    },
    "plano": {
-    "mensal": 0.431,
-    "anual": 0.569
+    "mensal": 0.448,
+    "anual": 0.552
    },
    "canal_cobranca": {
-    "app_store": 0.364,
-    "google_play": 0.334,
-    "web_cartao": 0.203,
-    "web_pix": 0.099
+    "app_store": 0.362,
+    "google_play": 0.336,
+    "web_cartao": 0.202,
+    "web_pix": 0.1
    },
    "canal_aquisicao": {
-    "organico": 0.318,
-    "influenciador": 0.14,
-    "meta_ads": 0.166,
-    "indicacao": 0.16,
-    "google_ads": 0.105,
+    "organico": 0.32,
+    "influenciador": 0.139,
+    "meta_ads": 0.167,
+    "indicacao": 0.161,
+    "google_ads": 0.103,
     "parceria_corporativa": 0.11
    },
    "objetivo": {
-    "prova_com_prazo": 0.012,
-    "desempenho": 0.038,
-    "estetica": 0.105,
-    "saude": 0.179,
-    "bem_estar": 0.168,
-    "companhia": 0.138,
-    "outro": 0.054,
+    "prova_com_prazo": 0.013,
+    "desempenho": 0.037,
+    "estetica": 0.102,
+    "saude": 0.181,
+    "bem_estar": 0.172,
+    "companhia": 0.137,
+    "outro": 0.053,
     "nao_informado": 0.305,
     "sem_onboarding": 0.0
    },
    "nivel": {
     "iniciante": 0.392,
     "intermediario": 0.369,
-    "avancado": 0.165,
+    "avancado": 0.164,
     "nao_informado": 0.074
    },
-   "sexo_f": 0.491,
+   "sexo_f": 0.487,
    "relogio": 0.373,
    "engajamento": {
-    "sem_treino_3m": 0.035,
+    "sem_treino_3m": 0.0,
     "dias_sem_treinar_mediana": 2.0,
-    "parado_30d": 0.092,
-    "posts_90d": 1.58,
-    "sessoes_mes": 8.6,
-    "com_post": 0.773
+    "parado_30d": 0.059,
+    "posts_90d": 1.61,
+    "sessoes_mes": 8.9,
+    "com_post": 0.783
    },
    "valor": {
     "receita_total_mediana": 386.0,
-    "receita_total_pct": 0.3444,
-    "mrr_liq": 122492.0,
-    "mrr_pct": 0.2988,
-    "mrr_por_pessoa": 27.89
+    "receita_total_pct": 0.332,
+    "mrr_liq": 119023.0,
+    "mrr_pct": 0.2904,
+    "mrr_por_pessoa": 28.12
    },
-   "saida_anunciada_30_09": 0.136,
+   "saida_anunciada_30_09": 0.125,
    "historico": {
-    "n": 3390,
-    "pct_base_31_05": 0.2789,
-    "taxa": 0.1047,
+    "n": 3319,
+    "pct_base_31_05": 0.2705,
+    "taxa": 0.1052,
     "ic95": [
-     0.0944,
-     0.115
+     0.0947,
+     0.1156
     ],
-    "desligamentos": 355,
-    "pct_dos_desligamentos": 0.2002,
-    "mensal_taxa": 0.1358,
-    "anual_taxa": 0.0752
+    "desligamentos": 349,
+    "pct_dos_desligamentos": 0.1968,
+    "mensal_taxa": 0.1371,
+    "anual_taxa": 0.0739
    },
    "drivers": [
     {
      "sinal": "14+ dias sem treinar",
-     "n_com": 224,
-     "pct_grupo": 0.066,
-     "taxa_com": 0.1964,
-     "taxa_sem": 0.0982
+     "n_com": 168,
+     "pct_grupo": 0.051,
+     "taxa_com": 0.2143,
+     "taxa_sem": 0.0993
     },
     {
      "sinal": "Plano mensal",
-     "n_com": 1649,
-     "pct_grupo": 0.486,
-     "taxa_com": 0.1358,
-     "taxa_sem": 0.0752
+     "n_com": 1641,
+     "pct_grupo": 0.494,
+     "taxa_com": 0.1371,
+     "taxa_sem": 0.0739
     },
     {
      "sinal": "Pagava o preço antigo (reajuste)",
-     "n_com": 1531,
-     "pct_grupo": 0.452,
-     "taxa_com": 0.1365,
-     "taxa_sem": 0.0785
+     "n_com": 1519,
+     "pct_grupo": 0.458,
+     "taxa_com": 0.1376,
+     "taxa_sem": 0.0778
     },
     {
      "sinal": "Treino caiu forte (4 semanas)",
-     "n_com": 397,
-     "pct_grupo": 0.117,
-     "taxa_com": 0.1461,
+     "n_com": 395,
+     "pct_grupo": 0.119,
+     "taxa_com": 0.1494,
      "taxa_sem": 0.0992
     }
    ],
-   "silhueta": 0.266
+   "silhueta": 0.265
   },
   {
    "nome": "Rua no ritmo leve",
-   "grupo": 0,
-   "n": 4165,
-   "pct": 0.2823,
+   "grupo": 3,
+   "n": 3880,
+   "pct": 0.263,
    "centro_z": {
-    "tempo_casa": 0.51,
-    "treinos_semana": -0.47,
-    "min_por_treino": -0.09,
-    "pct_ar_livre": 0.79,
-    "seguidores": 0.42
+    "tempo_casa": 0.52,
+    "treinos_semana": -0.34,
+    "min_por_treino": -0.07,
+    "pct_ar_livre": 0.8,
+    "seguidores": 0.45
    },
    "quantis": {
     "tempo_casa_meses": [
-     5.8,
-     8.1,
-     13.2,
-     22.2,
-     47.5
+     5.6,
+     8.0,
+     12.85,
+     21.9,
+     48.72
     ],
     "treinos_semana": [
-     0.0,
-     0.23,
-     1.38,
-     2.08,
-     2.46
+     0.15,
+     0.85,
+     1.62,
+     2.31,
+     2.77
     ],
     "min_por_treino": [
-     34.8,
-     39.0,
-     45.5,
-     52.0,
+     35.0,
+     39.3,
+     45.6,
+     52.1,
      57.2
     ],
     "pct_ar_livre_2026": [
      0.73,
      0.77,
-     0.81,
+     0.8,
      0.84,
-     0.89
+     0.88
     ],
     "seguidores": [
      1.0,
@@ -390,148 +422,148 @@
     ]
    },
    "mediana": {
-    "tempo_casa_meses": 13.2,
-    "treinos_semana": 1.38,
-    "min_por_treino": 45.5,
-    "pct_ar_livre": 0.81,
+    "tempo_casa_meses": 12.9,
+    "treinos_semana": 1.62,
+    "min_por_treino": 45.6,
+    "pct_ar_livre": 0.8,
     "seguidores": 2.0,
     "idade": 47.0
    },
    "plano": {
-    "mensal": 0.294,
-    "anual": 0.706
+    "mensal": 0.35,
+    "anual": 0.65
    },
    "canal_cobranca": {
-    "app_store": 0.365,
-    "google_play": 0.338,
-    "web_cartao": 0.199,
-    "web_pix": 0.098
+    "app_store": 0.374,
+    "google_play": 0.331,
+    "web_cartao": 0.194,
+    "web_pix": 0.101
    },
    "canal_aquisicao": {
-    "organico": 0.327,
-    "influenciador": 0.135,
-    "meta_ads": 0.177,
-    "indicacao": 0.157,
-    "google_ads": 0.109,
-    "parceria_corporativa": 0.094
+    "organico": 0.33,
+    "influenciador": 0.133,
+    "meta_ads": 0.178,
+    "indicacao": 0.156,
+    "google_ads": 0.11,
+    "parceria_corporativa": 0.093
    },
    "objetivo": {
-    "prova_com_prazo": 0.09,
-    "desempenho": 0.079,
-    "estetica": 0.112,
-    "saude": 0.182,
-    "bem_estar": 0.063,
+    "prova_com_prazo": 0.084,
+    "desempenho": 0.077,
+    "estetica": 0.105,
+    "saude": 0.192,
+    "bem_estar": 0.065,
     "companhia": 0.135,
-    "outro": 0.047,
-    "nao_informado": 0.291,
+    "outro": 0.048,
+    "nao_informado": 0.293,
     "sem_onboarding": 0.0
    },
    "nivel": {
-    "iniciante": 0.399,
-    "intermediario": 0.407,
-    "avancado": 0.126,
-    "nao_informado": 0.068
+    "iniciante": 0.393,
+    "intermediario": 0.406,
+    "avancado": 0.131,
+    "nao_informado": 0.07
    },
-   "sexo_f": 0.508,
-   "relogio": 0.381,
+   "sexo_f": 0.513,
+   "relogio": 0.383,
    "engajamento": {
-    "sem_treino_3m": 0.132,
-    "dias_sem_treinar_mediana": 5.0,
-    "parado_30d": 0.233,
-    "posts_90d": 1.23,
-    "sessoes_mes": 5.8,
-    "com_post": 0.685
+    "sem_treino_3m": 0.0,
+    "dias_sem_treinar_mediana": 3.0,
+    "parado_30d": 0.105,
+    "posts_90d": 1.42,
+    "sessoes_mes": 6.9,
+    "com_post": 0.742
    },
    "valor": {
-    "receita_total_mediana": 472.0,
-    "receita_total_pct": 0.3435,
-    "mrr_liq": 108490.0,
-    "mrr_pct": 0.2647,
-    "mrr_por_pessoa": 26.05
+    "receita_total_mediana": 463.0,
+    "receita_total_pct": 0.3224,
+    "mrr_liq": 103945.0,
+    "mrr_pct": 0.2536,
+    "mrr_por_pessoa": 26.79
    },
-   "saida_anunciada_30_09": 0.265,
+   "saida_anunciada_30_09": 0.234,
    "historico": {
-    "n": 3082,
-    "pct_base_31_05": 0.2842,
-    "taxa": 0.136,
+    "n": 2935,
+    "pct_base_31_05": 0.2634,
+    "taxa": 0.1404,
     "ic95": [
-     0.1239,
-     0.1481
+     0.1278,
+     0.1529
     ],
-    "desligamentos": 419,
-    "pct_dos_desligamentos": 0.2363,
-    "mensal_taxa": 0.1821,
-    "anual_taxa": 0.1088
+    "desligamentos": 412,
+    "pct_dos_desligamentos": 0.2324,
+    "mensal_taxa": 0.1788,
+    "anual_taxa": 0.1106
    },
    "drivers": [
     {
      "sinal": "Treino caiu forte (4 semanas)",
-     "n_com": 358,
-     "pct_grupo": 0.116,
-     "taxa_com": 0.2263,
-     "taxa_sem": 0.1241
-    },
-    {
-     "sinal": "Chamado técnico (90 dias)",
-     "n_com": 193,
-     "pct_grupo": 0.063,
-     "taxa_com": 0.2124,
-     "taxa_sem": 0.1308
+     "n_com": 388,
+     "pct_grupo": 0.132,
+     "taxa_com": 0.2345,
+     "taxa_sem": 0.126
     },
     {
      "sinal": "Plano mensal",
-     "n_com": 1142,
-     "pct_grupo": 0.371,
-     "taxa_com": 0.1821,
-     "taxa_sem": 0.1088
+     "n_com": 1281,
+     "pct_grupo": 0.436,
+     "taxa_com": 0.1788,
+     "taxa_sem": 0.1106
+    },
+    {
+     "sinal": "Chamado técnico (90 dias)",
+     "n_com": 214,
+     "pct_grupo": 0.073,
+     "taxa_com": 0.2009,
+     "taxa_sem": 0.1356
     },
     {
      "sinal": "Pagava o preço antigo (reajuste)",
-     "n_com": 1119,
-     "pct_grupo": 0.363,
-     "taxa_com": 0.1805,
-     "taxa_sem": 0.1105
+     "n_com": 1255,
+     "pct_grupo": 0.428,
+     "taxa_com": 0.1777,
+     "taxa_sem": 0.1125
     }
    ],
-   "silhueta": 0.224
+   "silhueta": 0.218
   },
   {
    "nome": "Intensos",
-   "grupo": 2,
-   "n": 2359,
-   "pct": 0.1599,
+   "grupo": 1,
+   "n": 2088,
+   "pct": 0.1415,
    "centro_z": {
-    "tempo_casa": 0.14,
-    "treinos_semana": 1.48,
-    "min_por_treino": -0.0,
-    "pct_ar_livre": 0.52,
-    "seguidores": -0.11
+    "tempo_casa": 0.13,
+    "treinos_semana": 1.57,
+    "min_por_treino": -0.02,
+    "pct_ar_livre": 0.49,
+    "seguidores": -0.13
    },
    "quantis": {
     "tempo_casa_meses": [
-     3.1,
-     5.15,
-     9.2,
-     17.2,
-     25.2
+     3.0,
+     4.9,
+     8.6,
+     16.5,
+     24.3
     ],
     "treinos_semana": [
-     2.77,
-     3.15,
-     3.85,
-     4.85,
-     5.92
+     3.0,
+     3.38,
+     4.0,
+     5.0,
+     6.02
     ],
     "min_por_treino": [
-     37.7,
+     38.0,
      41.4,
-     45.4,
-     51.4,
+     45.1,
+     51.2,
      55.3
     ],
     "pct_ar_livre_2026": [
-     0.18,
-     0.76,
+     0.16,
+     0.75,
      0.79,
      0.82,
      0.85
@@ -545,144 +577,144 @@
     ]
    },
    "mediana": {
-    "tempo_casa_meses": 9.2,
-    "treinos_semana": 3.85,
-    "min_por_treino": 45.4,
+    "tempo_casa_meses": 8.6,
+    "treinos_semana": 4.0,
+    "min_por_treino": 45.1,
     "pct_ar_livre": 0.79,
     "seguidores": 1.0,
     "idade": 46.0
    },
    "plano": {
-    "mensal": 0.491,
-    "anual": 0.509
+    "mensal": 0.495,
+    "anual": 0.505
    },
    "canal_cobranca": {
-    "app_store": 0.389,
+    "app_store": 0.386,
     "google_play": 0.324,
-    "web_cartao": 0.198,
-    "web_pix": 0.089
+    "web_cartao": 0.204,
+    "web_pix": 0.086
    },
    "canal_aquisicao": {
-    "organico": 0.323,
-    "influenciador": 0.16,
-    "meta_ads": 0.17,
-    "indicacao": 0.142,
-    "google_ads": 0.106,
-    "parceria_corporativa": 0.1
+    "organico": 0.321,
+    "influenciador": 0.167,
+    "meta_ads": 0.168,
+    "indicacao": 0.139,
+    "google_ads": 0.104,
+    "parceria_corporativa": 0.101
    },
    "objetivo": {
-    "prova_com_prazo": 0.091,
-    "desempenho": 0.131,
+    "prova_com_prazo": 0.092,
+    "desempenho": 0.137,
     "estetica": 0.102,
-    "saude": 0.173,
+    "saude": 0.164,
     "bem_estar": 0.075,
-    "companhia": 0.086,
+    "companhia": 0.087,
     "outro": 0.048,
-    "nao_informado": 0.294,
+    "nao_informado": 0.295,
     "sem_onboarding": 0.0
    },
    "nivel": {
-    "iniciante": 0.318,
-    "intermediario": 0.402,
-    "avancado": 0.206,
+    "iniciante": 0.313,
+    "intermediario": 0.403,
+    "avancado": 0.209,
     "nao_informado": 0.074
    },
-   "sexo_f": 0.494,
-   "relogio": 0.386,
+   "sexo_f": 0.491,
+   "relogio": 0.384,
    "engajamento": {
     "sem_treino_3m": 0.0,
     "dias_sem_treinar_mediana": 1.0,
-    "parado_30d": 0.002,
-    "posts_90d": 2.55,
-    "sessoes_mes": 16.3,
-    "com_post": 0.917
+    "parado_30d": 0.001,
+    "posts_90d": 2.61,
+    "sessoes_mes": 17.0,
+    "com_post": 0.923
    },
    "valor": {
-    "receita_total_mediana": 297.0,
-    "receita_total_pct": 0.1698,
-    "mrr_liq": 67502.0,
-    "mrr_pct": 0.1647,
-    "mrr_por_pessoa": 28.61
+    "receita_total_mediana": 289.0,
+    "receita_total_pct": 0.1461,
+    "mrr_liq": 59845.0,
+    "mrr_pct": 0.146,
+    "mrr_por_pessoa": 28.66
    },
-   "saida_anunciada_30_09": 0.024,
+   "saida_anunciada_30_09": 0.025,
    "historico": {
-    "n": 2292,
-    "pct_base_31_05": 0.172,
-    "taxa": 0.1793,
+    "n": 2040,
+    "pct_base_31_05": 0.1531,
+    "taxa": 0.1858,
     "ic95": [
-     0.1636,
-     0.195
+     0.1689,
+     0.2027
     ],
-    "desligamentos": 411,
-    "pct_dos_desligamentos": 0.2318,
-    "mensal_taxa": 0.216,
-    "anual_taxa": 0.144
+    "desligamentos": 379,
+    "pct_dos_desligamentos": 0.2138,
+    "mensal_taxa": 0.2217,
+    "anual_taxa": 0.1509
    },
    "drivers": [
     {
      "sinal": "Treino caiu forte (4 semanas)",
-     "n_com": 180,
-     "pct_grupo": 0.079,
-     "taxa_com": 0.2833,
-     "taxa_sem": 0.1705
+     "n_com": 153,
+     "pct_grupo": 0.075,
+     "taxa_com": 0.2745,
+     "taxa_sem": 0.1786
     },
     {
      "sinal": "Chamado técnico (90 dias)",
-     "n_com": 259,
-     "pct_grupo": 0.113,
-     "taxa_com": 0.2471,
-     "taxa_sem": 0.1707
+     "n_com": 236,
+     "pct_grupo": 0.116,
+     "taxa_com": 0.2585,
+     "taxa_sem": 0.1763
     },
     {
      "sinal": "Plano mensal",
-     "n_com": 1125,
-     "pct_grupo": 0.491,
-     "taxa_com": 0.216,
-     "taxa_sem": 0.144
+     "n_com": 1006,
+     "pct_grupo": 0.493,
+     "taxa_com": 0.2217,
+     "taxa_sem": 0.1509
     },
     {
      "sinal": "Pagava o preço antigo (reajuste)",
-     "n_com": 1017,
-     "pct_grupo": 0.444,
-     "taxa_com": 0.2153,
-     "taxa_sem": 0.1506
+     "n_com": 896,
+     "pct_grupo": 0.439,
+     "taxa_com": 0.2221,
+     "taxa_sem": 0.1573
     }
    ],
-   "silhueta": 0.186
+   "silhueta": 0.177
   },
   {
    "nome": "Longões",
-   "grupo": 3,
-   "n": 835,
-   "pct": 0.0566,
+   "grupo": 0,
+   "n": 813,
+   "pct": 0.0551,
    "centro_z": {
-    "tempo_casa": 0.09,
-    "treinos_semana": -0.24,
-    "min_por_treino": 3.22,
-    "pct_ar_livre": 0.82,
-    "seguidores": 0.05
+    "tempo_casa": 0.12,
+    "treinos_semana": -0.33,
+    "min_por_treino": 3.16,
+    "pct_ar_livre": 0.84,
+    "seguidores": 0.06
    },
    "quantis": {
     "tempo_casa_meses": [
-     2.2,
+     2.3,
      5.5,
      9.8,
-     18.2,
-     24.32
+     18.0,
+     23.78
     ],
     "treinos_semana": [
      0.08,
      0.23,
-     1.46,
+     1.38,
      2.54,
-     3.51
+     3.52
     ],
     "min_por_treino": [
-     70.5,
-     74.5,
-     83.7,
-     102.0,
-     138.3
+     71.0,
+     75.0,
+     84.5,
+     102.6,
+     139.3
     ],
     "pct_ar_livre_2026": [
      0.73,
@@ -695,115 +727,251 @@
      0.0,
      1.0,
      1.0,
-     2.5,
+     2.0,
      4.0
     ]
    },
    "mediana": {
     "tempo_casa_meses": 9.8,
-    "treinos_semana": 1.46,
-    "min_por_treino": 83.7,
+    "treinos_semana": 1.38,
+    "min_por_treino": 84.5,
     "pct_ar_livre": 0.82,
     "seguidores": 1.0,
-    "idade": 46.0
+    "idade": 47.0
    },
    "plano": {
-    "mensal": 0.321,
-    "anual": 0.679
+    "mensal": 0.323,
+    "anual": 0.677
    },
    "canal_cobranca": {
-    "app_store": 0.345,
-    "google_play": 0.343,
+    "app_store": 0.347,
+    "google_play": 0.339,
     "web_cartao": 0.22,
-    "web_pix": 0.092
+    "web_pix": 0.093
    },
    "canal_aquisicao": {
-    "organico": 0.309,
-    "influenciador": 0.15,
-    "meta_ads": 0.162,
+    "organico": 0.312,
+    "influenciador": 0.149,
+    "meta_ads": 0.161,
     "indicacao": 0.17,
-    "google_ads": 0.114,
-    "parceria_corporativa": 0.096
+    "google_ads": 0.111,
+    "parceria_corporativa": 0.097
    },
    "objetivo": {
-    "prova_com_prazo": 0.103,
-    "desempenho": 0.166,
-    "estetica": 0.093,
-    "saude": 0.117,
-    "bem_estar": 0.06,
-    "companhia": 0.092,
-    "outro": 0.048,
-    "nao_informado": 0.32,
+    "prova_com_prazo": 0.1,
+    "desempenho": 0.162,
+    "estetica": 0.092,
+    "saude": 0.116,
+    "bem_estar": 0.062,
+    "companhia": 0.095,
+    "outro": 0.049,
+    "nao_informado": 0.325,
     "sem_onboarding": 0.0
    },
    "nivel": {
     "iniciante": 0.077,
-    "intermediario": 0.557,
-    "avancado": 0.301,
-    "nao_informado": 0.066
+    "intermediario": 0.551,
+    "avancado": 0.306,
+    "nao_informado": 0.065
    },
-   "sexo_f": 0.526,
-   "relogio": 0.38,
+   "sexo_f": 0.528,
+   "relogio": 0.378,
    "engajamento": {
     "sem_treino_3m": 0.0,
     "dias_sem_treinar_mediana": 4.0,
-    "parado_30d": 0.199,
+    "parado_30d": 0.202,
     "posts_90d": 1.45,
     "sessoes_mes": 7.0,
-    "com_post": 0.754
+    "com_post": 0.759
    },
    "valor": {
     "receita_total_mediana": 289.0,
-    "receita_total_pct": 0.0576,
-    "mrr_liq": 22096.0,
-    "mrr_pct": 0.0539,
-    "mrr_por_pessoa": 26.46
+    "receita_total_pct": 0.056,
+    "mrr_liq": 21544.0,
+    "mrr_pct": 0.0526,
+    "mrr_por_pessoa": 26.5
    },
-   "saida_anunciada_30_09": 0.274,
+   "saida_anunciada_30_09": 0.28,
    "historico": {
-    "n": 556,
-    "pct_base_31_05": 0.0565,
-    "taxa": 0.1547,
+    "n": 537,
+    "pct_base_31_05": 0.0549,
+    "taxa": 0.149,
     "ic95": [
-     0.1246,
-     0.1847
+     0.1189,
+     0.1791
     ],
-    "desligamentos": 86,
-    "pct_dos_desligamentos": 0.0485,
-    "mensal_taxa": 0.1741,
-    "anual_taxa": 0.1416
+    "desligamentos": 80,
+    "pct_dos_desligamentos": 0.0451,
+    "mensal_taxa": 0.1611,
+    "anual_taxa": 0.1411
    },
    "drivers": [
     {
-     "sinal": "Nenhum seguidor",
-     "n_com": 127,
-     "pct_grupo": 0.228,
-     "taxa_com": 0.2441,
-     "taxa_sem": 0.1282
-    },
-    {
      "sinal": "Chamado técnico (90 dias)",
      "n_com": 40,
-     "pct_grupo": 0.072,
+     "pct_grupo": 0.074,
      "taxa_com": 0.25,
-     "taxa_sem": 0.1473
+     "taxa_sem": 0.1408
+    },
+    {
+     "sinal": "Nenhum seguidor",
+     "n_com": 125,
+     "pct_grupo": 0.233,
+     "taxa_com": 0.232,
+     "taxa_sem": 0.1238
     },
     {
      "sinal": "Anual que renova nos 60 dias",
      "n_com": 42,
-     "pct_grupo": 0.076,
+     "pct_grupo": 0.078,
      "taxa_com": 0.1905,
-     "taxa_sem": 0.1518
+     "taxa_sem": 0.1455
     },
     {
      "sinal": "Plano mensal",
-     "n_com": 224,
-     "pct_grupo": 0.403,
-     "taxa_com": 0.1741,
-     "taxa_sem": 0.1416
+     "n_com": 211,
+     "pct_grupo": 0.393,
+     "taxa_com": 0.1611,
+     "taxa_sem": 0.1411
     }
    ],
-   "silhueta": 0.241
+   "silhueta": 0.247
+  },
+  {
+   "nome": "Parados",
+   "grupo": 5,
+   "n": 737,
+   "pct": 0.05,
+   "centro_z": null,
+   "quantis": {
+    "tempo_casa_meses": [
+     6.76,
+     9.1,
+     15.7,
+     22.9,
+     41.44
+    ],
+    "treinos_semana": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "min_por_treino": [],
+    "pct_ar_livre_2026": [
+     0.07,
+     0.25,
+     0.79,
+     0.89,
+     1.0
+    ],
+    "seguidores": [
+     0.0,
+     1.0,
+     2.0,
+     3.0,
+     4.0
+    ]
+   },
+   "mediana": {
+    "tempo_casa_meses": 15.7,
+    "treinos_semana": 0.0,
+    "min_por_treino": null,
+    "pct_ar_livre": 0.79,
+    "seguidores": 2.0,
+    "idade": 46.0
+   },
+   "plano": {
+    "mensal": 0.004,
+    "anual": 0.996
+   },
+   "canal_cobranca": {
+    "app_store": 0.33,
+    "google_play": 0.366,
+    "web_cartao": 0.229,
+    "web_pix": 0.075
+   },
+   "canal_aquisicao": {
+    "organico": 0.3,
+    "influenciador": 0.155,
+    "meta_ads": 0.174,
+    "indicacao": 0.149,
+    "google_ads": 0.129,
+    "parceria_corporativa": 0.094
+   },
+   "objetivo": {
+    "prova_com_prazo": 0.094,
+    "desempenho": 0.091,
+    "estetica": 0.157,
+    "saude": 0.148,
+    "bem_estar": 0.061,
+    "companhia": 0.119,
+    "outro": 0.054,
+    "nao_informado": 0.275,
+    "sem_onboarding": 0.0
+   },
+   "nivel": {
+    "iniciante": 0.395,
+    "intermediario": 0.418,
+    "avancado": 0.132,
+    "nao_informado": 0.056
+   },
+   "sexo_f": 0.495,
+   "relogio": 0.366,
+   "engajamento": {
+    "sem_treino_3m": 1.0,
+    "dias_sem_treinar_mediana": 134.0,
+    "parado_30d": 1.0,
+    "posts_90d": 0.46,
+    "sessoes_mes": 1.0,
+    "com_post": 0.398
+   },
+   "valor": {
+    "receita_total_mediana": 510.0,
+    "receita_total_pct": 0.0584,
+    "mrr_liq": 16376.0,
+    "mrr_pct": 0.0399,
+    "mrr_por_pessoa": 22.22
+   },
+   "saida_anunciada_30_09": 0.345,
+   "historico": {
+    "n": 507,
+    "pct_base_31_05": 0.0496,
+    "taxa": 0.1065,
+    "ic95": [
+     0.0797,
+     0.1334
+    ],
+    "desligamentos": 54,
+    "pct_dos_desligamentos": 0.0305,
+    "mensal_taxa": 0.5,
+    "anual_taxa": 0.1018
+   },
+   "drivers": [
+    {
+     "sinal": "Entrou com cupom",
+     "n_com": 44,
+     "pct_grupo": 0.087,
+     "taxa_com": 0.1591,
+     "taxa_sem": 0.1015
+    },
+    {
+     "sinal": "Nenhum seguidor",
+     "n_com": 74,
+     "pct_grupo": 0.146,
+     "taxa_com": 0.1216,
+     "taxa_sem": 0.1039
+    },
+    {
+     "sinal": "Anual que renova nos 60 dias",
+     "n_com": 74,
+     "pct_grupo": 0.146,
+     "taxa_com": 0.1081,
+     "taxa_sem": 0.1062
+    }
+   ],
+   "silhueta": null
   }
  ]
 }
