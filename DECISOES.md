@@ -787,6 +787,28 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Efeito na contagem: 12.503 no modelo = 11.762 contatados + 741 parados sem contato; 2.250 na regra à parte.
 - Limites: o número depende da máquina. Rodando de novo src/regua_contato.py em outro computador, o retorno foi de R$ 19,0 mil a R$ 57,3 mil; vale o saidas/regua_contato.json registrado no repositório. O controle do desafio por push e e-mail ainda precisa ser definido.
 - Impacto: Slide 5; docs/playbook_regua.md; saidas/regua_contato.md (valores atualizados).
+
+## D-069: nota de corte · WhatsApp, como teste, para os 1.500 ativos de maior nota (nota a partir de 26,7%)
+- Data: 2026-12-12 · Responsável: Pedro Filardi · Status: aceita (aprovada pelo Henrique no PR nº 4, atividade 3.4)
+- Participantes: proposta Pedro Filardi, preparada com o Claude · revisão Henrique Barbosa (pediu três ajustes e duas correções no PR nº 4, feitos; aprovou) · decidida em: 2026-12-12
+- Dimensão: — (regra de decisão, objetivo 7)
+- Contexto: push e e-mail custam R$ 0,01 e vão para todos os ativos com o desafio (D-061). O WhatsApp custa R$ 0,40 e tem teto de 1.500 por mês; o CS custa R$ 18 e tem teto de 300. Faltava dizer quem recebe o contato que custa.
+- Decisão proposta:
+  1. **WhatsApp, como teste, para os 1.500 ativos de maior nota** do modelo (D-059, D-060), o que dá nota a partir de 26,7% na base de 30/09. Sempre junto com o desafio por push e e-mail e com grupo controle (1.200 recebem, 300 não).
+  2. **Não somamos lucro do WhatsApp.** Quem recebe WhatsApp já recebe o desafio por push e e-mail, e esse ganho já está na régua (D-068). O ganho extra do WhatsApp nunca foi medido e pode ser zero.
+  3. **Parados há mais de 30 dias: nenhum contato** (zona "não acordar", D-056 e D-061).
+  4. **CS: só piloto com grupo controle**, não regra: cada atendimento precisaria evitar 1 saída a cada 5,5 atendimentos para pagar os R$ 18, um efeito grande e nunca medido.
+  5. Matriz Valor × Risco de 30/09, com risco alto = nota a partir do corte e valor alto = valor preservado acima da mediana dos ativos (R$ 102,41; critério de valor presente, com a saída efetiva da D-067): Priorizar 259 (anuais de nota alta), Monitorar 1.241 (mensais de nota alta), Proteger 5.423, Manter 4.839, Não acordar 741.
+- Motivo (`src/nota_corte.py`, `saidas/nota_corte.md`):
+  1. **O custo é pequeno e a perda é limitada:** dos 1.500, 300 ficam de controle; 1.200 recebem, a R$ 480 por mês, 1,2% do orçamento. O WhatsApp se paga se evitar cerca de 4,5 saídas nesses 1.200 contatos (1 a cada 265).
+  2. **Maiores notas primeiro:** o desafio funcionou mais no risco alto (redução de 40,9%) que no baixo (27,4%). Se o WhatsApp tiver efeito, ele tende a ser maior em quem tem nota alta.
+  3. **Usar o teto inteiro melhora o teste:** quanto maior o grupo, melhor ele mede. Mesmo assim, com 1.200 contra 300, o teste só enxerga com segurança diferenças a partir de cerca de 9 pontos de saída; um efeito menor aparece como inconclusivo (regra de parada no plano de 10 semanas).
+  4. No teste em 31/07, só no grupo controle (como na D-060), os 10% de maior nota têm precisão de 22,7%, recall de 20,1% e lift de 2,01; os 15%, perto do corte, precisão de 22,6% e recall de 29,9%.
+- Alternativas consideradas: somar o efeito inteiro do desafio como lucro do WhatsApp (descartado na revisão: conta o mesmo ganho duas vezes); corte por percentil fixo (top 10% ou 30%), sem ligação com custo e teste; ordenar pelo valor em vez da nota (a matriz já separa valor e risco); passar do teto (fora da capacidade do canal).
+- Efeito na contagem: nenhuma linha muda. Base de 30/09: 12.503 assinantes, 11.762 ativos, 1.500 com WhatsApp.
+- Limites: o ganho extra do WhatsApp é desconhecido até o teste medir; a nota mede a chance de desligar, não a de ser convencido.
+- Impacto: régua única (3.3, D-061), plano de 10 semanas (4.2), app (4.5), Slides 4 e 5.
+
 ## D-070: quem não treinou nos 3 meses vira o grupo "Parados", antes do K-means
 - Data: 2026-12-12 · Responsável: Mario · Status: proposta (rascunho, aguardando revisão)
 - Participantes: proposta Mario · revisão Henrique · decidida em <PR ou reunião>
@@ -809,6 +831,7 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Efeito na contagem: 0; a segmentação não muda. Com a opção B, 558 assinantes (3,8% da base) mudariam de grupo. As duas medidas têm correlação de 0,96, e a diferença mediana por pessoa é de 2,7 pontos percentuais.
 - Impacto: `saidas/clusters.md` (cita as janelas); notebook do Charles (a prévia de jul-set pode sair ou ficar marcada como alternativa descartada); responde à pergunta "por que as janelas são diferentes?" na revisão.
 
+<<<<<<< HEAD
 ## D-073: personas com os Parados como grupo à parte, e gatilhos só com sinais confirmados em duas datas
 - Data: 2026-12-12 · Responsável: Mario · Status: proposta (rascunho, aguardando revisão)
 - Participantes: proposta Mario · revisão Felipe · decidida em <PR ou reunião>
@@ -834,3 +857,24 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
   - `saidas/personas.json` e `docs/personas.md` foram refeitos;
   - `docs/playbook_regua.md` (Henrique) pode apontar para as personas novas;
   - `src/campanha.py` ainda refaz a segmentação antiga, e trocar para `segmentar()` muda os números da D-056 (responsável: Pedro ou Henrique).
+=======
+## D-072: plano de 10 semanas · teste em ondas, com regra de parada combinada antes
+- Data: 2026-12-12 · Responsável: Pedro Filardi · Status: aceita (aprovada pelo Henrique no PR nº 8, depois dos 4 ajustes)
+- Participantes: proposta Pedro Filardi (respostas às 7 perguntas do plano), preparada com o Claude · revisão Henrique Barbosa (pediu 4 ajustes no PR nº 8, todos aceitos, e aprovou) · decidida em: PR nº 8, 12/12/2026
+- Dimensão: — (plano de ação, Slide 4)
+- Contexto: a régua (D-068) e a nota de corte (D-069) dizem quem contatar e com o quê, mas o retorno de R$ 21,3 mil a R$ 57,7 mil por onda vem de efeitos estimados: o WhatsApp nunca foi medido e o desafio só foi medido em agosto. O Slide 4 pede os marcos de 10 semanas. Faltava dizer quando cada coisa acontece, como medir e o que faz parar.
+- Decisão proposta:
+  1. **Datas:** semana 1 em 02/11/2026, fim em 10/01/2027. A onda 2 do desafio (6 semanas) começa na semana 7 e termina em 24/01/2027, fora das 10 semanas. Os tetos e as premissas do enunciado valem para novembro e dezembro.
+  2. **Régua de recuperação para quem já desligou a renovação** (a regra à parte da D-052, até aqui sem ação). Dos 2.250 de 30/09, 484 param de pagar antes de 02/11 (168 mensais e 316 anuais); sobram 1.766, todos anuais, e a lista é atualizada na semana 0. Os 749 deles que estão há mais de 30 dias sem treinar ficam sem contato ("não acordar", D-061). Para os 1.017 que treinam, semanas 1 a 3, teste sorteado: lembrete do que a pessoa perde (push e e-mail), pausa de 60 dias, 1 mês grátis, CS para os de maior valor (dentro dos 300 por mês) e um grupo sem contato. Semana 4: fica a oferta que mais fez religar a renovação, descontado o custo. Semanas 5 a 10: a oferta vencedora vai para todos que desligarem a renovação dali em diante.
+  3. **Grupo sem contato no desafio e ordem dos sorteios:** primeiro, 300 dos 1.500 de maior nota ficam sem WhatsApp (1.200 recebem, como na D-069); depois, 10% dos outros 10.262 ativos (cerca de 1.026) não recebem nada, para medir o desafio de novo. O retorno da onda cai até cerca de 10% por causa desse grupo.
+  4. **Métrica:** quem desligou a renovação (o mesmo que o modelo prevê, D-053), e não quem parou de pagar. Aparece em semanas, também no anual. Na régua de recuperação, a métrica é quem religou a renovação antes de expirar.
+  5. **Regra de parada do WhatsApp, combinada antes**, na semana 9, com o grupo de novembro (8 semanas de acompanhamento, perto dos 60 dias da métrica): saída menor em cerca de 9 pontos ou mais, mantém; diferença zero ou contra o WhatsApp, para, e os R$ 480 por mês vão para a régua de recuperação; entre 0 e 9 pontos, inconclusivo: decide em janeiro com novembro e dezembro juntos. Na semana 5 só se acompanha; o WhatsApp para antes apenas se quem recebeu estiver saindo cerca de 9 pontos a mais.
+  6. **Segundo mês:** retreinar o modelo com outubro (D-060), repontuar e dar o WhatsApp de dezembro aos novos de maior nota.
+  7. **Mensagem com IA (4.3):** a primeira onda usa os textos do playbook; a IA entra na segunda onda, comparada com o texto fixo ao fim dela (24/01), com o custo dentro dos R$ 40 mil por mês.
+- Motivo: com 1.200 que recebem e 300 que não recebem, só o acaso já faz os grupos diferirem alguns pontos; pela nossa conta, só uma diferença de cerca de 9 pontos ou mais é claramente efeito (saída esperada perto de 35% nos 1.500 de maior nota, `saidas/nota_corte.json`). Combinar a regra antes evita ler o resultado do jeito que se prefere. O teste em ondas transforma a recomendação numa aposta com prazo, custo e saída conhecidos.
+- Alternativas consideradas: calendário de envios sem ponto de decisão (não diz quando parar); rodar a régua inteira sem grupo sem contato (não prova o retorno); começar em outubro com a nota de 30/09 (fora do período das premissas do enunciado).
+- Restrição respeitada: no máximo um push por semana por assinante (enunciado), o que combina com o desafio de 6 semanas.
+- Efeito na contagem: nenhuma linha muda. Base de 30/09: 11.762 ativos na régua (cerca de 1.026 no grupo sem contato), 741 parados sem contato; régua de recuperação: 2.250 → 1.766 anuais em 02/11 (1.017 no teste de resgate, 749 sem contato).
+- Limites: o limiar de cerca de 9 pontos é aproximado (a nota do modelo tende a superestimar a saída; com saída real de 25%, cai para cerca de 8); os tetos de janeiro são supostos iguais aos de dezembro.
+- Impacto: Slide 4 (marcos), Slide 5 (playbook e métricas), Slide 6 (riscos e plano B), D-052 (a regra à parte ganha ação), playbook da régua. Plano semana a semana: `docs/plano_10_semanas.md`.
+>>>>>>> origin/main
