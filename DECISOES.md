@@ -850,3 +850,30 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Efeito na contagem: nenhuma linha muda. Base de 30/09: 11.762 ativos na régua (cerca de 1.026 no grupo sem contato), 741 parados sem contato; régua de recuperação: 2.250 → 1.766 anuais em 02/11 (1.017 no teste de resgate, 749 sem contato).
 - Limites: o limiar de cerca de 9 pontos é aproximado (a nota do modelo tende a superestimar a saída; com saída real de 25%, cai para cerca de 8); os tetos de janeiro são supostos iguais aos de dezembro.
 - Impacto: Slide 4 (marcos), Slide 5 (playbook e métricas), Slide 6 (riscos e plano B), D-052 (a regra à parte ganha ação), playbook da régua. Plano semana a semana: `docs/plano_10_semanas.md`.
+
+## D-073: personas com os Parados como grupo à parte, e gatilhos só com sinais confirmados em duas datas
+- Data: 2026-12-12 · Responsável: Mario · Status: aceita (aprovada pelo Pedro no PR nº 9)
+- Participantes: proposta Mario · revisão Pedro (no lugar do Felipe, para fechar antes de 18/12; números conferidos rodando src/personas.py e src/clusters.py) · decidida em PR nº 9, 13/12/2026
+- Dimensão: — (personas, atividade 4.4; depende da D-070)
+- Contexto: com a D-070, os 737 assinantes sem nenhum treino em jul-set saíram do K-means e viraram o grupo "Parados". O `src/personas.py` ainda refazia a segmentação antiga e parou com erro. Faltava decidir onde os Parados entram nas personas e conferir se os gatilhos de cada persona se repetem em mais de uma data (item 7 da atividade).
+- Decisão:
+  1. Manter as 4 personas (Novato, Treino em casa, Rua no ritmo leve e O atleta, D-055). Os Parados entram como **grupo à parte**, e não como persona: a ação para eles é "não acordar", e quem já desligou a renovação segue a regra à parte (D-052).
+  2. Medir cada sinal em duas datas, 31/03 e 31/05 (régua de 30/09 aplicada às duas, gabarito D-053, sem quem já tinha anunciado a saída). Um sinal só vira gatilho se aumentar a saída nas duas.
+  3. Tirar o chamado técnico dos gatilhos do Novato, da Rua no ritmo leve e do Atleta.
+  4. Comparar o objetivo "bem-estar" sempre na mesma base: entre quem informou o objetivo e, à parte, sobre todos.
+  5. Todo gatilho vale só para quem treinou nos últimos 30 dias, a mesma linha do "não acordar" da régua (`PARADO = 30` em `src/regua_contato.py`). No Treino em casa, o gatilho vira "de 14 a 30 dias sem treinar".
+- Motivo:
+  - **Parados:** a persona serve para dar o tom da mensagem, e a régua não manda mensagem para quem está parado. Em agosto, a mensagem fez a saída de quem estava parado havia mais de 30 dias subir de 7,7% para 30,4% (D-059).
+  - **Chamado técnico:** só teve gente suficiente para medir (40 pessoas ou mais com o sinal) em 31/05, então não se confirma em duas datas. Em 30/09, quase sumiu: 14 novatos, 8 da Rua e 4 atletas.
+  - **"Treino caiu forte" e "plano mensal"** aumentam a saída nas duas datas em todas as personas. "14+ dias sem treinar" se confirma no Treino em casa e na Rua, mas não no Novato (30,1% contra 19,3% em 31/03; 18,2% contra 19,0% em 31/05).
+  - **Bem-estar:** o cartão antigo comparava 24% entre quem informou com 6% a 8% sobre todos, misturando bases. Na mesma base: 25% contra 8% a 10% entre quem informou, e 17% contra 6% a 7% sobre todos.
+- Alternativas consideradas: (A) uma quinta persona "Parados": descartada, porque não há mensagem para ela; (C) devolver os Parados às personas de origem: descartada, porque contradiz a D-070; manter o chamado técnico nos gatilhos: descartada, pelo motivo acima.
+- Efeito na contagem: os gatilhos de hoje (30/09) somam 920 pessoas, contra 1.049 na versão antiga (segmentação sem os Parados e com o chamado técnico): Novato 164, Treino em casa 124, Rua no ritmo leve 367, Atleta 265. Sem o chamado técnico, o total caiu 25 (de 1.037 para 1.012); com o limite de 30 dias, caiu mais 92 (69 do Treino em casa e 23 das outras personas, que a régua não contataria). Cabe no teto de 1.500 WhatsApps por mês. Os 483 Parados que ainda não desligaram ficam sem contato.
+- Limite: o sinal do Treino em casa foi medido em 31/03 e 31/05 como "14 dias ou mais", e não na faixa de 14 a 30 dias. "Confirmado nas duas datas" só quer dizer que o sinal aumenta a saída nas duas, e não o quanto. "Nenhum seguidor" no Treino em casa, por exemplo, dá 10,6% contra 10,5% em 31/05.
+- Impacto:
+  - `src/clusters.py` ganhou `segmentar()`, `grupos_em()` e `base_em()`, sem mudar nenhum resultado;
+  - `src/personas.py` usa essas funções;
+  - `saidas/personas.json` e `docs/personas.md` foram refeitos;
+  - `docs/playbook_regua.md` (Henrique) pode apontar para as personas novas;
+  - `src/campanha.py` ainda refaz a segmentação antiga, e trocar para `segmentar()` muda os números da D-056 (responsável: Pedro ou Henrique).
+
