@@ -48,4 +48,4 @@ Apresentar A e B como as duas opções; a recomendação (Slide 4) é seguir A e
 - A nota do modelo é usada como probabilidade. Se ela superestimar o risco, B precisa de um efeito ainda maior.
 - No teste de 31/07 (grupo controle), os 10% de maior nota tinham nota de cerca de 30% ou mais, mas 22,7% desligaram (`saidas/nota_corte.md`).
 - O retorno de A vem de um efeito medido por segmento em uma única campanha.
-- Nenhum dos dois inclui o custo da IA generativa para escrever as mensagens.
+- O custo da IA generativa para escrever as mensagens não está na tabela. Pela D-074, é de cerca de R$ 66 por mês com variantes de texto e revisão automática, sem contar as horas de revisão humana: não muda a comparação.
