@@ -2,7 +2,7 @@
 
 Quatro personas e um grupo à parte, a partir da segmentação escolhida (D-054) com a correção dos Parados (D-070). "O atleta" junta Intensos e Longões (D-055). Os **Parados** não viram persona: a régua não fala com eles ("não acordar"), então eles aparecem como **grupo à parte** (D-073, proposta).
 
-Cada cartão começa por **quem é** a pessoa (como treina, de onde veio, o que quer) e só depois mostra a saída. A persona muda o **tom** da mensagem; quem recebe, por qual canal e com qual oferta é decidido pela régua (`docs/playbook_regua.md`, D-068 e D-069).
+Cada cartão começa por **quem é** a pessoa (como treina, de onde veio, o que quer) e só depois mostra a saída. A persona muda o **tom** da mensagem; quem recebe, por qual canal e com qual oferta é decidido pela régua (`docs/playbook_regua.md`, D-068 e D-069). Os exemplos de mensagem vêm dos textos aprovados no roteiro da IA (`docs/roteiro_mensagem.md`, D-074) e seguem a lista "nunca dizer": sem números da meta (ainda não definidos), sem recurso que o app não tem, sem promessa de resultado e sem insinuar que a pessoa parou.
 
 **De onde vêm os números:**
 - `src/personas.py` → `saidas/personas.json`.
@@ -47,7 +47,7 @@ As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das perso
 
 **Gatilho.** Treino caiu forte nas últimas 4 semanas, entre quem treinou nos últimos 30 dias: **164 pessoas hoje** (106 mensais, 58 anuais). Além disso, os **2.018** no 1º ou 2º mês são o público da trilha de boas-vindas.
 
-**Tom da mensagem.** Criar o hábito, com uma meta curta: *"Seu desafio de 6 semanas para criar o hábito: 3 treinos curtos por semana."*
+**Tom da mensagem.** Começo fácil, com uma meta curta, sem jargão de atleta. Exemplo aprovado (push, `docs/roteiro_mensagem.md`): *"{primeiro_nome}, que tal começar leve? Seu desafio de 6 semanas tem uma meta curta por semana. Escolha o primeiro treino."*
 
 **Ação de produto (sem custo de contato).** Trilha de boas-vindas com plano de treino personalizado e sugestão de quem seguir. Hipótese a testar: o novato que segue pelo menos uma pessoa no 1º mês sai menos.
 
@@ -78,7 +78,7 @@ As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das perso
 
 **Gatilho.** Treino caiu forte ou post de prova concluída nos últimos 30 dias, entre quem treinou nos últimos 30 dias: **265 pessoas hoje** (125 mensais, 140 anuais).
 
-**Tom da mensagem.** A próxima meta: *"Correu a meia? Sua próxima meta está pronta: um plano de 10 semanas para baixar o seu tempo."*
+**Tom da mensagem.** A próxima meta, sem prometer desempenho. Exemplo aprovado (push, `docs/roteiro_mensagem.md`): *"Sua próxima meta já tem plano. {primeiro_nome}, comece simples: entre no desafio de 6 semanas e escolha o 1º treino."* Falar da prova ("Correu a prova?") só para quem está no gatilho de prova concluída: para os outros 95% dos atletas, a frase seria falsa.
 
 **Ação de produto.** Oferecer a próxima prova logo depois da anterior. Hipótese a testar: a próxima meta na semana seguinte à prova reduz o desligamento, comparando com quem recebe 30 dias depois.
 
@@ -114,9 +114,9 @@ As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das perso
 
 **Gatilho.** Treino caiu forte nas últimas 4 semanas, entre quem treinou nos últimos 30 dias: **367 pessoas hoje** (166 mensais, 201 anuais).
 
-**Tom da mensagem.** Retomar o ritmo antes da renovação: *"Que tal voltar ao seu ritmo? 6 semanas, começando com uma saída leve."* Como a companhia pesa, vale convidar para um grupo de corrida.
+**Tom da mensagem.** No seu ritmo, ao ar livre. Sem "voltar" nem "retomar": todos no gatilho treinaram nos últimos 30 dias, e a palavra insinua o que a empresa vê. Exemplo aprovado (push, `docs/roteiro_mensagem.md`): *"{primeiro_nome}, bora pra rua? No seu ritmo, ao ar livre: 6 semanas montadas para você. Escolha o primeiro treino."*
 
-**Ação de produto.** Grupos de corrida e desafios coletivos, que dão companhia e ritmo.
+**Ação de produto.** Grupos de corrida e desafios coletivos, que dão companhia e ritmo. É uma ideia para a empresa, e não para a mensagem: hoje o app só deixa marcar companhia (`docs/revisao_mensagens_ia.md`).
 
 **Limite.**
 - Com a correção, a persona perdeu os 548 parados e recebeu 280 pessoas que antes eram Intensos: treinam cerca de 3 vezes por semana e estavam na fronteira entre os dois grupos. No saldo, foi de 4.165 para 3.880 (D-070).
@@ -145,7 +145,7 @@ As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das perso
 
 **Gatilho.** De 14 a 30 dias sem treinar: **124 pessoas hoje** (63 mensais, 61 anuais). Quem passou dos 30 dias (69 pessoas) fica no "não acordar" da régua. O sinal medido em 31/03 e 31/05 foi "14 dias ou mais"; a faixa de 14 a 30 dias ainda não foi medida à parte.
 
-**Tom da mensagem.** Novidade no catálogo, com cuidado de bem-estar: *"Chegou programa novo em vídeo: 6 semanas para fazer na sala."*
+**Tom da mensagem.** Uma rotina guiada, na sala, com cuidado de bem-estar. Sem anunciar "programa novo", que pode não existir. Exemplo aprovado (push, `docs/roteiro_mensagem.md`): *"Daqui a 6 semanas, uma rotina sua. {primeiro_nome}, 6 semanas de treinos guiados na sua sala. Escolha o primeiro agora."*
 
 **Ação de produto.** Programas novos em vídeo com frequência. É a persona a **proteger**: a menor saída e a maior receita.
 
