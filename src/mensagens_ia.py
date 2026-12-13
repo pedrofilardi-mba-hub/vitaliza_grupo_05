@@ -51,20 +51,23 @@ CANAIS = {
               "limites": {"titulo": 50, "palavras": 120}},
 }
 
+# Números das personas da D-073 (saidas/personas.json, revisão do Mario no PR nº 11).
+# Os Parados (D-070/D-073) não recebem mensagem, e o gatilho de cada persona
+# vale só para quem treinou nos últimos 30 dias: por isso não há persona "parados" aqui.
 PERSONAS = {
     "novato": {
         "nome": "O novato que ainda está chegando",
-        "segmento": "Assinantes no 1º ou 2º mês de casa (mediana de 1,3 mês), 1,1 treino por semana, nenhum seguidor; 58% no plano mensal; 27% vieram por influenciador. Saem 19,0% em 60 dias, a maior taxa entre as personas. São 45,4% dos 1.500 de maior nota. O sinal que mais pesa é a queda forte do treino nas últimas 4 semanas.",
+        "segmento": "Assinantes no 1º ou 2º mês de casa (mediana de 1,3 mês), 1,1 treino por semana, nenhum seguidor; 57% no plano mensal; 27% vieram por influenciador. Saem 19,0% em 60 dias, a maior taxa entre as personas. São 45,4% dos 1.500 de maior nota. O sinal que mais pesa é a queda forte do treino nas últimas 4 semanas.",
         "tom": "Meta curta e começo fácil; ajudar a criar o hábito; nada de jargão de atleta. Soa certo: \"Que tal começar leve? Seu desafio tem uma meta curta por semana.\"",
     },
     "atleta": {
         "nome": "O atleta",
-        "segmento": "Treinam para provas: 3,9 treinos por semana ou treinos longos (84 minutos), quase tudo ao ar livre; 9 a 10 meses de casa. Saem 17,4% em 60 dias; o motivo mais comum é \"objetivo cumprido\" depois de uma prova. São 30,7% dos 1.500 de maior nota.",
+        "segmento": "Treinam para provas: 3,6 treinos por semana (mediana) ou treinos longos, quase tudo ao ar livre; cerca de 9 meses de casa. Saem 17,8% em 60 dias; o motivo mais comum é \"objetivo cumprido\" depois de uma prova. São 30,7% dos 1.500 de maior nota.",
         "tom": "A próxima meta; respeitar quem já treina sério; desafio de desempenho, sem exagero. Não diga \"prova feita\" nem suponha que a pessoa acabou de correr uma prova: só 4,9% fizeram prova no mês. Soa certo: \"Sua próxima meta já tem plano: 6 semanas montadas para você.\"",
     },
     "rua_leve": {
         "nome": "O corredor de rua no ritmo leve",
-        "segmento": "Correm ou caminham ao ar livre, 1,6 treino por semana, 45 minutos; cerca de 13 meses de casa; 35% no mensal. Saem 14,0% em 60 dias. São 14,8% dos 1.500 de maior nota.",
+        "segmento": "Correm ou caminham ao ar livre, 1,6 treino por semana, 46 minutos; cerca de 13 meses de casa; 35% no mensal. Saem 14,0% em 60 dias. São 14,8% dos 1.500 de maior nota.",
         "tom": "O próprio ritmo, sem pressão de desempenho; convite leve para sair de casa. A pessoa está ativa: não diga \"retomar\", \"voltar\" nem nada que suponha que parou. Soa certo: \"No seu ritmo, ao ar livre: 6 semanas montadas para você.\"",
     },
     "casa": {
