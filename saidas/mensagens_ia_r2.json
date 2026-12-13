@@ -1,0 +1,1499 @@
+{
+ "resultados": [
+  {
+   "modelo": "claude-opus-5-5",
+   "persona": "novato",
+   "canal": "push",
+   "variantes": [
+    {
+     "variante": {
+      "rotulo": "A",
+      "titulo": "{primeiro_nome}, que tal começar leve?",
+      "texto": "Seu desafio de 6 semanas tem uma meta curta por semana. Escolha o primeiro treino.",
+      "ideia": "Começo fácil: o primeiro passo é só escolher um treino, com uma meta curta e leve por semana."
+     },
+     "revisao": {
+      "rotulo": "A",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 4,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 5,
+      "aprovado": true,
+      "problemas": [
+       "O 'por que agora' está só implícito em \"Escolha o primeiro treino.\" Funciona como convite, mas não diz por que começar hoje.",
+       "\"{primeiro_nome}, que tal começar leve?\" quase repete o exemplo do briefing. Não é erro, só tem pouca marca própria."
+      ],
+      "sugestao": "Pode ir como está; se quiser reforçar o 'agora', troque o fim por \"Escolha hoje o primeiro treino.\" (cabe nos 90 caracteres)."
+     },
+     "checagens": {
+      "chars_titulo": 31,
+      "chars_texto": 82,
+      "palavras": 15,
+      "alertas": []
+     },
+     "reescrita": null
+    },
+    {
+     "variante": {
+      "rotulo": "B",
+      "titulo": "Daqui a 6 semanas, um hábito seu",
+      "texto": "Um treino de {tipo_treino_favorito} por vez, até virar rotina. Entre no desafio e comece.",
+      "ideia": "O ganho ao fim das 6 semanas é ter o treino como hábito na rotina, sem prometer resultado físico."
+     },
+     "revisao": {
+      "rotulo": "B",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 5,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 4,
+      "aprovado": true,
+      "problemas": [
+       "\"Daqui a 6 semanas, um hábito seu\" soa um pouco truncado sem verbo, mas é aceitável em título de push.",
+       "\"Entre no desafio e comece\" usa dois verbos, mas descreve uma ação só (tocar abre o desafio), então está dentro da regra."
+      ],
+      "sugestao": "Pode ir como está; se quiser mais naturalidade no título, use \"Em 6 semanas, um hábito que é seu\"."
+     },
+     "checagens": {
+      "chars_titulo": 32,
+      "chars_texto": 74,
+      "palavras": 14,
+      "alertas": []
+     },
+     "reescrita": null
+    }
+   ]
+  },
+  {
+   "modelo": "claude-opus-5-5",
+   "persona": "novato",
+   "canal": "whatsapp",
+   "variantes": [
+    {
+     "variante": {
+      "rotulo": "A",
+      "titulo": "",
+      "texto": "{primeiro_nome}, que tal começar leve? Seu desafio de 6 semanas já está montado para você, com uma meta curta de treinos por semana. O primeiro passo é simples: entre e escolha o primeiro treino, de {tipo_treino_favorito} ou um vídeo guiado em casa. {link_desafio} Para não receber mais, responda SAIR.",
+      "ideia": "Começo fácil: o desafio já está pronto, e o primeiro passo é só escolher um treino simples."
+     },
+     "revisao": {
+      "rotulo": "A",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 4,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 3,
+      "aprovado": false,
+      "problemas": [
+       "Falta paralelismo em \"escolha o primeiro treino, de {tipo_treino_favorito} ou um vídeo guiado em casa\": a vírgula solta o \"de\" e coloca lado a lado \"de {tipo_treino_favorito}\" e \"um vídeo guiado\", o que soa truncado (ex.: \"o primeiro treino, de corrida ou um vídeo guiado em casa\").",
+       "O \"por que agora\" é fraco: \"já está montado para você\" mostra que o desafio está pronto, mas não dá motivo para agir hoje. O ganho também fica implícito, só em \"começar leve\"."
+      ],
+      "sugestao": "Troque por \"escolha o primeiro treino: um de {tipo_treino_favorito} ou um vídeo guiado em casa\" e acrescente um gancho curto de tempo, como \"comece hoje\"."
+     },
+     "checagens": {
+      "chars_titulo": 0,
+      "chars_texto": 288,
+      "palavras": 49,
+      "alertas": []
+     },
+     "reescrita": {
+      "variante": {
+       "rotulo": "A",
+       "titulo": "",
+       "texto": "{primeiro_nome}, que tal começar leve? Seu desafio de 6 semanas está pronto, com uma meta curta de treinos por semana. Comece hoje: escolha o primeiro treino, um de {tipo_treino_favorito} ou um vídeo guiado em casa. Assim o hábito começa já nesta semana. {link_desafio} Para não receber mais, responda SAIR.",
+       "ideia": "Começo fácil: o desafio já está pronto e o primeiro passo é só escolher um treino. O gancho de tempo (comece hoje) dá o motivo para agir agora, e o ganho fica explícito: o hábito começa já nesta semana."
+      },
+      "revisao": {
+       "rotulo": "A",
+       "seguranca": 5,
+       "fidelidade": 5,
+       "prescritiva": 5,
+       "tom_persona": 5,
+       "formato": 5,
+       "portugues": 4,
+       "aprovado": true,
+       "problemas": [
+        "Leve estranheza na elipse \"escolha o primeiro treino, um de {tipo_treino_favorito}\": cumpre a regra do \"de\", mas \"um de corrida\" soa menos natural que \"um treino de corrida\".",
+        "Pequena redundância temporal entre \"Comece hoje\" e \"Assim o hábito começa já nesta semana\". Não compromete o envio."
+       ],
+       "sugestao": "Opcional: troque \"um de {tipo_treino_favorito}\" por \"um treino de {tipo_treino_favorito}\" se couber no limite de 330 caracteres; o texto já pode ir ao cliente como está."
+      },
+      "checagens": {
+       "chars_titulo": 0,
+       "chars_texto": 293,
+       "palavras": 49,
+       "alertas": []
+      }
+     }
+    },
+    {
+     "variante": {
+      "rotulo": "B",
+      "titulo": "",
+      "texto": "Daqui a 6 semanas, treinar pode já fazer parte da sua rotina, {primeiro_nome}. Seu desafio de 6 semanas está pronto, com uma meta de treinos por semana para criar o hábito no seu ritmo. Comece hoje escolhendo o primeiro treino: {link_desafio} Para não receber mais, responda SAIR.",
+      "ideia": "O ganho ao fim das 6 semanas: treinar virar hábito da rotina, sem prometer resultado físico."
+     },
+     "revisao": {
+      "rotulo": "B",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 5,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 4,
+      "aprovado": true,
+      "problemas": [
+       "A ordem em \"treinar pode já fazer parte da sua rotina\" é pouco natural; o usual é \"já pode fazer parte\".",
+       "\"6 semanas\" se repete em duas frases seguidas (\"Daqui a 6 semanas\" e \"Seu desafio de 6 semanas\")."
+      ],
+      "sugestao": "Use \"treinar já pode fazer parte da sua rotina\" e, se quiser, troque a segunda ocorrência por \"Seu desafio está pronto\"."
+     },
+     "checagens": {
+      "chars_titulo": 0,
+      "chars_texto": 281,
+      "palavras": 47,
+      "alertas": []
+     },
+     "reescrita": null
+    }
+   ]
+  },
+  {
+   "modelo": "claude-opus-5-5",
+   "persona": "novato",
+   "canal": "email",
+   "variantes": [
+    {
+     "variante": {
+      "rotulo": "A",
+      "titulo": "{primeiro_nome}, seu desafio começa com um treino",
+      "texto": "Que tal começar leve, {primeiro_nome}?\n\nMontamos um desafio de 6 semanas para você. Ele tem uma meta de treinos por semana, pensada para caber na sua rotina.\n\nO primeiro passo é simples: escolha seu primeiro treino. Pode ser um treino de {tipo_treino_favorito} ou um vídeo guiado para fazer em casa, sem equipamento e sem complicação.\n\nDepois é só registrar no app, pelo GPS do celular ou pelo relógio. Uma semana de cada vez.\n\nComeçar agora deixa a primeira semana mais leve.\n\n[Escolher meu primeiro treino]",
+      "ideia": "Começo fácil: mostrar que entrar no desafio é só escolher um primeiro treino, com meta semanal que cabe na rotina."
+     },
+     "revisao": {
+      "rotulo": "A",
+      "seguranca": 5,
+      "fidelidade": 3,
+      "prescritiva": 3,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 5,
+      "aprovado": false,
+      "problemas": [
+       "Recurso inventado: \"sem equipamento e sem complicação\". O briefing diz só \"Vídeos guiados para treinar em casa\" e não garante que os vídeos dispensem equipamento.",
+       "Promete algo que ainda não está definido: \"pensada para caber na sua rotina\". A meta ainda não foi definida, então não dá para garantir que ela cabe na rotina da pessoa.",
+       "O motivo para agir agora é fraco e pouco lógico: \"Começar agora deixa a primeira semana mais leve.\" Também não fica claro o que a pessoa ganha.",
+       "O e-mail lista vários caminhos (\"um treino de {tipo_treino_favorito} ou um vídeo guiado\", \"pelo GPS do celular ou pelo relógio\") e dispersa a ação única."
+      ],
+      "sugestao": "Corte \"sem equipamento e sem complicação\" e \"pensada para caber na sua rotina\", e troque a frase final por um motivo e um ganho claros, como \"Escolha hoje e sua primeira semana já começa com um treino que você gosta\"."
+     },
+     "checagens": {
+      "chars_titulo": 42,
+      "chars_texto": 486,
+      "palavras": 85,
+      "alertas": []
+     },
+     "reescrita": {
+      "variante": {
+       "rotulo": "A",
+       "titulo": "{primeiro_nome}, que tal começar leve?",
+       "texto": "Que tal começar leve, {primeiro_nome}?\n\nMontamos um desafio de 6 semanas para você. Ele tem uma meta de treinos por semana, e o começo é simples.\n\nO primeiro passo é um só: escolher seu primeiro treino. Pode ser um treino de {tipo_treino_favorito}, por exemplo.\n\nEscolha hoje e sua primeira semana já começa com um treino que você gosta. Depois é só seguir uma semana de cada vez.\n\n[Escolher meu primeiro treino]",
+       "ideia": "Começo fácil: entrar no desafio é só escolher um primeiro treino. Motivo para agir hoje: a primeira semana já começa com um treino de que a pessoa gosta."
+      },
+      "revisao": {
+       "rotulo": "A",
+       "seguranca": 5,
+       "fidelidade": 5,
+       "prescritiva": 5,
+       "tom_persona": 5,
+       "formato": 4,
+       "portugues": 3,
+       "aprovado": false,
+       "problemas": [
+        "Erro de regência em \"Escolha hoje e sua primeira semana já começa com um treino que você gosta\": o certo é \"de que você gosta\". O briefing pede português do Brasil correto, e o próprio campo \"ideia\" da variante usa a forma certa.",
+        "O assunto \"{primeiro_nome}, que tal começar leve?\" e a abertura \"Que tal começar leve, {primeiro_nome}?\" são a mesma frase. A primeira linha do e-mail desperdiça a pré-visualização repetindo o assunto."
+       ],
+       "sugestao": "Troque por \"um treino de que você gosta\" e reescreva a primeira linha do corpo para não repetir o assunto, por exemplo começando direto em \"Montamos um desafio de 6 semanas para você, {primeiro_nome}.\""
+      },
+      "checagens": {
+       "chars_titulo": 31,
+       "chars_texto": 390,
+       "palavras": 71,
+       "alertas": []
+      }
+     }
+    },
+    {
+     "variante": {
+      "rotulo": "B",
+      "titulo": "Daqui a 6 semanas, treinar vai ser rotina",
+      "texto": "Imagine você daqui a 6 semanas, {primeiro_nome}.\n\nTreinar já faz parte da semana. Você sabe que dias funcionam melhor e qual treino gosta de fazer.\n\nÉ isso que o desafio de 6 semanas montado para você ajuda a construir: uma meta de treinos por semana, com um plano personalizado e tudo registrado no app.\n\nNo fim, você vê no histórico cada treino que fez. E tem um hábito que é seu.\n\nTudo começa com uma escolha simples: o seu primeiro treino. Começando esta semana, a sexta semana chega antes do que você imagina.\n\n[Entrar no desafio]",
+      "ideia": "Ganho ao fim das 6 semanas: um hábito de treino criado e um histórico de treinos para ver, sem promessa de resultado físico."
+     },
+     "revisao": {
+      "rotulo": "B",
+      "seguranca": 5,
+      "fidelidade": 4,
+      "prescritiva": 4,
+      "tom_persona": 4,
+      "formato": 5,
+      "portugues": 4,
+      "aprovado": false,
+      "problemas": [
+       "Liga recursos que o briefing apresenta separados: \"uma meta de treinos por semana, com um plano personalizado\". Isso dá a entender que o desafio já inclui o plano personalizado, o que o briefing não afirma.",
+       "Cita um recurso que não está na lista: \"você vê no histórico cada treino que fez\". O briefing fala em registro de treino, mas não menciona uma tela de histórico.",
+       "O assunto afirma o resultado como certo: \"Daqui a 6 semanas, treinar vai ser rotina\". Não é resultado físico, mas soa como garantia, o que contraria o espírito de não prometer resultado.",
+       "A frase final tem lógica estranha e é clichê: \"a sexta semana chega antes do que você imagina\".",
+       "O botão \"[Entrar no desafio]\" não acompanha a frase anterior, que pede para escolher \"o seu primeiro treino\"."
+      ],
+      "sugestao": "Tire \"com um plano personalizado\", troque \"no histórico\" por \"registrado no app\", suavize o assunto para algo como \"Em 6 semanas, treinar pode virar rotina\" e feche com \"Escolha seu primeiro treino esta semana\", alinhado ao botão."
+     },
+     "checagens": {
+      "chars_titulo": 41,
+      "chars_texto": 528,
+      "palavras": 96,
+      "alertas": []
+     },
+     "reescrita": {
+      "variante": {
+       "rotulo": "B",
+       "titulo": "Em 6 semanas, treinar pode virar rotina",
+       "texto": "Seis semanas. É o tempo do desafio que montamos para você, {primeiro_nome}.\n\nA ideia é simples: uma meta de treinos por semana, com cada treino registrado no app.\n\nNo fim, você pode ter algo que é seu: um jeito de treinar que já faz parte da semana. E vai saber quais dias funcionam melhor e de que treino você mais gosta.\n\nTudo começa com uma escolha. Escolha seu primeiro treino esta semana.\n\n[Escolher meu primeiro treino]",
+       "ideia": "Ganho ao fim das 6 semanas: a chance de ter um hábito de treino e de conhecer a própria rotina, sem garantir resultado. Fechamento e botão alinhados na mesma ação."
+      },
+      "revisao": {
+       "rotulo": "B",
+       "seguranca": 5,
+       "fidelidade": 5,
+       "prescritiva": 4,
+       "tom_persona": 5,
+       "formato": 5,
+       "portugues": 5,
+       "aprovado": true,
+       "problemas": [
+        "O \"por que agora\" é fraco: \"Escolha seu primeiro treino esta semana.\" marca o prazo, mas não diz o que a pessoa ganha ao começar já. Não impede o envio."
+       ],
+       "sugestao": "Opcionalmente, ligue o prazo a um motivo, como \"Escolha seu primeiro treino esta semana e sua semana 1 já começa contando.\""
+      },
+      "checagens": {
+       "chars_titulo": 39,
+       "chars_texto": 418,
+       "palavras": 76,
+       "alertas": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "modelo": "claude-opus-5-5",
+   "persona": "atleta",
+   "canal": "push",
+   "variantes": [
+    {
+     "variante": {
+      "rotulo": "A",
+      "titulo": "Sua próxima meta já tem plano",
+      "texto": "{primeiro_nome}, comece simples: entre no desafio de 6 semanas e escolha o 1º treino.",
+      "ideia": "Começo fácil: o plano já está montado e o primeiro passo é só escolher o primeiro treino."
+     },
+     "revisao": {
+      "rotulo": "A",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 4,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 5,
+      "aprovado": true,
+      "problemas": [
+       "Ressalva leve, que não impede o envio: o 'por que agora' fica só implícito no título 'Sua próxima meta já tem plano'.",
+       "Ressalva leve, que não impede o envio: o texto nomeia a ação, mas não diz o ganho; 'comece simples' depende do título para fazer sentido."
+      ],
+      "sugestao": "Pode ir como está; se quiser reforçar o 'agora', troque 'comece simples' por 'o plano está pronto, comece simples' sem passar de 90 caracteres."
+     },
+     "checagens": {
+      "chars_titulo": 29,
+      "chars_texto": 78,
+      "palavras": 14,
+      "alertas": []
+     },
+     "reescrita": null
+    },
+    {
+     "variante": {
+      "rotulo": "B",
+      "titulo": "Seis semanas. Uma meta por semana.",
+      "texto": "No fim, você terá 6 semanas de treinos registrados no app. Entre e escolha o primeiro.",
+      "ideia": "O ganho ao fim das 6 semanas: um ciclo completo de treinos registrado, sem prometer resultado físico."
+     },
+     "revisao": {
+      "rotulo": "B",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 3,
+      "tom_persona": 3,
+      "formato": 5,
+      "portugues": 4,
+      "aprovado": false,
+      "problemas": [
+       "O texto não nomeia o desafio em nenhum momento: 'Entre e escolha o primeiro.' não diz entrar em quê nem o primeiro quê, e a ação fica vaga.",
+       "O ganho prometido é fraco para quem já treina sério e registra tudo: 'você terá 6 semanas de treinos registrados no app' não conversa com 'a próxima meta' da persona.",
+       "'No fim, você terá' afirma como certo um resultado que depende da pessoa treinar e soa como garantia.",
+       "A grafia está inconsistente entre 'Seis semanas' no título e '6 semanas' no texto."
+      ],
+      "sugestao": "Diga o ganho em termos da próxima meta e nomeie a ação, por exemplo: 'Ao fim do desafio de 6 semanas, sua próxima meta terá um ciclo completo. Entre e escolha o 1º treino.'"
+     },
+     "checagens": {
+      "chars_titulo": 34,
+      "chars_texto": 86,
+      "palavras": 16,
+      "alertas": []
+     },
+     "reescrita": {
+      "variante": {
+       "rotulo": "B",
+       "titulo": "6 semanas até sua próxima meta",
+       "texto": "Entre no desafio de 6 semanas e escolha o 1º treino: um ciclo rumo à sua próxima meta.",
+       "ideia": "O ganho ao fim das 6 semanas é um ciclo de treino pensado para a próxima meta, sem prometer resultado. O texto nomeia o desafio e o primeiro treino, usa '6' de forma consistente e não garante o que depende da pessoa."
+      },
+      "revisao": {
+       "rotulo": "B",
+       "seguranca": 5,
+       "fidelidade": 5,
+       "prescritiva": 3,
+       "tom_persona": 4,
+       "formato": 5,
+       "portugues": 4,
+       "aprovado": false,
+       "problemas": [
+        "O ganho do ângulo B é vago: \"um ciclo rumo à sua próxima meta\" não diz o que a pessoa tem ao fim das 6 semanas.",
+        "Falta o \"por que agora\": nada em \"Entre no desafio de 6 semanas e escolha o 1º treino\" explica por que começar hoje.",
+        "O título \"6 semanas até sua próxima meta\" sugere que a meta será alcançada em 6 semanas. Fica perto de prometer resultado.",
+        "Há repetição entre título e texto: \"6 semanas\" e \"próxima meta\" aparecem nos dois, e o texto gasta caracteres sem acrescentar ganho.",
+        "\"um ciclo rumo à sua próxima meta\" soa formal e pouco natural para push; destoa das frases curtas e diretas da marca.",
+        "A variante A não foi enviada, então não dá para conferir se ângulo e abertura são diferentes. O teste só pode seguir com as duas revisadas juntas."
+       ],
+       "sugestao": "Troque o título por algo sem prazo de chegada, como \"Sua próxima meta já tem plano\", e feche o texto com um ganho concreto e sem resultado físico, por exemplo \"6 semanas montadas para você, com uma meta de treinos por semana: escolha o 1º treino\"."
+      },
+      "checagens": {
+       "chars_titulo": 30,
+       "chars_texto": 86,
+       "palavras": 18,
+       "alertas": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "modelo": "claude-opus-5-5",
+   "persona": "atleta",
+   "canal": "whatsapp",
+   "variantes": [
+    {
+     "variante": {
+      "rotulo": "A",
+      "titulo": "",
+      "texto": "{primeiro_nome}, sua próxima meta já tem plano: um desafio de 6 semanas montado para você, com uma meta de treinos por semana. O primeiro passo é simples: entre e escolha seu primeiro treino de {tipo_treino_favorito}. Registre com o GPS ou pelo relógio. {link_desafio} Para não receber mais, responda SAIR.",
+      "ideia": "Começo fácil: a meta já está montada, e basta escolher o primeiro treino para começar."
+     },
+     "revisao": {
+      "rotulo": "A",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 3,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 4,
+      "aprovado": false,
+      "problemas": [
+       "\"Registre com o GPS ou pelo relógio.\" acrescenta um terceiro comando depois de \"entre e escolha\". Isso divide a ação única e contradiz o ângulo de começo fácil (\"O primeiro passo é simples\").",
+       "Falta o motivo para agir agora: nada no texto diz por que começar já (ex.: \"esta semana\").",
+       "Repetição de \"meta\" em \"sua próxima meta já tem plano\" e \"com uma meta de treinos por semana\"."
+      ],
+      "sugestao": "Corte \"Registre com o GPS ou pelo relógio.\" e use o espaço para um motivo de agir agora sem urgência falsa, por exemplo \"Está pronto: comece esta semana escolhendo seu primeiro treino de {tipo_treino_favorito}\", trocando o segundo \"meta\" por \"um número de treinos por semana\"."
+     },
+     "checagens": {
+      "chars_titulo": 0,
+      "chars_texto": 292,
+      "palavras": 49,
+      "alertas": []
+     },
+     "reescrita": {
+      "variante": {
+       "rotulo": "A",
+       "titulo": "",
+       "texto": "{primeiro_nome}, sua próxima meta já tem plano: um desafio de 6 semanas montado para você, com um número de treinos por semana. Já está pronto, então o primeiro passo é simples: comece esta semana escolhendo seu primeiro treino de {tipo_treino_favorito}. {link_desafio} Para não receber mais, responda SAIR.",
+       "ideia": "Começo fácil: o desafio já está montado e pronto, então dá para começar esta semana com uma ação só, escolhendo o primeiro treino."
+      },
+      "revisao": {
+       "rotulo": "A",
+       "seguranca": 5,
+       "fidelidade": 4,
+       "prescritiva": 4,
+       "tom_persona": 4,
+       "formato": 5,
+       "portugues": 4,
+       "aprovado": false,
+       "problemas": [
+        "\"com um número de treinos por semana\": o briefing manda dizer só \"uma meta de treinos por semana\". \"Um número\" sugere uma cifra já definida, e ela ainda não existe.",
+        "\"Já está pronto\": afirma que o desafio está fechado, mas a meta exata ainda não foi definida. Além disso, repete \"já tem plano\" e \"montado para você\".",
+        "O ganho fica implícito em \"sua próxima meta já tem plano\". A mensagem não diz com clareza o que a pessoa ganha ao começar.",
+        "\"com um número de treinos por semana\" soa truncado e pouco natural.",
+        "Só a variante A foi enviada. Sem a variante B (ângulo: o que a pessoa ganha ao fim das 6 semanas), o teste não pode ser montado."
+       ],
+       "sugestao": "Troque \"com um número de treinos por semana. Já está pronto, então o primeiro passo é simples\" por \"com uma meta de treinos por semana. O primeiro passo é simples, e você já treina com direção\", e envie também a variante B, com outra abertura."
+      },
+      "checagens": {
+       "chars_titulo": 0,
+       "chars_texto": 293,
+       "palavras": 47,
+       "alertas": []
+      }
+     }
+    },
+    {
+     "variante": {
+      "rotulo": "B",
+      "titulo": "",
+      "texto": "6 semanas, uma meta de treinos por semana e um plano feito para você, {primeiro_nome}. No fim, você terá um ciclo completo de treinos registrado no app, com GPS ou relógio. Comece esta semana: entre no desafio e escolha o primeiro treino. {link_desafio} Para não receber mais, responda SAIR.",
+      "ideia": "Ganho ao fim das 6 semanas: um ciclo completo de treinos registrado, sem promessa de resultado físico."
+     },
+     "revisao": {
+      "rotulo": "B",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 5,
+      "tom_persona": 4,
+      "formato": 5,
+      "portugues": 5,
+      "aprovado": true,
+      "problemas": [
+       "Ponto menor, sem impedir o envio: \"No fim, você terá um ciclo completo de treinos registrado\" é um ganho modesto e não retoma o gancho de \"próxima meta\" da persona."
+      ],
+      "sugestao": "Pode ir como está. Se quiser reforçar a persona, troque \"No fim, você terá\" por \"Sua próxima meta fecha com um ciclo completo de treinos registrado no app\"."
+     },
+     "checagens": {
+      "chars_titulo": 0,
+      "chars_texto": 292,
+      "palavras": 49,
+      "alertas": []
+     },
+     "reescrita": null
+    }
+   ]
+  },
+  {
+   "modelo": "claude-opus-5-5",
+   "persona": "atleta",
+   "canal": "email",
+   "variantes": [
+    {
+     "variante": {
+      "rotulo": "A",
+      "titulo": "{primeiro_nome}, sua próxima meta já tem plano",
+      "texto": "Oi, {primeiro_nome}.\n\nSua próxima meta já tem plano: 6 semanas montadas para você, com uma meta de treinos por semana.\n\nO primeiro passo é simples: entre no desafio e escolha seu primeiro treino. Pode ser um treino de {tipo_treino_favorito}, do jeito que você já treina.\n\nRegistre no app com o GPS do celular ou deixe sincronizar do seu relógio, pelo Garmin ou pelo Apple Health. Nada muda na sua rotina; ela só ganha um rumo claro para as próximas semanas.\n\nComeça hoje e, na primeira semana, você já vê a meta andando.\n\n[Escolher meu primeiro treino]",
+      "ideia": "Começo fácil: entrar no desafio é só escolher o primeiro treino, sem mudar a rotina de quem já treina sério."
+     },
+     "revisao": {
+      "rotulo": "A",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 4,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 3,
+      "aprovado": false,
+      "problemas": [
+       "\"Começa hoje e, na primeira semana, você já vê a meta andando.\": o imperativo de 'tu' destoa de 'entre', 'escolha' e 'Registre', e a frase também pode ser lida como 'o desafio começa hoje'. É ambígua e inconsistente com o tratamento por 'você'.",
+       "\"Registre no app com o GPS do celular ou deixe sincronizar do seu relógio, pelo Garmin ou pelo Apple Health.\": cria uma segunda instrução que compete com a ação única de entrar e escolher o primeiro treino. Além disso, Apple Health não é relógio.",
+       "\"Nada muda na sua rotina\": a afirmação é absoluta e frágil, porque o desafio traz uma meta semanal que pode, sim, mudar a rotina."
+      ],
+      "sugestao": "Troque por \"Comece hoje e, na primeira semana, você já vê a meta andando.\" e reescreva o parágrafo do registro como informação (\"Seus treinos contam, seja pelo GPS do celular, seja pelo relógio sincronizado.\"), sem nova instrução e sem \"Nada muda na sua rotina\"."
+     },
+     "checagens": {
+      "chars_titulo": 39,
+      "chars_texto": 530,
+      "palavras": 96,
+      "alertas": []
+     },
+     "reescrita": {
+      "variante": {
+       "rotulo": "A",
+       "titulo": "{primeiro_nome}, sua próxima meta já tem plano",
+       "texto": "Oi, {primeiro_nome}.\n\nSua próxima meta já tem plano: 6 semanas montadas para você, com uma meta de treinos por semana.\n\nO primeiro passo é simples: entre no desafio e escolha seu primeiro treino. Pode ser um treino de {tipo_treino_favorito}, do jeito que você já treina.\n\nSeus treinos contam, seja pelo GPS do celular, seja pelo relógio sincronizado. Sua rotina continua sua; ela só ganha um rumo claro para as próximas semanas.\n\nComece hoje e, na primeira semana, você já vê a meta andando.\n\n[Escolher meu primeiro treino]",
+       "ideia": "Começo fácil: entrar no desafio é só escolher o primeiro treino, no tipo de treino que a pessoa já faz, com os treinos contando de forma automática."
+      },
+      "revisao": {
+       "rotulo": "A",
+       "seguranca": 5,
+       "fidelidade": 5,
+       "prescritiva": 5,
+       "tom_persona": 4,
+       "formato": 5,
+       "portugues": 4,
+       "aprovado": true,
+       "problemas": [
+        "O assunto \"{primeiro_nome}, sua próxima meta já tem plano\" é repetido quase igual na abertura: \"Sua próxima meta já tem plano\". A abertura não acrescenta nada ao assunto.",
+        "\"você já vê a meta andando\" usa \"meta\" para a meta semanal logo depois de usar a palavra para a próxima meta pessoal. Fica ambíguo, ainda que não prometa resultado físico."
+       ],
+       "sugestao": "Troque a primeira frase do corpo para não repetir o assunto (ex.: \"Montamos 6 semanas para você, com uma meta de treinos por semana.\") e deixe o fechamento explícito: \"você já vê a primeira meta semanal andando\"."
+      },
+      "checagens": {
+       "chars_titulo": 39,
+       "chars_texto": 501,
+       "palavras": 87,
+       "alertas": []
+      }
+     }
+    },
+    {
+     "variante": {
+      "rotulo": "B",
+      "titulo": "6 semanas, uma meta por semana. Bora?",
+      "texto": "{primeiro_nome}, que tal fechar as próximas 6 semanas com cada meta cumprida?\n\nMontamos um desafio para você: uma meta de treinos por semana, dentro do app, ajustada ao seu plano.\n\nNo fim, você terá 6 semanas de treinos registrados, semana a semana, para ver com clareza a consistência que construiu. E chega à próxima meta sabendo exatamente de onde parte.\n\nSeus treinos de {tipo_treino_favorito} contam, seja registrados com GPS ou sincronizados do relógio.\n\nEntre agora e escolha o primeiro treino para a semana 1 já começar a contar.\n\n[Começar o desafio]",
+      "ideia": "Ganho ao fim: 6 semanas de consistência registrada e um ponto de partida claro para a próxima meta, sem prometer resultado físico."
+     },
+     "revisao": {
+      "rotulo": "B",
+      "seguranca": 5,
+      "fidelidade": 4,
+      "prescritiva": 5,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 4,
+      "aprovado": false,
+      "problemas": [
+       "\"uma meta de treinos por semana, dentro do app, ajustada ao seu plano\": afirma uma integração entre o desafio e o plano personalizado que o briefing não descreve, sobre uma meta que ainda nem está definida. É recurso inventado.",
+       "\"para ver com clareza a consistência que construiu\": sugere uma tela de acompanhamento de consistência que não consta da lista de recursos.",
+       "\"seja registrados com GPS ou sincronizados do relógio\": falta concordância com 'treinos'. O certo é \"sejam registrados com GPS, sejam sincronizados do relógio\"."
+      ],
+      "sugestao": "Corte \"ajustada ao seu plano\", troque o ganho por \"No fim, você terá 6 semanas de treinos registrados, semana a semana, e chega à próxima meta sabendo de onde parte.\" e corrija para \"sejam registrados com GPS, sejam sincronizados do relógio\"."
+     },
+     "checagens": {
+      "chars_titulo": 37,
+      "chars_texto": 536,
+      "palavras": 91,
+      "alertas": []
+     },
+     "reescrita": {
+      "variante": {
+       "rotulo": "B",
+       "titulo": "6 semanas, uma meta por semana. Bora?",
+       "texto": "{primeiro_nome}, que tal fechar as próximas 6 semanas com cada meta cumprida?\n\nMontamos um desafio para você: uma meta de treinos por semana, dentro do app.\n\nNo fim, você terá 6 semanas de treinos registrados, semana a semana, e chega à próxima meta sabendo de onde parte.\n\nSeus treinos de {tipo_treino_favorito} contam, sejam registrados com GPS, sejam sincronizados do relógio.\n\nEntre agora e escolha o primeiro treino para a semana 1 já começar a contar.\n\n[Começar o desafio]",
+       "ideia": "Ganho ao fim: 6 semanas de treinos registrados e um ponto de partida claro para a próxima meta, sem prometer resultado físico nem citar recursos inexistentes."
+      },
+      "revisao": {
+       "rotulo": "B",
+       "seguranca": 5,
+       "fidelidade": 5,
+       "prescritiva": 4,
+       "tom_persona": 4,
+       "formato": 5,
+       "portugues": 4,
+       "aprovado": true,
+       "problemas": [
+        "\"No fim, você terá 6 semanas de treinos registrados, semana a semana, e chega à próxima meta\" mistura futuro (\"terá\") com presente (\"chega\") na mesma frase.",
+        "O ganho \"sabendo de onde parte\" é vago para quem treina sério. Diz pouco sobre o que a pessoa leva ao fim das 6 semanas."
+       ],
+       "sugestao": "Una os tempos verbais e concretize o ganho com o que o app de fato oferece, por exemplo: \"No fim, você terá 6 semanas de treinos registrados e chegará à próxima meta com um histórico claro de onde partir.\""
+      },
+      "checagens": {
+       "chars_titulo": 37,
+       "chars_texto": 456,
+       "palavras": 78,
+       "alertas": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "modelo": "claude-opus-5-5",
+   "persona": "rua_leve",
+   "canal": "push",
+   "variantes": [
+    {
+     "variante": {
+      "rotulo": "A",
+      "titulo": "{primeiro_nome}, bora pra rua?",
+      "texto": "Seu desafio de 6 semanas está pronto. Toque e escolha o primeiro treino. Leva um minuto.",
+      "ideia": "Começo fácil: o desafio já está montado e o primeiro passo é só escolher o treino."
+     },
+     "revisao": {
+      "rotulo": "A",
+      "seguranca": 5,
+      "fidelidade": 3,
+      "prescritiva": 4,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 5,
+      "aprovado": false,
+      "problemas": [
+       "\"Leva um minuto.\" afirma uma duração que o briefing não dá. Também é um número em minutos ligado ao desafio, o que a regra conta como recurso inventado.",
+       "\"Seu desafio de 6 semanas está pronto.\" diz o porquê de agora, mas não diz o que a pessoa ganha ao escolher o primeiro treino."
+      ],
+      "sugestao": "Troque \"Leva um minuto.\" por algo sem número, como \"Toque e escolha o primeiro treino, no seu ritmo.\"."
+     },
+     "checagens": {
+      "chars_titulo": 23,
+      "chars_texto": 88,
+      "palavras": 16,
+      "alertas": []
+     },
+     "reescrita": {
+      "variante": {
+       "rotulo": "A",
+       "titulo": "{primeiro_nome}, bora pra rua?",
+       "texto": "No seu ritmo, ao ar livre: 6 semanas montadas para você. Escolha o primeiro treino.",
+       "ideia": "Começo fácil: o desafio já está montado (por que agora), e o primeiro passo é só escolher o treino. O ganho é correr ou caminhar no próprio ritmo, ao ar livre. Não cita duração nem números de tempo."
+      },
+      "revisao": {
+       "rotulo": "A",
+       "seguranca": 5,
+       "fidelidade": 5,
+       "prescritiva": 4,
+       "tom_persona": 5,
+       "formato": 5,
+       "portugues": 5,
+       "aprovado": true,
+       "problemas": [
+        "O ângulo 'começo fácil' está implícito, não dito: \"Escolha o primeiro treino.\" não mostra que o primeiro passo é simples.",
+        "O texto copia literalmente o exemplo do briefing (\"No seu ritmo, ao ar livre: 6 semanas montadas para você.\"). Funciona, mas tem pouca marca própria."
+       ],
+       "sugestao": "Pode ir como está. Se quiser reforçar o ângulo, troque o fecho por \"É só escolher o primeiro treino.\""
+      },
+      "checagens": {
+       "chars_titulo": 23,
+       "chars_texto": 83,
+       "palavras": 15,
+       "alertas": []
+      }
+     }
+    },
+    {
+     "variante": {
+      "rotulo": "B",
+      "titulo": "6 semanas no seu ritmo, ao ar livre",
+      "texto": "Uma meta por semana e, no fim, 6 semanas de treino de {tipo_treino_favorito} registradas.",
+      "ideia": "Ganho ao fim: chegar à sexta semana com uma sequência de treinos registrada no próprio ritmo, sem prometer resultado físico."
+     },
+     "revisao": {
+      "rotulo": "B",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 2,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 4,
+      "aprovado": false,
+      "problemas": [
+       "Falta a ação: o texto \"Uma meta por semana e, no fim, 6 semanas de treino de {tipo_treino_favorito} registradas.\" não pede para entrar no desafio nem para escolher o primeiro treino.",
+       "Também não há um porquê de agora. O título \"6 semanas no seu ritmo, ao ar livre\" não diz que o desafio já está montado para a pessoa.",
+       "\"Uma meta por semana e, no fim, ...\" é uma frase sem verbo e fica telegráfica. A descrição permitida é \"uma meta de treinos por semana\"."
+      ],
+      "sugestao": "Reescreva o texto com ação e ganho, por exemplo: \"Escolha o primeiro treino: uma meta de treinos por semana e, no fim, 6 semanas de treino de {tipo_treino_favorito} registradas.\" (confira o limite de 90 caracteres)."
+     },
+     "checagens": {
+      "chars_titulo": 35,
+      "chars_texto": 74,
+      "palavras": 14,
+      "alertas": []
+     },
+     "reescrita": {
+      "variante": {
+       "rotulo": "B",
+       "titulo": "Seu desafio de 6 semanas está montado",
+       "texto": "Escolha o primeiro treino e feche 6 semanas de treino de {tipo_treino_favorito} no app.",
+       "ideia": "Ganho ao fim: chegar à sexta semana com seis semanas de treino registradas no app, sem prometer resultado físico. O título diz que o desafio já está montado (por que agora), e o texto abre com a ação de escolher o primeiro treino."
+      },
+      "revisao": {
+       "rotulo": "B",
+       "seguranca": 5,
+       "fidelidade": 5,
+       "prescritiva": 3,
+       "tom_persona": 3,
+       "formato": 5,
+       "portugues": 3,
+       "aprovado": false,
+       "problemas": [
+        "O ganho ao fim das 6 semanas é vazio: \"feche 6 semanas de treino\" só repete a duração do desafio e não diz o que a pessoa leva.",
+        "O verbo \"feche\" soa como meta de desempenho a cumprir, o que contraria o tom \"no próprio ritmo, sem pressão\".",
+        "Duas ações encadeadas (\"Escolha o primeiro treino e feche 6 semanas\") diluem a ação única.",
+        "Repetição pesada: \"6 semanas\" aparece no título e no texto, e \"treino\" aparece três vezes em \"primeiro treino e feche 6 semanas de treino de {tipo_treino_favorito}\"."
+       ],
+       "sugestao": "Mantenha o título e troque o texto por um ganho concreto e sem pressão, com uma ação só, como \"Escolha o primeiro treino: em 6 semanas, sua rotina de {tipo_treino_favorito} registrada no app.\""
+      },
+      "checagens": {
+       "chars_titulo": 37,
+       "chars_texto": 72,
+       "palavras": 14,
+       "alertas": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "modelo": "claude-opus-5-5",
+   "persona": "rua_leve",
+   "canal": "whatsapp",
+   "variantes": [
+    {
+     "variante": {
+      "rotulo": "A",
+      "titulo": "",
+      "texto": "{primeiro_nome}, no seu ritmo, ao ar livre: um desafio de 6 semanas já está montado para você, com uma meta de treinos por semana. O primeiro passo é simples: entre e escolha seu primeiro treino de {tipo_treino_favorito}. O GPS do celular registra tudo. 🏃 {link_desafio} Para não receber mais, responda SAIR.",
+      "ideia": "Começo fácil: o desafio já está pronto e basta escolher o primeiro treino para começar."
+     },
+     "revisao": {
+      "rotulo": "A",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 4,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 5,
+      "aprovado": true,
+      "problemas": [
+       "Falta um 'por que agora' explícito: 'já está montado para você' sugere prontidão, mas não diz por que começar hoje (ajuste opcional, não impede o envio)."
+      ],
+      "sugestao": "Opcional: troque 'O primeiro passo é simples:' por 'O primeiro passo é simples e leva um minuto:' para reforçar o motivo de agir agora, sem urgência falsa."
+     },
+     "checagens": {
+      "chars_titulo": 0,
+      "chars_texto": 294,
+      "palavras": 51,
+      "alertas": []
+     },
+     "reescrita": null
+    },
+    {
+     "variante": {
+      "rotulo": "B",
+      "titulo": "",
+      "texto": "Daqui a 6 semanas, você vai abrir o app e ver cada corrida e caminhada registrada, no seu ritmo. É o desafio montado para você: uma meta de treinos por semana, ao ar livre. Comece agora, {primeiro_nome}, escolhendo o primeiro treino: {link_desafio} Para não receber mais, responda SAIR.",
+      "ideia": "Ganho ao fim das 6 semanas: um histórico completo de treinos no próprio ritmo, sem prometer resultado físico."
+     },
+     "revisao": {
+      "rotulo": "B",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 4,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 5,
+      "aprovado": true,
+      "problemas": [
+       "O ganho em 'ver cada corrida e caminhada registrada' é um pouco fraco como recompensa; poderia ficar mais palpável sem prometer resultado (ajuste opcional, não impede o envio)."
+      ],
+      "sugestao": "Opcional: troque 'ver cada corrida e caminhada registrada' por 'ver 6 semanas de corridas e caminhadas registradas' para tornar o ganho mais concreto, sem número de treinos e sem promessa física."
+     },
+     "checagens": {
+      "chars_titulo": 0,
+      "chars_texto": 287,
+      "palavras": 48,
+      "alertas": []
+     },
+     "reescrita": null
+    }
+   ]
+  },
+  {
+   "modelo": "claude-opus-5-5",
+   "persona": "rua_leve",
+   "canal": "email",
+   "variantes": [
+    {
+     "variante": {
+      "rotulo": "A",
+      "titulo": "{primeiro_nome}, seu desafio de 6 semanas está pronto",
+      "texto": "Oi, {primeiro_nome}!\n\nMontamos um desafio de 6 semanas para você. No seu ritmo, ao ar livre.\n\nO primeiro passo é simples: entre no desafio e escolha o seu primeiro treino. É uma meta de treinos por semana, sem pressa e sem pressão.\n\nNa hora de sair, é só registrar com o GPS do celular ou deixar o relógio sincronizar (Garmin ou Apple Health). O app cuida do resto.\n\nUm toque para começar. O resto vem no seu passo.\n\n[Escolher meu primeiro treino]",
+      "ideia": "Começo fácil: mostrar que entrar no desafio e escolher o primeiro treino é um passo simples, leve e no ritmo da pessoa."
+     },
+     "revisao": {
+      "rotulo": "A",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 4,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 4,
+      "aprovado": true,
+      "problemas": [
+       "O ganho fica vago: \"O app cuida do resto.\" não diz o que a pessoa ganha com o desafio, e o \"por que agora\" depende só de \"está pronto\" no assunto.",
+       "A palavra \"resto\" se repete em frases seguidas: \"O app cuida do resto.\" / \"O resto vem no seu passo.\"",
+       "\"no seu passo\" soa menos natural que \"no seu ritmo\", que já aparece no texto."
+      ],
+      "sugestao": "Troque o fechamento por \"Um toque para começar, e as 6 semanas seguem no seu ritmo.\" para tirar a repetição de \"resto\" e deixar o ganho explícito."
+     },
+     "checagens": {
+      "chars_titulo": 46,
+      "chars_texto": 440,
+      "palavras": 82,
+      "alertas": []
+     },
+     "reescrita": null
+    },
+    {
+     "variante": {
+      "rotulo": "B",
+      "titulo": "6 semanas ao ar livre, montadas para você",
+      "texto": "Imagine daqui a 6 semanas: cada saída de treino de {tipo_treino_favorito} registrada no app, semana após semana, no seu ritmo.\n\nÉ isso que o novo desafio de 6 semanas montado para você oferece: uma meta de treinos por semana e o caminho todo visível, do primeiro ao último treino.\n\nVocês já somam {semanas_de_casa} semanas juntos na Vitaliza. Agora é ganhar uma rotina com começo, meio e fim, sem pressão de desempenho.\n\nEntre no desafio e escolha o seu primeiro treino.\n\n[Começar o desafio]",
+      "ideia": "Ganho ao fim: ao terminar as 6 semanas, a pessoa tem uma rotina completa e registrada ao ar livre, sem promessa de resultado físico."
+     },
+     "revisao": {
+      "rotulo": "B",
+      "seguranca": 5,
+      "fidelidade": 3,
+      "prescritiva": 4,
+      "tom_persona": 3,
+      "formato": 5,
+      "portugues": 2,
+      "aprovado": false,
+      "problemas": [
+       "Concordância e pessoa errada: \"Vocês já somam {semanas_de_casa} semanas juntos na Vitaliza.\" O e-mail fala com uma pessoa só, e a marca usa \"você\". \"Vocês... juntos\" fica sem sujeito claro e soa estranho.",
+       "Recurso não previsto no briefing: \"o caminho todo visível, do primeiro ao último treino\" sugere uma tela de progresso do desafio que não está descrita no que a Vitaliza tem.",
+       "\"cada saída de treino de {tipo_treino_favorito}\" fica pesado. \"saída de treino de\" empilha preposições."
+      ],
+      "sugestao": "Reescreva como \"Já são {semanas_de_casa} semanas com a Vitaliza.\", troque \"o caminho todo visível\" por \"uma meta de treinos por semana, no seu ritmo\" e simplifique para \"cada treino de {tipo_treino_favorito} registrado no app\"."
+     },
+     "checagens": {
+      "chars_titulo": 41,
+      "chars_texto": 460,
+      "palavras": 83,
+      "alertas": []
+     },
+     "reescrita": {
+      "variante": {
+       "rotulo": "B",
+       "titulo": "6 semanas ao ar livre, montadas para você",
+       "texto": "{primeiro_nome}, imagine daqui a 6 semanas: cada treino de {tipo_treino_favorito} registrado no app, semana após semana.\n\nÉ isso que o novo desafio de 6 semanas montado para você traz: uma meta de treinos por semana, no seu ritmo, com GPS do celular ou sincronizado do seu relógio.\n\nAo fim, você ganha uma rotina com começo, meio e fim, ao ar livre e sem pressão de desempenho.\n\nO primeiro passo é escolher o seu primeiro treino.\n\n[Começar o desafio]",
+       "ideia": "Ganho ao fim: ao terminar as 6 semanas, a pessoa tem uma rotina completa e registrada ao ar livre, no próprio ritmo, sem promessa de resultado físico. Abre com projeção futura e usa no máximo dois campos."
+      },
+      "revisao": {
+       "rotulo": "B",
+       "seguranca": 5,
+       "fidelidade": 5,
+       "prescritiva": 3,
+       "tom_persona": 4,
+       "formato": 5,
+       "portugues": 4,
+       "aprovado": false,
+       "problemas": [
+        "Falta o 'por que agora'. O texto diz a ação e o ganho, mas não dá nenhum motivo para começar hoje. O briefing exige esse elemento.",
+        "O ângulo B se mistura com o ângulo A. O trecho 'O primeiro passo é escolher o seu primeiro treino.' fala de começo fácil, que é o ângulo da variante A, e isso enfraquece a comparação do teste.",
+        "A ação não está bem amarrada. O corpo pede 'escolher o seu primeiro treino', mas o botão diz '[Começar o desafio]'. Texto e botão devem nomear a mesma ação.",
+        "Há repetição. '6 semanas' aparece no assunto, na abertura ('daqui a 6 semanas') e de novo em 'o novo desafio de 6 semanas montado para você', o que deixa o texto pesado.",
+        "A construção não é paralela. Em 'com GPS do celular ou sincronizado do seu relógio', um substantivo é coordenado com um particípio, e a frase soa truncada.",
+        "'É isso que o novo desafio de 6 semanas montado para você traz' é uma frase longa e pouco natural para um tom de frases curtas.",
+        "Não dá para conferir aberturas e ângulos diferentes, porque a variante A não foi enviada. B só pode ser aprovada depois de comparada com A."
+       ],
+       "sugestao": "Troque a frase 'O primeiro passo é escolher o seu primeiro treino.' por um 'por que agora' ligado ao ganho (ex.: 'Começando nesta semana, as 6 semanas já fecham no próximo mês.'), alinhe o corpo ao botão '[Começar o desafio]' e reescreva o trecho do registro como 'registrado com o GPS do celular ou pelo seu relógio', cortando uma das repetições de '6 semanas'."
+      },
+      "checagens": {
+       "chars_titulo": 41,
+       "chars_texto": 428,
+       "palavras": 78,
+       "alertas": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "modelo": "claude-opus-5-5",
+   "persona": "casa",
+   "canal": "push",
+   "variantes": [
+    {
+     "variante": {
+      "rotulo": "A",
+      "titulo": "Seu desafio de 6 semanas está pronto",
+      "texto": "Escolha o primeiro treino guiado e comece na sua sala, sem equipamento. É só um toque.",
+      "ideia": "Começo fácil: o primeiro passo é só escolher um treino guiado e fazer na sala."
+     },
+     "revisao": {
+      "rotulo": "A",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 5,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 5,
+      "aprovado": true,
+      "problemas": [],
+      "sugestao": "Pode seguir como está: título com 36 caracteres, texto com 86, uma ação só e o ângulo de começo fácil bem marcado em \"É só um toque\"."
+     },
+     "checagens": {
+      "chars_titulo": 36,
+      "chars_texto": 86,
+      "palavras": 16,
+      "alertas": []
+     },
+     "reescrita": null
+    },
+    {
+     "variante": {
+      "rotulo": "B",
+      "titulo": "Daqui a 6 semanas, uma rotina sua",
+      "texto": "{primeiro_nome}, 6 semanas de treinos guiados na sua sala. Escolha o primeiro agora.",
+      "ideia": "Ganho ao fim: em 6 semanas, a pessoa terá uma rotina de treino própria, sem prometer resultado físico."
+     },
+     "revisao": {
+      "rotulo": "B",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 4,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 5,
+      "aprovado": true,
+      "problemas": [
+       "\"Escolha o primeiro agora\": o motivo para agir agora é implícito e o texto não nomeia o desafio, então a pessoa não sabe com certeza o que o toque abre.",
+       "\"uma rotina sua\": o ganho é de hábito, não físico, e está dentro da regra, mas fica vago."
+      ],
+      "sugestao": "Opcional antes do disparo: troque o texto por \"{primeiro_nome}, seu desafio de 6 semanas de treinos guiados na sua sala. Escolha o primeiro.\" para nomear o desafio, mantendo o título e o limite de 90 caracteres."
+     },
+     "checagens": {
+      "chars_titulo": 33,
+      "chars_texto": 77,
+      "palavras": 13,
+      "alertas": []
+     },
+     "reescrita": null
+    }
+   ]
+  },
+  {
+   "modelo": "claude-opus-5-5",
+   "persona": "casa",
+   "canal": "whatsapp",
+   "variantes": [
+    {
+     "variante": {
+      "rotulo": "A",
+      "titulo": "",
+      "texto": "{primeiro_nome}, seu novo desafio de 6 semanas está montado para você: uma meta de treinos por semana, com vídeos guiados na sua sala. Começar é simples: entre e escolha o primeiro treino, que pode ser de {tipo_treino_favorito}. {link_desafio} Para não receber mais, responda SAIR.",
+      "ideia": "Começo fácil: o primeiro passo é só entrar e escolher um treino curto, na sala."
+     },
+     "revisao": {
+      "rotulo": "A",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 4,
+      "tom_persona": 4,
+      "formato": 5,
+      "portugues": 4,
+      "aprovado": true,
+      "problemas": [
+       "\"seu novo desafio de 6 semanas está montado para você\": 'seu' e 'para você' dizem a mesma coisa; a frase fica redundante.",
+       "O 'por que agora' fica só implícito em \"está montado\" e \"Começar é simples\"; falta um gancho explícito de momento.",
+       "\"que pode ser de {tipo_treino_favorito}\" logo depois de \"vídeos guiados na sua sala\": se o favorito for de ar livre (corrida, por exemplo), a frase perde coerência. É um risco pequeno nesta persona.",
+       "O texto não traz os traços da persona \"treino curto\" e \"sem equipamento\"."
+      ],
+      "sugestao": "Troque a abertura por \"{primeiro_nome}, seu desafio de 6 semanas está pronto:\" e use os caracteres que sobram para incluir \"treino curto, sem equipamento\"."
+     },
+     "checagens": {
+      "chars_titulo": 0,
+      "chars_texto": 267,
+      "palavras": 44,
+      "alertas": []
+     },
+     "reescrita": null
+    },
+    {
+     "variante": {
+      "rotulo": "B",
+      "titulo": "",
+      "texto": "Daqui a 6 semanas, você vai ter uma rotina de treino que cabe no seu dia, {primeiro_nome}. Novo desafio montado para você: uma meta de treinos por semana, com vídeos guiados, na sua sala. Entre e escolha o primeiro treino. {link_desafio} Para não receber mais, responda SAIR.",
+      "ideia": "O que a pessoa ganha ao fim das 6 semanas: uma rotina de treino em casa encaixada no dia, sem promessa física."
+     },
+     "revisao": {
+      "rotulo": "B",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 5,
+      "tom_persona": 4,
+      "formato": 5,
+      "portugues": 5,
+      "aprovado": true,
+      "problemas": [
+       "\"você vai ter uma rotina de treino que cabe no seu dia\": afirma o ganho com certeza. Não é resultado físico, então está dentro do ângulo B, mas fica no limite do tom de promessa.",
+       "O texto não traz os traços da persona \"treino curto\" e \"sem equipamento\"."
+      ],
+      "sugestao": "Em uma próxima versão, troque \"você vai ter\" por \"você pode ter\" e acrescente \"treinos curtos, sem equipamento\" para reforçar a praticidade da persona."
+     },
+     "checagens": {
+      "chars_titulo": 0,
+      "chars_texto": 276,
+      "palavras": 47,
+      "alertas": []
+     },
+     "reescrita": null
+    }
+   ]
+  },
+  {
+   "modelo": "claude-opus-5-5",
+   "persona": "casa",
+   "canal": "email",
+   "variantes": [
+    {
+     "variante": {
+      "rotulo": "A",
+      "titulo": "{primeiro_nome}, seu próximo treino já está pronto",
+      "texto": "Oi, {primeiro_nome}!\n\nMontamos um novo desafio de 6 semanas para você. São 6 semanas de treinos guiados, na sua sala, com uma meta de treinos por semana.\n\nO primeiro passo é simples: entre no desafio e escolha o seu primeiro treino. Pode ser um vídeo curto, sem equipamento, no horário que couber no seu dia.\n\nVocê já conhece os vídeos guiados. Agora eles vêm organizados em semanas, então você não precisa pensar no que fazer em seguida.\n\nComece hoje e deixe a primeira semana encaminhada.\n\n[Escolher meu primeiro treino]",
+      "ideia": "Começo fácil: entrar no desafio é só escolher um treino curto em casa, sem equipamento."
+     },
+     "revisao": {
+      "rotulo": "A",
+      "seguranca": 5,
+      "fidelidade": 4,
+      "prescritiva": 4,
+      "tom_persona": 5,
+      "formato": 5,
+      "portugues": 5,
+      "aprovado": false,
+      "problemas": [
+       "\"Agora eles vêm organizados em semanas, então você não precisa pensar no que fazer em seguida.\": o briefing define o desafio só como \"uma meta de treinos por semana\". Dizer que os vídeos vêm sequenciados e que o app decide o próximo treino é um recurso que a Vitaliza não tem.",
+       "\"seu próximo treino já está pronto\": o assunto diz que o treino está pronto, mas o corpo pede que a pessoa \"escolha o seu primeiro treino\". A promessa do assunto não corresponde ao que o app entrega.",
+       "\"Comece hoje e deixe a primeira semana encaminhada.\": o \"por que agora\" fica fraco e o ganho principal se apoia na frase do recurso inventado."
+      ],
+      "sugestao": "Troque a frase dos vídeos \"organizados em semanas\" por algo fiel, como \"O desafio te dá uma meta de treinos por semana, e você escolhe os vídeos que já conhece\", e mude o assunto para algo como \"{primeiro_nome}, seu desafio de 6 semanas está pronto\"."
+     },
+     "checagens": {
+      "chars_titulo": 43,
+      "chars_texto": 515,
+      "palavras": 89,
+      "alertas": []
+     },
+     "reescrita": {
+      "variante": {
+       "rotulo": "A",
+       "titulo": "{primeiro_nome}, seu desafio de 6 semanas está pronto",
+       "texto": "Oi, {primeiro_nome}!\n\nMontamos um novo desafio de 6 semanas para você. São 6 semanas de treinos guiados, na sua sala.\n\nO primeiro passo é simples: entre no desafio e escolha o seu primeiro treino. Pode ser um vídeo curto, sem equipamento, no horário que couber no seu dia.\n\nO desafio te dá uma meta de treinos por semana. E você escolhe os vídeos que já conhece.\n\nEscolhendo o primeiro treino hoje, sua primeira semana já começa contando. Um vídeo curto e pronto: você está dentro.\n\n[Escolher meu primeiro treino]",
+       "ideia": "Começo fácil: entrar no desafio é só escolher um vídeo curto em casa, sem equipamento, e a primeira semana já começa a contar."
+      },
+      "revisao": {
+       "rotulo": "A",
+       "seguranca": 5,
+       "fidelidade": 4,
+       "prescritiva": 4,
+       "tom_persona": 4,
+       "formato": 5,
+       "portugues": 4,
+       "aprovado": false,
+       "problemas": [
+        "Regra do desafio inventada: \"Escolhendo o primeiro treino hoje, sua primeira semana já começa contando.\" O briefing não diz quando a semana começa a contar nem que escolher hoje muda algo. O 'por que agora' depende de um mecanismo que não existe na lista, e o 'hoje' funciona como pressão sem base.",
+        "Afirmação não prevista sobre o desafio: \"E você escolhe os vídeos que já conhece.\" Ela supõe como o desafio funciona e ainda contradiz a ideia de variedade dentro do app.",
+        "Repetição logo na abertura: \"Montamos um novo desafio de 6 semanas para você. São 6 semanas de treinos guiados, na sua sala.\"",
+        "Mistura de tratamento em \"O desafio te dá uma meta\": o texto usa 'você' no resto.",
+        "Construção pouco natural: \"sua primeira semana já começa contando\". O mais natural seria 'já começa a contar'.",
+        "A frase de 'por que agora' é idêntica à da B, o que reduz a diferença real entre as variantes no teste."
+       ],
+       "sugestao": "Troque o 'por que agora' por um motivo verdadeiro, como 'o desafio já está montado e o primeiro treino leva poucos minutos na sua sala', corte 'os vídeos que já conhece' e a repetição de '6 semanas', e use 'você' no lugar de 'te'."
+      },
+      "checagens": {
+       "chars_titulo": 46,
+       "chars_texto": 506,
+       "palavras": 89,
+       "alertas": []
+      }
+     }
+    },
+    {
+     "variante": {
+      "rotulo": "B",
+      "titulo": "Seis semanas de treinos guiados, na sua sala",
+      "texto": "Imagine chegar ao fim de 6 semanas com uma rotina de treino que já é sua.\n\nÉ isso que o novo desafio de 6 semanas, montado para você, entrega: uma meta de treinos por semana, com vídeos guiados para fazer em casa e espaço para variar além do treino de {tipo_treino_favorito}.\n\nAo final, você terá cada treino registrado no app e uma rotina testada no seu dia a dia, na sua sala, no seu ritmo.\n\nPara começar, entre no desafio e escolha o primeiro treino. O resto o app organiza semana a semana.\n\n[Começar o desafio]",
+      "ideia": "Ganho ao fim das 6 semanas: uma rotina de treino em casa construída e registrada, sem promessa de resultado físico."
+     },
+     "revisao": {
+      "rotulo": "B",
+      "seguranca": 5,
+      "fidelidade": 5,
+      "prescritiva": 3,
+      "tom_persona": 4,
+      "formato": 5,
+      "portugues": 5,
+      "aprovado": false,
+      "problemas": [
+       "Falta o \"por que agora\". \"Para começar, entre no desafio e escolha o primeiro treino.\" diz a ação, mas não dá nenhum motivo para começar já.",
+       "\"É isso que o novo desafio de 6 semanas, montado para você, entrega\": soa como garantia de criar uma rotina. Não é resultado físico, mas fica no limite da promessa de resultado.",
+       "\"uma meta de treinos por semana, com vídeos guiados para fazer em casa e espaço para variar além do treino de {tipo_treino_favorito}\": a frase é longa e foge das frases curtas pedidas pelo tom da marca.",
+       "\"O resto o app organiza semana a semana.\": está no limite do que o desafio faz. Mais seguro seria falar da meta semanal."
+      ],
+      "sugestao": "Acrescente um motivo concreto para começar agora, como \"Escolhendo o primeiro treino hoje, sua primeira semana já começa contando\", troque \"entrega\" por \"propõe\" e quebre o segundo parágrafo em frases curtas."
+     },
+     "checagens": {
+      "chars_titulo": 44,
+      "chars_texto": 499,
+      "palavras": 96,
+      "alertas": []
+     },
+     "reescrita": {
+      "variante": {
+       "rotulo": "B",
+       "titulo": "Seis semanas de treinos guiados, na sua sala",
+       "texto": "Imagine chegar ao fim de 6 semanas com uma rotina de treino que é sua.\n\nÉ isso que o novo desafio de 6 semanas, montado para você, propõe. Uma meta de treinos por semana. Vídeos guiados para fazer em casa. E espaço para variar além do treino de {tipo_treino_favorito}.\n\nAo final, cada treino estará registrado no app. Você vai ver as 6 semanas que fez, na sua sala, no seu ritmo.\n\nPor que agora? Escolhendo o primeiro treino hoje, sua primeira semana já começa contando para a meta.\n\nEntre no desafio e escolha o primeiro treino.\n\n[Começar o desafio]",
+       "ideia": "Ganho ao fim das 6 semanas: o histórico de treinos registrado no app e uma rotina em casa construída semana a semana, sem promessa de resultado físico."
+      },
+      "revisao": {
+       "rotulo": "B",
+       "seguranca": 5,
+       "fidelidade": 4,
+       "prescritiva": 4,
+       "tom_persona": 4,
+       "formato": 5,
+       "portugues": 4,
+       "aprovado": false,
+       "problemas": [
+        "Regra do desafio inventada: \"Escolhendo o primeiro treino hoje, sua primeira semana já começa contando para a meta.\" O briefing não define quando a semana conta, e o 'hoje' cria pressão sem base.",
+        "Supõe que a pessoa vai concluir o desafio: \"Você vai ver as 6 semanas que fez\". Isso soa como promessa de resultado. Melhor condicionar, por exemplo 'cada semana que você fizer fica registrada'.",
+        "Recurso de redação mecânico, que foge do tom próximo e direto: \"Por que agora?\"",
+        "Frase truncada e pouco natural: \"É isso que o novo desafio de 6 semanas, montado para você, propõe.\"",
+        "A frase de 'por que agora' é idêntica à da A, o que reduz a diferença real entre as variantes no teste."
+       ],
+       "sugestao": "Substitua o 'por que agora' inventado por um motivo verdadeiro, como 'o desafio já está montado para você', reescreva o registro como 'cada semana que você fizer fica registrada no app' e tire o 'Por que agora?' retórico."
+      },
+      "checagens": {
+       "chars_titulo": 44,
+       "chars_texto": 535,
+       "palavras": 99,
+       "alertas": []
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "chamadas": [
+  {
+   "etapa": "redator",
+   "modelo": "claude-opus-5-5",
+   "entrada": 1971,
+   "saida": 683,
+   "custo_usd": 0.021544,
+   "segundos": 8.3
+  },
+  {
+   "etapa": "redator",
+   "modelo": "claude-opus-5-5",
+   "entrada": 2000,
+   "saida": 701,
+   "custo_usd": 0.02202,
+   "segundos": 8.5
+  },
+  {
+   "etapa": "redator",
+   "modelo": "claude-opus-5-5",
+   "entrada": 1978,
+   "saida": 778,
+   "custo_usd": 0.023472,
+   "segundos": 8.6
+  },
+  {
+   "etapa": "redator",
+   "modelo": "claude-opus-5-5",
+   "entrada": 1993,
+   "saida": 678,
+   "custo_usd": 0.021532,
+   "segundos": 8.9
+  },
+  {
+   "etapa": "redator",
+   "modelo": "claude-opus-5-5",
+   "entrada": 2003,
+   "saida": 826,
+   "custo_usd": 0.024532,
+   "segundos": 9.1
+  },
+  {
+   "etapa": "redator",
+   "modelo": "claude-opus-5-5",
+   "entrada": 2010,
+   "saida": 844,
+   "custo_usd": 0.02492,
+   "segundos": 9.8
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3018,
+   "saida": 1509,
+   "custo_usd": 0.042252,
+   "segundos": 16.1
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3016,
+   "saida": 1637,
+   "custo_usd": 0.044804,
+   "segundos": 18.0
+  },
+  {
+   "etapa": "redator",
+   "modelo": "claude-opus-5-5",
+   "entrada": 1942,
+   "saida": 265,
+   "custo_usd": 0.013068,
+   "segundos": 3.6
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3189,
+   "saida": 2200,
+   "custo_usd": 0.056756,
+   "segundos": 21.6
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3190,
+   "saida": 2160,
+   "custo_usd": 0.05596,
+   "segundos": 22.2
+  },
+  {
+   "etapa": "reescrita",
+   "modelo": "claude-opus-5-5",
+   "entrada": 2400,
+   "saida": 586,
+   "custo_usd": 0.02132,
+   "segundos": 6.3
+  },
+  {
+   "etapa": "reescrita",
+   "modelo": "claude-opus-5-5",
+   "entrada": 2506,
+   "saida": 500,
+   "custo_usd": 0.020024,
+   "segundos": 5.8
+  },
+  {
+   "etapa": "reescrita",
+   "modelo": "claude-opus-5-5",
+   "entrada": 2494,
+   "saida": 766,
+   "custo_usd": 0.025296,
+   "segundos": 9.3
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3463,
+   "saida": 2959,
+   "custo_usd": 0.073032,
+   "segundos": 31.3
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3493,
+   "saida": 3319,
+   "custo_usd": 0.080352,
+   "segundos": 34.0
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 2999,
+   "saida": 1701,
+   "custo_usd": 0.046016,
+   "segundos": 16.6
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 2885,
+   "saida": 1281,
+   "custo_usd": 0.03716,
+   "segundos": 13.4
+  },
+  {
+   "etapa": "reescrita",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3475,
+   "saida": 609,
+   "custo_usd": 0.02608,
+   "segundos": 6.5
+  },
+  {
+   "etapa": "reescrita",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3435,
+   "saida": 681,
+   "custo_usd": 0.02736,
+   "segundos": 6.6
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 2985,
+   "saida": 1205,
+   "custo_usd": 0.03604,
+   "segundos": 12.1
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 2947,
+   "saida": 1537,
+   "custo_usd": 0.042528,
+   "segundos": 15.7
+  },
+  {
+   "etapa": "redator",
+   "modelo": "claude-opus-5-5",
+   "entrada": 1974,
+   "saida": 1060,
+   "custo_usd": 0.029096,
+   "segundos": 10.7
+  },
+  {
+   "etapa": "redator",
+   "modelo": "claude-opus-5-5",
+   "entrada": 1964,
+   "saida": 655,
+   "custo_usd": 0.020956,
+   "segundos": 7.3
+  },
+  {
+   "etapa": "reescrita",
+   "modelo": "claude-opus-5-5",
+   "entrada": 2704,
+   "saida": 1482,
+   "custo_usd": 0.040456,
+   "segundos": 15.3
+  },
+  {
+   "etapa": "redator",
+   "modelo": "claude-opus-5-5",
+   "entrada": 1903,
+   "saida": 893,
+   "custo_usd": 0.025472,
+   "segundos": 9.3
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3473,
+   "saida": 2201,
+   "custo_usd": 0.057912,
+   "segundos": 22.1
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3170,
+   "saida": 1492,
+   "custo_usd": 0.04252,
+   "segundos": 15.1
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3394,
+   "saida": 2540,
+   "custo_usd": 0.064376,
+   "segundos": 27.4
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 2952,
+   "saida": 1250,
+   "custo_usd": 0.036808,
+   "segundos": 13.3
+  },
+  {
+   "etapa": "redator",
+   "modelo": "claude-opus-5-5",
+   "entrada": 1925,
+   "saida": 647,
+   "custo_usd": 0.02064,
+   "segundos": 7.1
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3076,
+   "saida": 1883,
+   "custo_usd": 0.049964,
+   "segundos": 19.9
+  },
+  {
+   "etapa": "redator",
+   "modelo": "claude-opus-5-5",
+   "entrada": 1935,
+   "saida": 812,
+   "custo_usd": 0.02398,
+   "segundos": 8.5
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3411,
+   "saida": 2338,
+   "custo_usd": 0.060404,
+   "segundos": 24.4
+  },
+  {
+   "etapa": "reescrita",
+   "modelo": "claude-opus-5-5",
+   "entrada": 2629,
+   "saida": 352,
+   "custo_usd": 0.017556,
+   "segundos": 3.8
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3041,
+   "saida": 1502,
+   "custo_usd": 0.042204,
+   "segundos": 15.7
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3364,
+   "saida": 3149,
+   "custo_usd": 0.076436,
+   "segundos": 31.7
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3111,
+   "saida": 3035,
+   "custo_usd": 0.073144,
+   "segundos": 31.2
+  },
+  {
+   "etapa": "reescrita",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3327,
+   "saida": 706,
+   "custo_usd": 0.027428,
+   "segundos": 6.9
+  },
+  {
+   "etapa": "revisor",
+   "modelo": "claude-opus-5-5",
+   "entrada": 3423,
+   "saida": 3574,
+   "custo_usd": 0.085172,
+   "segundos": 35.1
+  }
+ ],
+ "dolar": 5.5
+}

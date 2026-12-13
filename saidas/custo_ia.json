@@ -1,0 +1,48 @@
+{
+  "premissas": {
+    "dolar": 5.5,
+    "tokens_entrada": 1800,
+    "tokens_saida": {
+      "push": 80,
+      "whatsapp": 200,
+      "email": 450
+    },
+    "ativos_contatados": 10586,
+    "whatsapp": 1200,
+    "textos_por_pessoa_mes": {
+      "push": 4,
+      "email": 2,
+      "whatsapp": 2
+    }
+  },
+  "textos_mes": {
+    "A_variantes": 310,
+    "B_por_pessoa": 65916
+  },
+  "modelos": [
+    {
+      "modelo": "Claude Haiku 5.5",
+      "por_whatsapp": 0.0015,
+      "por_email": 0.0022,
+      "A_variantes_mes": 0.51,
+      "B_por_pessoa_mes": 102.09,
+      "B_pct_orcamento": 0.26
+    },
+    {
+      "modelo": "Claude Sonnet 5.5",
+      "por_whatsapp": 0.0308,
+      "por_email": 0.0445,
+      "A_variantes_mes": 10.29,
+      "B_por_pessoa_mes": 2041.86,
+      "B_pct_orcamento": 5.1
+    },
+    {
+      "modelo": "Claude Opus 5.5",
+      "por_whatsapp": 0.0616,
+      "por_email": 0.0891,
+      "A_variantes_mes": 20.57,
+      "B_por_pessoa_mes": 4083.71,
+      "B_pct_orcamento": 10.21
+    }
+  ]
+}
