@@ -69,6 +69,16 @@ Nas próximas vezes, basta ativar o ambiente (a segunda linha do passo 3) e roda
 - **Trabalhe nos seus próprios arquivos**, por exemplo um notebook por pessoa ou por objetivo. Duas pessoas editando o mesmo notebook geram conflitos difíceis de resolver.
 - **Chaves de API** (para a IA generativa) vão num arquivo `.env` na raiz do projeto. Ele nunca sobe para o GitHub.
 
+## O app (atividade 4.5)
+
+Escolhe um assinante e mostra, juntas, a nota de risco do modelo, a ação da régua e a mensagem escrita pela IA para a persona dele. Para abrir, com o ambiente ativado:
+
+```
+marimo run app\app.py
+```
+
+O app abre no navegador. Sem chave de API, ele mostra a mensagem já aprovada pelo revisor; com a chave no `.env` (`ANTHROPIC_API_KEY=...`), o botão verde pede uma versão nova à IA, por cerca de R$ 0,40.
+
 ## Pastas
 
 | Pasta | O que vai nela |

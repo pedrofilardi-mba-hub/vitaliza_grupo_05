@@ -24,3 +24,4 @@ ipykernel==7.4.0
 # Chaves de API no arquivo .env
 python-dotenv==1.2.4
 anthropic==2.20.0
+marimo==0.26.1
