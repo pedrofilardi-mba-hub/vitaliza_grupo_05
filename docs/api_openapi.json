@@ -1,0 +1,1054 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "API Vitaliza · risco, ação e mensagem",
+  "description": "Para cada assinante pagante ativo em 30/09/2026: a **nota de risco** do modelo de churn, a **ação** da régua e a **mensagem** para a persona. É o mesmo sistema do app (`app/app.py`), pelo mesmo código (`src/servico.py`).\n\nUso típico: o CRM chama `GET /assinantes?caminho=whatsapp` para montar a lista do disparo e `GET /assinantes/{user_id}` para pegar o texto de cada pessoa.\n\n**Acesso:** toda chamada, menos `/saude`, precisa do cabeçalho `X-API-Key`. Nesta página, clique em **Authorize** e cole a chave.\n\n**Dados pessoais:** a API não devolve e-mail, data de nascimento nem nome. O `[nome]` é inserido pelo CRM no disparo.",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/saude": {
+   "get": {
+    "tags": [
+     "sistema"
+    ],
+    "summary": "A API está no ar?",
+    "operationId": "saude_saude_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/resumo": {
+   "get": {
+    "tags": [
+     "base"
+    ],
+    "summary": "Quantos assinantes em cada caminho e persona",
+    "operationId": "resumo_resumo_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Resumo"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
+   }
+  },
+  "/assinantes": {
+   "get": {
+    "tags": [
+     "base"
+    ],
+    "summary": "Lista de assinantes por ordem de risco",
+    "operationId": "listar_assinantes_get",
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "caminho",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "whatsapp",
+          "push_email",
+          "nao_acordar",
+          "recuperacao",
+          "recuperacao_nao_acordar",
+          "sai_antes"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Filtra por caminho da régua.",
+       "title": "Caminho"
+      },
+      "description": "Filtra por caminho da régua."
+     },
+     {
+      "name": "persona",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "novato",
+          "atleta",
+          "rua_leve",
+          "casa",
+          "parados"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Persona"
+      }
+     },
+     {
+      "name": "limite",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limite"
+      }
+     },
+     {
+      "name": "pagina",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Pagina"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Lista"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/assinantes/{user_id}": {
+   "get": {
+    "tags": [
+     "assinante"
+    ],
+    "summary": "Ficha de um assinante: risco, perfil, ação e mensagem",
+    "operationId": "ficha_assinantes__user_id__get",
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "user_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "User Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ficha"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/assinantes/{user_id}/mensagem": {
+   "get": {
+    "tags": [
+     "assinante"
+    ],
+    "summary": "Mensagem aprovada para um canal",
+    "operationId": "mensagem_assinantes__user_id__mensagem_get",
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "user_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "User Id"
+      }
+     },
+     {
+      "name": "canal",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "whatsapp",
+          "push",
+          "email"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Se vazio, o primeiro canal da ação.",
+       "title": "Canal"
+      },
+      "description": "Se vazio, o primeiro canal da ação."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Mensagem"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/assinantes/{user_id}/mensagem-nova": {
+   "post": {
+    "tags": [
+     "assinante"
+    ],
+    "summary": "Pede à IA 2 textos novos, já revisados (custa cerca de R$ 0,40)",
+    "description": "Redator e revisor Claude Opus 5.5 (D-074). Leva cerca de 1 minuto. A IA recebe só a persona, o canal e os nomes dos campos; nunca a nota, o e-mail, a idade ou dado de saúde. Precisa de ANTHROPIC_API_KEY no servidor.",
+    "operationId": "mensagem_nova_assinantes__user_id__mensagem_nova_post",
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "user_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "User Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PedidoMensagemNova",
+        "default": {}
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MensagemNova"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Acao": {
+    "properties": {
+     "caminho": {
+      "type": "string",
+      "enum": [
+       "whatsapp",
+       "push_email",
+       "nao_acordar",
+       "recuperacao",
+       "recuperacao_nao_acordar",
+       "sai_antes"
+      ],
+      "title": "Caminho"
+     },
+     "titulo": {
+      "type": "string",
+      "title": "Titulo"
+     },
+     "resumo": {
+      "type": "string",
+      "title": "Resumo",
+      "description": "A ação em poucas palavras, para listas e painéis."
+     },
+     "motivo": {
+      "type": "string",
+      "title": "Motivo"
+     },
+     "decisoes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Decisoes",
+      "description": "Decisões do grupo que sustentam a regra (DECISOES.md)."
+     },
+     "nivel": {
+      "type": "string",
+      "enum": [
+       "alto",
+       "medio",
+       "nao_contatar",
+       "recuperacao",
+       "nenhuma"
+      ],
+      "title": "Nivel"
+     },
+     "canais": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "whatsapp",
+        "push",
+        "email"
+       ]
+      },
+      "type": "array",
+      "title": "Canais",
+      "description": "Canais em que recebe a mensagem do desafio. Vazio: sem mensagem."
+     }
+    },
+    "type": "object",
+    "required": [
+     "caminho",
+     "titulo",
+     "resumo",
+     "motivo",
+     "decisoes",
+     "nivel",
+     "canais"
+    ],
+    "title": "Acao"
+   },
+   "Ficha": {
+    "properties": {
+     "user_id": {
+      "type": "string",
+      "title": "User Id",
+      "examples": [
+       "u_03eea801"
+      ]
+     },
+     "data_base": {
+      "type": "string",
+      "title": "Data Base",
+      "examples": [
+       "2026-09-30"
+      ]
+     },
+     "risco": {
+      "$ref": "#/components/schemas/Risco"
+     },
+     "perfil": {
+      "$ref": "#/components/schemas/Perfil"
+     },
+     "acao": {
+      "$ref": "#/components/schemas/Acao"
+     },
+     "mensagem": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Mensagem"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Mensagem no primeiro canal da ação. Vazio se não recebe mensagem."
+     }
+    },
+    "type": "object",
+    "required": [
+     "user_id",
+     "data_base",
+     "risco",
+     "perfil",
+     "acao"
+    ],
+    "title": "Ficha"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "ItemLista": {
+    "properties": {
+     "user_id": {
+      "type": "string",
+      "title": "User Id"
+     },
+     "nota": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nota"
+     },
+     "posicao": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Posicao"
+     },
+     "persona": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "novato",
+         "atleta",
+         "rua_leve",
+         "casa",
+         "parados"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Persona"
+     },
+     "plano": {
+      "type": "string",
+      "title": "Plano"
+     },
+     "caminho": {
+      "type": "string",
+      "enum": [
+       "whatsapp",
+       "push_email",
+       "nao_acordar",
+       "recuperacao",
+       "recuperacao_nao_acordar",
+       "sai_antes"
+      ],
+      "title": "Caminho"
+     }
+    },
+    "type": "object",
+    "required": [
+     "user_id",
+     "plano",
+     "caminho"
+    ],
+    "title": "ItemLista"
+   },
+   "Lista": {
+    "properties": {
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "pagina": {
+      "type": "integer",
+      "title": "Pagina"
+     },
+     "limite": {
+      "type": "integer",
+      "title": "Limite"
+     },
+     "itens": {
+      "items": {
+       "$ref": "#/components/schemas/ItemLista"
+      },
+      "type": "array",
+      "title": "Itens"
+     }
+    },
+    "type": "object",
+    "required": [
+     "total",
+     "pagina",
+     "limite",
+     "itens"
+    ],
+    "title": "Lista"
+   },
+   "Mensagem": {
+    "properties": {
+     "canal": {
+      "type": "string",
+      "enum": [
+       "whatsapp",
+       "push",
+       "email"
+      ],
+      "title": "Canal"
+     },
+     "origem": {
+      "type": "string",
+      "enum": [
+       "aprovada_rodada_2",
+       "texto_fixo_crm"
+      ],
+      "title": "Origem"
+     },
+     "variante": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Variante",
+      "description": "A ou B; sempre a mesma para a mesma pessoa."
+     },
+     "titulo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Titulo",
+      "description": "Título do push ou assunto do e-mail."
+     },
+     "texto": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Texto"
+     },
+     "angulo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Angulo"
+     },
+     "observacao": {
+      "type": "string",
+      "title": "Observacao"
+     }
+    },
+    "type": "object",
+    "required": [
+     "canal",
+     "origem",
+     "observacao"
+    ],
+    "title": "Mensagem"
+   },
+   "MensagemNova": {
+    "properties": {
+     "user_id": {
+      "type": "string",
+      "title": "User Id"
+     },
+     "canal": {
+      "type": "string",
+      "enum": [
+       "whatsapp",
+       "push",
+       "email"
+      ],
+      "title": "Canal"
+     },
+     "custo_reais": {
+      "type": "number",
+      "title": "Custo Reais"
+     },
+     "variantes": {
+      "items": {
+       "$ref": "#/components/schemas/VarianteNova"
+      },
+      "type": "array",
+      "title": "Variantes"
+     },
+     "observacao": {
+      "type": "string",
+      "title": "Observacao"
+     }
+    },
+    "type": "object",
+    "required": [
+     "user_id",
+     "canal",
+     "custo_reais",
+     "variantes",
+     "observacao"
+    ],
+    "title": "MensagemNova"
+   },
+   "PedidoMensagemNova": {
+    "properties": {
+     "canal": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "whatsapp",
+         "push",
+         "email"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Canal",
+      "description": "Se vazio, usa o primeiro canal da ação."
+     }
+    },
+    "type": "object",
+    "title": "PedidoMensagemNova"
+   },
+   "Perfil": {
+    "properties": {
+     "persona": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "novato",
+         "atleta",
+         "rua_leve",
+         "casa",
+         "parados"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Persona"
+     },
+     "persona_nome": {
+      "type": "string",
+      "title": "Persona Nome"
+     },
+     "plano": {
+      "type": "string",
+      "enum": [
+       "mensal",
+       "anual"
+      ],
+      "title": "Plano"
+     },
+     "semanas_de_casa": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Semanas De Casa"
+     },
+     "tipo_treino_favorito": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tipo Treino Favorito",
+      "description": "Mais frequente nos 90 dias até o corte."
+     },
+     "treinos_ultimas_4_semanas": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Treinos Ultimas 4 Semanas"
+     },
+     "treinos_4_semanas_antes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Treinos 4 Semanas Antes"
+     },
+     "dias_desde_ultimo_treino": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dias Desde Ultimo Treino",
+      "description": "Vazio se nunca treinou."
+     }
+    },
+    "type": "object",
+    "required": [
+     "persona_nome",
+     "plano"
+    ],
+    "title": "Perfil"
+   },
+   "Resumo": {
+    "properties": {
+     "data_base": {
+      "type": "string",
+      "title": "Data Base"
+     },
+     "assinantes": {
+      "type": "integer",
+      "title": "Assinantes"
+     },
+     "nota_corte": {
+      "type": "number",
+      "title": "Nota Corte"
+     },
+     "por_caminho": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Por Caminho"
+     },
+     "por_persona": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Por Persona"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data_base",
+     "assinantes",
+     "nota_corte",
+     "por_caminho",
+     "por_persona"
+    ],
+    "title": "Resumo"
+   },
+   "Risco": {
+    "properties": {
+     "nota": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nota",
+      "description": "Chance de desligar a renovação em 60 dias (0 a 1). Vazio para quem já desligou.",
+      "examples": [
+       0.7293
+      ]
+     },
+     "posicao": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Posicao",
+      "description": "Posição no ranking de risco (1 = maior).",
+      "examples": [
+       3
+      ]
+     },
+     "total_com_nota": {
+      "type": "integer",
+      "title": "Total Com Nota",
+      "description": "Quantos assinantes têm nota.",
+      "examples": [
+       12503
+      ]
+     },
+     "nota_corte": {
+      "type": "number",
+      "title": "Nota Corte",
+      "description": "Nota a partir da qual entra no WhatsApp (D-069).",
+      "examples": [
+       0.2673
+      ]
+     },
+     "acima_do_corte": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Acima Do Corte"
+     },
+     "explicacao": {
+      "type": "string",
+      "title": "Explicacao"
+     }
+    },
+    "type": "object",
+    "required": [
+     "total_com_nota",
+     "nota_corte",
+     "explicacao"
+    ],
+    "title": "Risco"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "VarianteNova": {
+    "properties": {
+     "variante": {
+      "type": "string",
+      "title": "Variante"
+     },
+     "aprovada": {
+      "type": "boolean",
+      "title": "Aprovada",
+      "description": "Aprovada pelo revisor automático. Reprovada não vai ao cliente."
+     },
+     "titulo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Titulo"
+     },
+     "texto": {
+      "type": "string",
+      "title": "Texto"
+     },
+     "angulo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Angulo"
+     },
+     "notas": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "type": "object",
+      "title": "Notas",
+      "description": "Notas do revisor de 1 a 5."
+     },
+     "problemas": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Problemas"
+     },
+     "alertas_automaticos": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Alertas Automaticos"
+     }
+    },
+    "type": "object",
+    "required": [
+     "variante",
+     "aprovada",
+     "texto",
+     "notas",
+     "problemas",
+     "alertas_automaticos"
+    ],
+    "title": "VarianteNova"
+   }
+  },
+  "securitySchemes": {
+   "APIKeyHeader": {
+    "type": "apiKey",
+    "description": "Chave definida em VITALIZA_API_CHAVE.",
+    "in": "header",
+    "name": "X-API-Key"
+   }
+  }
+ }
+}
