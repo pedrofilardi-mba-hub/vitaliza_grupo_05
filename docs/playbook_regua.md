@@ -27,18 +27,22 @@ Na tabela, o custo do mensal (R$ 496) e do anual (R$ 104) em WhatsApp é o de to
 
 ## Como a mensagem muda por persona
 
-O segmento decide quem recebe e qual oferta. A persona muda só o tom. São as personas atuais (`docs/personas.md`); trocam quando a segmentação for corrigida (atividades 3.1 e 4.4).
+O segmento decide quem recebe e qual oferta. A persona muda só o tom. São as quatro personas da segmentação corrigida (`docs/personas.md`, D-073). Os "Parados" não são persona e não recebem mensagem.
+
+Os exemplos são pushes aprovados no teste da mensagem com IA (atividade 4.3, D-074; `docs/roteiro_mensagem.md`), no formato título · texto.
 
 | Persona | Tom do desafio | Exemplo |
 |---|---|---|
-| O novato que ainda está chegando | Criar o hábito, meta curta | "Seu desafio de 6 semanas para criar o hábito: 3 treinos curtos por semana." |
-| O atleta | A próxima meta | "Correu a meia? Sua próxima meta está pronta: um plano de 10 semanas para baixar o seu tempo." |
-| O corredor de rua no ritmo leve | Retomar o ritmo antes da renovação | "Que tal voltar ao seu ritmo? 6 semanas, começando com uma saída leve." |
-| Quem treina em casa | Novidade no catálogo | "Chegou programa novo em vídeo: 6 semanas para fazer na sala." |
+| O novato que ainda está chegando | Criar o hábito, meta curta | "{primeiro_nome}, que tal começar leve?" · "Seu desafio de 6 semanas tem uma meta curta por semana. Escolha o primeiro treino." |
+| O atleta | A próxima meta, sem supor que acabou de correr uma prova | "Sua próxima meta já tem plano" · "{primeiro_nome}, comece simples: entre no desafio de 6 semanas e escolha o 1º treino." |
+| O corredor de rua no ritmo leve | O próprio ritmo, ao ar livre, sem sugerir que parou | "{primeiro_nome}, bora pra rua?" · "No seu ritmo, ao ar livre: 6 semanas montadas para você. Escolha o primeiro treino." |
+| Quem treina em casa | Praticidade: treino guiado, na sala | "Daqui a 6 semanas, uma rotina sua" · "{primeiro_nome}, 6 semanas de treinos guiados na sua sala. Escolha o primeiro agora." |
+
+A mensagem não cita número de treinos ou minutos (a meta ainda não foi definida), desconto nem recurso que o app não tem.
 
 ## Limites
 
 - O efeito vem de uma campanha só (10/08). Mensagem repetida tende a funcionar menos.
-- O custo da IA generativa para escrever as mensagens ainda não entrou (atividade 4.3).
+- O custo da IA generativa não está na tabela: cerca de R$ 66 por mês com variantes de texto e revisão automática (D-074), sem contar as horas de revisão humana.
 - A renovação anual preservada só é cobrada meses depois.
 - Os segmentos dependem do modelo: rodando em outra máquina, os valores mudam um pouco (D-068).
