@@ -30,7 +30,7 @@ Este caderno refaz, a partir do código do projeto, a análise que sustenta o re
 4. **Perfil × perfil**: cruzamentos entre atributos dos assinantes, antes de cruzar com a saída.
 5. **D-029**: o resumo mensal conta ~70% dos treinos — testamos se a diferença são os treinos de relógio.
 6. **A escolha da segmentação**: os cenários de K-means comparados.
-7. **Os 5 grupos**: quem são, quanto valem e quanto costumam sair.
+7. **Os grupos**: quem são, quanto valem e quanto costumam sair. Quem não treinou nos 3 meses antes do corte forma o grupo **Parados**, separado antes do K-means (D-070).
 8. **As 4 personas**: os números de cada uma.
 
 Os números vêm dos mesmos scripts que geram o painel (`src/`). Os dados são fictícios, gerados para o curso; nenhum dado pessoal (e-mail, data de nascimento) aparece aqui.
@@ -152,7 +152,7 @@ display(resumo.round(2))"""),
 
     md("""### Prévia: e se o % ao ar livre também usasse 3 meses? (opção B)
 
-**O que vamos ver:** o mesmo assinante, com o % ao ar livre em **jan–set (opção A, a dos grupos de hoje)** e em **jul–set (opção B, prévia)**. A opção B **não entra nos grupos atuais** e **não vai para o Board Deck** até o grupo decidir. Ela existe para a frente de segmentação (Mario) comparar as janelas com um número na mão.
+**O que vamos ver:** o mesmo assinante, com o % ao ar livre em **jan–set (opção A)** e em **jul–set (opção B)**. A decisão **D-071** manteve a opção A: o % ao ar livre da segmentação continua em jan–set. A opção B fica aqui como a alternativa que foi medida e não entrou nos grupos nem no Board Deck.
 
 Atenção: em 3 meses, quem não treinou sobe de 176 para 737 "sem dado". São os mesmos assinantes "parados" que a correção da segmentação precisa tratar à parte."""),
     code("""a = B.pct_ar_livre_2026
@@ -182,9 +182,9 @@ comp = pd.DataFrame({
     '% abaixo de 16%': [(a < .16).mean(), (b < .16).mean()],
 })
 print(f'Assinantes que mudam mais de 20 p.p.: {(dif > .2).sum():,}'.replace(',', '.'))
-print('Status da opção B: PREVIEW · não usar no Board Deck até a decisão da segmentação.')
+print('Status da opção B: alternativa medida e não adotada (D-071 manteve a opção A).')
 display(comp.round(3))"""),
-    md("""**Para o negócio (e para a decisão do Mario):** a forma geral quase não muda (mediana 75% → 72%; 1º quartil 16% → 17%). O que muda de verdade é o buraco: **sem dado sobe de 176 para 737**, e **565 assinantes** trocam mais de 20 pontos percentuais. A prévia B deixa claro que "igualar as janelas" e "tratar quem parou de treinar" são a mesma conversa. Até o grupo registrar a decisão, o número do deck continua sendo o da **opção A**."""),
+    md("""**Para o negócio (e para a decisão do Mario):** a forma geral quase não muda (mediana 75% → 72%; 1º quartil 16% → 17%). O que muda de verdade é o buraco: **sem dado sobe de 176 para 737**, e **565 assinantes** trocam mais de 20 pontos percentuais. A prévia B deixa claro que "igualar as janelas" e "tratar quem parou de treinar" são a mesma conversa. A **D-071** ficou com a **opção A**: o número do deck continua sendo o de jan–set."""),
 
     md("""## 2.2 Perfil × perfil (antes de cruzar com a saída)
 
@@ -373,7 +373,7 @@ display(tab)
 ax = tab['com gatilho hoje'].plot.barh(color='#2f6fb3'); ax.axvline(1500, ls='--', color='k')
 ax.set_title(f"Pessoas com o gatilho hoje: {tab['com gatilho hoje'].sum():,} (teto de WhatsApp: 1.500/mês)".replace(',', '.')); ax.set_ylabel('')
 plt.tight_layout(); plt.show()"""),
-    md("""**Para o negócio:** somados, os gatilhos de hoje são cerca de 1.050 pessoas, dentro do teto de 1.500 WhatsApps por mês; o resto da base recebe só push e e-mail. A prioridade preliminar é **agir já** no novato e no atleta, **monitorar** o corredor de rua no ritmo leve e **proteger** quem treina em casa. Os cartões completos estão em `docs/personas.md`.
+    md("""**Para o negócio:** somados, os gatilhos de hoje ficam dentro do teto de 1.500 WhatsApps por mês; o resto da base recebe só push e e-mail. A prioridade preliminar é **agir já** no novato e no atleta, **monitorar** o corredor de rua no ritmo leve e **proteger** quem treina em casa. Os cartões completos estão em `docs/personas.md`.
 
 ## Limites
 
@@ -382,7 +382,7 @@ plt.tight_layout(); plt.show()"""),
 - Receita mensal estimada pelo preço de tabela e pela taxa de cada canal (cupons não descontados).
 - O resumo mensal de uso e o detalhe de treinos discordam em 2026 (D-029); usamos o detalhe dos treinos.
 - Textos (objetivo, posts) foram lidos por palavras-chave; a leitura com IA generativa vem no objetivo 5.
-- A **opção B** do % ao ar livre (jul–set) é uma **prévia** para a decisão da segmentação. Os grupos e o Board Deck usam só a **opção A** até o grupo registrar a decisão no `DECISOES.md`.
+- A **opção B** do % ao ar livre (jul–set) foi medida e não entrou: a **D-071** manteve a **opção A** (jan–set) nos grupos e no Board Deck.
 - A D-029 fica fechada neste notebook: o resumo mensal de 2026 bate com os treinos do **app** (~99,6%); a diferença para o detalhe são Garmin + Apple Health."""),
 ]
 
