@@ -1,4 +1,9 @@
-"""Regra de contato (objetivo 6) e retorno em reais (objetivo 7) para a base de 30/09/2026.
+"""HISTÓRICO: não roda mais e não alimenta o deck (D-068, D-075).
+Hoje, a régua e o retorno vêm de src/regua_contato.py (D-061, régua única da D-068).
+Este arquivo é da primeira régua (D-064 e D-065, 01/12/2026) e depende de src/uplift.py e src/ranking_risco.py,
+que usam uma versão do modelo de churn que não está no repositório. Fica guardado como registro.
+
+Regra de contato (objetivo 6) e retorno em reais (objetivo 7) para a base de 30/09/2026.
 
 Uso, da raiz do projeto, depois de src/uplift.py e src/ranking_risco.py: python src/regra_contato.py
 Gera saidas/regra_contato_2026-09-30.csv e saidas/retorno_acao.md.
@@ -83,6 +88,8 @@ def resumo(base, g, escolha, rotulo):
 
 
 if __name__ == "__main__":
+    sys.exit("Este arquivo é histórico (D-068, D-075) e não roda mais. "
+             "Hoje, a régua e o retorno vêm de src/regua_contato.py (D-061, régua única da D-068).")
     sys.stdout.reconfigure(encoding="utf-8")
     uplift = pd.read_csv(RAIZ / "saidas" / "uplift_campanha.csv")
     camp = pd.read_parquet(RAIZ / "dados" / "processados" / "campanha_resultados.parquet")

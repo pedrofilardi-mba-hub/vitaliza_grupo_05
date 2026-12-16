@@ -1,4 +1,9 @@
-"""Ranking de risco em 30/09/2026 com o gabarito da D-053 e a separação da D-052.
+"""HISTÓRICO: não roda mais e não alimenta o deck (D-068, D-075).
+Hoje, o ranking de risco vem de src/modelo_churn.py, que grava dados/processados/score_2026-09-30.parquet (D-060).
+Este arquivo é da primeira régua (D-064 e D-065, 01/12/2026) e usa uma versão do modelo de churn
+que não está no repositório (modelo_churn.base_do_corte, LightGBM). Fica guardado como registro.
+
+Ranking de risco em 30/09/2026 com o gabarito da D-053 e a separação da D-052.
 
 Uso, da raiz do projeto (depois de src/limpeza.py): python src/ranking_risco.py
 Gera saidas/ranking_risco_2026-09-30.csv (só user_id e risco; sem e-mail nem nascimento).
@@ -24,6 +29,8 @@ ORCAMENTO_WHATSAPP = 1500  # contatos de WhatsApp por mês (enunciado, seção 0
 
 
 if __name__ == "__main__":
+    sys.exit("Este arquivo é histórico (D-068, D-075) e não roda mais. "
+             "Hoje, o ranking de risco vem de src/modelo_churn.py, que grava dados/processados/score_2026-09-30.parquet (D-060).")
     sys.stdout.reconfigure(encoding="utf-8")
     d = dm.Dados()
     treino = pd.concat([mc.base_do_corte(d, c) for c in CORTES_TREINO], ignore_index=True)

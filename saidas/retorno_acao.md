@@ -1,3 +1,5 @@
+> **Histórico (D-068, D-075):** esta é a primeira régua. O número oficial está em `saidas/regua_contato.md` (D-068).
+
 # Regra de contato e retorno da ação (objetivos 6 e 7)
 
 Gerado por `src/regra_contato.py`. Base: 30/09/2026, 12.503 assinantes no modelo (D-052) + 2.250 na regra à parte. Efeito das mensagens medido na campanha de 10/08 (`saidas/uplift_campanha.md`), na medida `anunciou_saida`. Valores em receita **líquida** e **só o efeito incremental** do contato. **Não inclui o custo de IA generativa** (objetivos 5 e 8), que sai do mesmo orçamento.

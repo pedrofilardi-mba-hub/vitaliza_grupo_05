@@ -712,7 +712,7 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Impacto: `src/ranking_risco.py` e `saidas/ranking_risco_2026-09-30.csv`; objetivo 4 (lista ordenada por risco) e objetivo 6 (quem contatar dentro do teto do CRM).
 
 ## D-064: regra de contato por plano e faixa de risco, com a mensagem de maior ganho líquido
-- Data: 2026-12-01 · Responsável: grupo · Status: proposta
+- Data: 2026-12-01 · Responsável: grupo · Status: substituída pela D-068 (histórico; scripts marcados na D-075)
 - Dimensão: — (decisão, objetivo 6)
 - Contexto: a campanha de 10/08 é o único sorteio da base. Medido como manda a D-038 (cada grupo contra o controle, todos os sorteados, eventos de 10/08 a 30/09), o efeito depende de quem recebe. Entre os mensais, as três mensagens reduzem o anúncio de saída (cupom −7,5 pp, desafio −5,9 pp, conteúdo −3,8 pp). Entre os anuais de risco baixo, conteúdo e cupom **aumentam** o anúncio de saída (+4,1 pp e +6,7 pp). Entre quem já tinha anunciado a saída em 31/07, nenhuma mensagem reduziu a saída. Ver `saidas/uplift_campanha.md`. Os efeitos por plano coincidem com os da D-056 (`saidas/campanha_ago26.md`); aqui a diferença é o recorte por faixa de risco do modelo, no lugar da persona.
 - Decisão:
@@ -727,7 +727,7 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 
 ## D-065: premissas do retorno em reais da regra de contato
 - Atualização: a conversão em saída e o valor do anual foram substituídos pela D-067 (12/12/2026). Os valores abaixo são os anteriores.
-- Data: 2026-12-01 · Responsável: grupo · Status: proposta
+- Data: 2026-12-01 · Responsável: grupo · Status: substituída pela D-068 (histórico; scripts marcados na D-075)
 - Dimensão: — (retorno, objetivo 7)
 - Contexto: o objetivo 7 pede o ganho da regra contra não fazer nada, só com o efeito incremental, em receita líquida, e dentro do orçamento de CRM de R$ 40.000 por mês.
 - Decisão:
@@ -890,4 +890,13 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Efeito na contagem: 0; não muda quem recebe, só o texto.
 - Impacto: Slide 5 (briefing completo e custo); Slide 6 (checagens de LGPD); app da atividade 4.5 (mostra a variante da persona); orçamento (custo da IA quase nulo, revisão humana fora da conta).
 
-
+## D-075: os scripts da primeira régua (uplift.py, ranking_risco.py, regra_contato.py) ficam como histórico e param com aviso
+- Data: 2026-12-16 · Responsável: Pedro Filardi · Status: proposta
+- Participantes: proposta Pedro Filardi, preparada com o Claude, a partir de um aviso que chegou ao Pedro antes da entrega · revisão Henrique Barbosa (autor dos scripts) · decidida em: PR
+- Dimensão: — (reprodutibilidade do repositório)
+- Contexto: `src/uplift.py` e `src/ranking_risco.py` chamam `modelo_churn.base_do_corte`, que nunca entrou no repositório, e usam um LightGBM e um formato de `matriz` que não existem mais no `src/modelo_churn.py` (o modelo escolhido é o XGBoost, D-060). `src/regra_contato.py` depende das saídas dos dois. Quem roda qualquer um deles vê um erro.
+- Decisão: os três ficam no repositório como registro da primeira régua (D-064 e D-065), com um aviso no topo e uma parada logo no início, que diz qual arquivo os substituiu: `src/campanha.py` (efeito da campanha, D-056), `src/modelo_churn.py` (nota de risco, D-060) e `src/regua_contato.py` (régua e retorno, D-061 e D-068). As D-064 e D-065 passam a "substituída pela D-068", como a D-068 já dizia.
+- Motivo: a D-068 já tinha decidido que a primeira régua é histórico e não alimenta o deck. Recriar a função faria os scripts gerarem números diferentes dos decididos.
+- Alternativas consideradas: (A) recriar `base_do_corte` e adaptar os scripts ao modelo atual: descartada, porque produziria uma segunda régua com outros números; (B) apagar os scripts: descartada, porque o registro de quem fez o quê conta na avaliação.
+- Efeito na contagem: 0. Nenhum número do deck, do painel, do app ou da API usa esses scripts.
+- Impacto: `src/uplift.py`, `src/ranking_risco.py`, `src/regra_contato.py`; os arquivos já gerados em `saidas/` (uplift_campanha, ranking_risco, regra_contato, retorno_acao) ficam como registro.
