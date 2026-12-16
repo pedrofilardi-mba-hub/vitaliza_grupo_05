@@ -1,6 +1,6 @@
 # Personas da Vitaliza
 
-Quatro personas e um grupo à parte, a partir da segmentação escolhida (D-054) com a correção dos Parados (D-070). "O atleta" junta Intensos e Longões (D-055). Os **Parados** não viram persona: a régua não fala com eles ("não acordar"), então eles aparecem como **grupo à parte** (D-073, proposta).
+Quatro personas e um grupo à parte, a partir da segmentação escolhida (D-054) com a correção dos Parados (D-070). "O atleta" junta Intensos e Longões (D-055). Os **Parados** não viram persona: a régua não fala com eles ("não acordar"), então eles aparecem como **grupo à parte** (D-073, aceita).
 
 Cada cartão começa por **quem é** a pessoa (como treina, de onde veio, o que quer) e só depois mostra a saída. A persona muda o **tom** da mensagem; quem recebe, por qual canal e com qual oferta é decidido pela régua (`docs/playbook_regua.md`, D-068 e D-069). Os exemplos de mensagem vêm dos textos aprovados no roteiro da IA (`docs/roteiro_mensagem.md`, D-074) e seguem a lista "nunca dizer": sem números da meta (ainda não definidos), sem recurso que o app não tem, sem promessa de resultado e sem insinuar que a pessoa parou.
 
@@ -22,7 +22,7 @@ Cada cartão começa por **quem é** a pessoa (como treina, de onde veio, o que 
 | **Quem treina em casa** | Treina em vídeo, com regularidade, buscando saúde e bem-estar | 28,7% | 10,5% (a menor) | 20% | 29% | 124 |
 | *Parados (grupo à parte)* | *Anual antigo que não treina há meses* | *5,0%* | *10,7%* | *3%* | *4%* | *483 sem contato* |
 
-As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das personas somam **920 pessoas hoje**, dentro do teto de **1.500 WhatsApps por mês** do CRM. Todo gatilho vale só para quem treinou nos últimos 30 dias, a mesma linha da régua: quem passou disso está no "não acordar" (veja o quadro dos Parados). Os **2.250** que já desligaram a renovação seguem a regra à parte (D-052).
+As quatro personas e o grupo à parte cobrem 100% da base. Os gatilhos das personas somam **920 pessoas hoje**: o gatilho diz quando e com que tom falar com cada persona. Quem recebe WhatsApp não é decidido pelo gatilho, e sim pela nota de risco: os **1.500 de maior nota** (D-069). Todo gatilho vale só para quem treinou nos últimos 30 dias, a mesma linha da régua: quem passou disso está no "não acordar" (veja o quadro dos Parados). Os **2.250** que já desligaram a renovação seguem a regra à parte (D-052).
 
 ---
 
