@@ -810,8 +810,8 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Impacto: régua única (3.3, D-061), plano de 10 semanas (4.2), app (4.5), Slides 4 e 5.
 
 ## D-070: quem não treinou nos 3 meses vira o grupo "Parados", antes do K-means
-- Data: 2026-12-12 · Responsável: Mario · Status: proposta (rascunho, aguardando revisão)
-- Participantes: proposta Mario · revisão Henrique · decidida em <PR ou reunião>
+- Data: 2026-12-12 · Responsável: Mario · Status: aceita (aprovada pelo Henrique no PR nº 6)
+- Participantes: proposta Mario · revisão Henrique · decidida em PR nº 6, 12/12/2026
 - Definição de parado combinada entre Mario e Henrique em 2026-12-12: zero treinos nos 3 meses antes do corte.
 - Dimensão: — (segmentação, objetivo 3; correção pedida na avaliação da entrega parcial)
 - Contexto: na D-054, quem não treinou nenhuma vez de julho a setembro (737 assinantes, 5,0% da base de 30/09) não tinha "minutos por treino", e o código punha nesse buraco a mediana de todos (43 minutos). Para quem não treinou em 2026 (176 dos 737), o "% ao ar livre" também recebia a mediana (75%). O K-means via essas pessoas como "treina pouco, 43 minutos, na rua": 548 dos 737 caíram na "Rua no ritmo leve", 152 no "Treino em casa" e 37 nos "Novatos". Os professores apontaram que a "Rua no ritmo leve" juntava quem parou de vez e quem só desacelerou.
@@ -821,8 +821,8 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Efeito na contagem: 14.753 assinantes → 737 Parados + 14.016 no K-means. Grupos: Novatos 3.002 (=) · Treino em casa 4.233 (antes 4.392) · Rua no ritmo leve 3.880 (antes 4.165) · Intensos 2.088 (antes 2.359) · Longões 813 (antes 835) · Parados 737. Entre quem treinou, 408 (2,9%) mudaram de grupo, dos quais 280 Intensos viraram Rua no ritmo leve: sem os zeros, o centro da Rua subiu e a fronteira com os Intensos passou de cerca de 2,5 para cerca de 2,75 treinos por semana; quem mudou treina 2,85 vezes por semana (mediana) e estava colado na fronteira. Saída em 60 dias (31/05): Novatos 19,0% · Treino em casa 10,5% · Rua no ritmo leve 14,0% (antes 13,6%) · Intensos 18,6% (antes 17,9%) · Longões 14,9% (antes 15,5%) · Parados 10,7%. Cotovelo (inércia de 3 a 7 grupos) e silhueta lado a lado em `saidas/clusters.md`: o cotovelo não é nítido e as silhuetas de 4 e 5 grupos empatam (0,242 e 0,240); fica 5 pela estabilidade e pelo sentido de negócio.
 - Impacto: D-054 (o cenário continua; muda quem entra no K-means); D-055 e `docs/personas.md` (atividade 4.4: a persona da "Rua no ritmo leve" muda e os Parados pedem um cartão próprio); `src/personas.py` e `src/campanha.py` refazem a segmentação sozinhos e precisam da mesma regra; `docs/painel.html` lê `saidas/clusters_final.json`.
 ## D-071: o % ao ar livre da segmentação continua em jan-set, e não em jul-set
-- Data: 2026-12-12 · Responsável: Mario · Status: proposta (rascunho, aguardando revisão)
-- Participantes: proposta Mario · revisão Henrique · decidida em <PR ou reunião>
+- Data: 2026-12-12 · Responsável: Mario · Status: aceita (aprovada pelo Henrique no PR nº 6)
+- Participantes: proposta Mario · revisão Henrique · decidida em PR nº 6, 12/12/2026
 - Dimensão: — (segmentação, objetivo 3; item 2 da parte do Mario no plano de trabalho)
 - Contexto: na segmentação (D-054, com a D-070), os treinos por semana e os minutos por treino usam jul-set/2026, mas o % ao ar livre usa jan-set/2026. O plano de trabalho propôs igualar as janelas, e o Charles deixou no notebook uma prévia do % ao ar livre em jul-set (opção B), com a decisão para a frente de segmentação. Testamos as duas janelas em `src/clusters_janela_ar_livre.py`, com os Parados já separados e o resto igual.
 - Decisão: manter o % ao ar livre em jan-set (31/05: jan-mai). As outras variáveis continuam como estão.
