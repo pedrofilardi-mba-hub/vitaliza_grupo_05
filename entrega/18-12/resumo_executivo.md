@@ -3,6 +3,12 @@
 Grupo 05 · MBA em IA e Dados para Negócios (Inteli) · entrega final de 18/12/2026
 Base: 14.753 assinantes ativos em 30/09/2026. Números do case (versão 1); a fonte de cada um está no fim.
 
+## O que a base revela
+
+- A Vitaliza perde **6,6% dos assinantes por mês**, e **novatos e atletas são 40% da base e 54% das saídas**.
+- O teste de agosto mostra que **o desafio sem cupom reduz a saída**, e que **mandar mensagem para quem parou de treinar faz sair mais**.
+- Um modelo de risco acha **o dobro de quem sai** em comparação com o acaso, o que permite gastar o canal caro só nos 1.500 de maior risco.
+
 ## A decisão que pedimos à diretoria
 
 **Começar já o Caminho A: o desafio de 6 semanas por push e e-mail, sem cupom, para os 11.762 ativos, e testar o WhatsApp só nos 1.500 de maior risco (nota a partir de 26,7%), com 300 deles sem WhatsApp para medir o efeito.** Quem está há mais de 30 dias sem treinar não recebe nada. A régua custa R$ 718 por onda e preserva de R$ 21,3 mil a R$ 57,7 mil de margem.
@@ -15,12 +21,12 @@ A Vitaliza perde **6,6% dos assinantes por mês**: 924 saídas por mês, em méd
 
 Separamos os assinantes pelo **comportamento**, sem usar quem saiu, em quatro personas e um grupo à parte:
 
-| Persona | % da base | Saída em 60 dias | O que diz algo a ela |
+| Persona | % da base | Saída em 60 dias | O tom da mensagem |
 |---|---|---|---|
-| O novato que ainda está chegando | 20,3% | 19,0% | Criar o hábito nas primeiras semanas |
-| O atleta (treina muito ou longe) | 19,7% | 17,8% | A próxima meta depois da prova |
-| O corredor de rua no ritmo leve | 26,3% | 14,0% | Voltar ao ritmo antes de parar |
-| Quem treina em casa | 28,7% | 10,5% | Variedade e bem-estar |
+| O novato que ainda está chegando | 20,3% | 19,0% | Criar o hábito, com uma meta curta |
+| O atleta (treina muito ou longe) | 19,7% | 17,8% | A próxima meta |
+| O corredor de rua no ritmo leve | 26,3% | 14,0% | O próprio ritmo, ao ar livre |
+| Quem treina em casa | 28,7% | 10,5% | Uma rotina guiada, na sala |
 | Parados (grupo à parte) | 5,0% | 10,7% | Nada: 34,5% deles já desligaram a renovação |
 
 **Novatos e atletas são 40% da base e 54% das saídas.** A persona muda o tom da mensagem; quem recebe, por qual canal e com qual oferta é decidido pela régua.
@@ -37,7 +43,7 @@ A campanha de 10/08 sorteou três mensagens e deixou um grupo sem nada. Comparan
 
 - **O desafio reduz a saída** no mensal e no anual, sem custo de desconto.
 - **O cupom não compensa:** o desconto vai para quem ficaria de qualquer jeito, e no anual ele aumentou a saída.
-- **Mensagem para quem está parado faz sair:** de 8% para cerca de 30%. A mensagem lembra a pessoa de que paga por algo que não usa. Por isso, "não acordar".
+- **Mensagem para quem está parado faz sair:** cerca de 30% saíram, contra 8% no grupo sem mensagem. A mensagem provavelmente lembra a pessoa de que paga por algo que não usa. Por isso, "não acordar".
 
 ## 5. Caminho A × B
 
