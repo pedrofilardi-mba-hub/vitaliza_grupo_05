@@ -11,6 +11,7 @@ docs/case/
 # Chaves de API e configurações locais
 .env
 .env.*
+!.env.exemplo
 
 # Ambiente Python
 .venv/

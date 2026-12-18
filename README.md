@@ -69,6 +69,26 @@ Nas próximas vezes, basta ativar o ambiente (a segunda linha do passo 3) e roda
 - **Trabalhe nos seus próprios arquivos**, por exemplo um notebook por pessoa ou por objetivo. Duas pessoas editando o mesmo notebook geram conflitos difíceis de resolver.
 - **Chaves de API** (para a IA generativa) vão num arquivo `.env` na raiz do projeto. Ele nunca sobe para o GitHub.
 
+## O app e a API (atividade 4.5)
+
+Os dois mostram o mesmo resultado para cada assinante ativo em 30/09/2026: **o risco de sair, o que fazer e o que dizer**. As regras ficam num lugar só, `src/servico.py`, e o app e a API usam esse mesmo arquivo.
+
+**O app** é para pessoas. Você escolhe um assinante e vê o risco, a ação e o texto, do jeito que a pessoa receberia. Para abrir, com o ambiente ativado:
+
+```
+marimo run app\app.py
+```
+
+Sem chave de API, o app mostra o texto já aprovado pelo revisor. Com a chave no `.env` (`ANTHROPIC_API_KEY=...`), o botão verde pede à IA um texto novo, por cerca de R$ 0,40.
+
+**A API** é para outros sistemas, como o CRM e o disparador. Ela não está publicada; roda na sua máquina:
+
+```
+uvicorn api.main:app --port 8000
+```
+
+Ela exige uma chave de acesso: copie `.env.exemplo` para `.env` e preencha `VITALIZA_API_CHAVE`. A documentação interativa abre em http://localhost:8000/docs; clique em **Authorize** e cole a chave. O guia completo, com exemplos, erros, segurança e o caminho para publicar, está em `docs/api.md`. Os testes rodam com `python -m pytest tests`.
+
 ## Pastas
 
 | Pasta | O que vai nela |
