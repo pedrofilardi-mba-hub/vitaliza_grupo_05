@@ -300,12 +300,15 @@ ax.set_xlabel('número de grupos'); ax.set_ylabel('silhueta'); ax.set_ylim(0); a
 plt.tight_layout(); plt.show()"""),
     md("""**Para o negócio:** a silhueta cai quando entram mais variáveis, e o plano (0 ou 1) infla a silhueta dos cenários que o usam, porque divide a base em "mensal × anual", algo que já sabíamos. O grupo escolheu o **cenário escolhido** (5 variáveis de comportamento, sem o plano, 5 grupos): é o único que isola os novatos, é estável (0,95) e gera grupos que cabem numa frase. Processo completo em `saidas/clusters_cenarios.md` e na D-054."""),
 
-    md("""## 4. Os 5 grupos
+    md("""## 4. Os grupos: 5 do K-means e os Parados
 
-**O que vamos ver:** o "DNA" de cada grupo, ou seja, o centro do grupo nas 5 variáveis do cálculo, na escala padronizada (0 = média da base)."""),
+Antes do K-means, quem não treinou nenhuma vez nos 3 meses antes do corte (737 assinantes) vira o grupo **Parados**, por regra (D-070): sem treino não existe "minutos por treino". Os outros 14.016 formam os 5 grupos do K-means.
+
+**O que vamos ver:** o "DNA" de cada grupo do K-means, ou seja, o centro do grupo nas 5 variáveis do cálculo, na escala padronizada (0 = média da base). Os Parados não aparecem neste gráfico porque não passaram pelo K-means."""),
     code("""S = json.loads((SAIDAS / 'clusters_final.json').read_text(encoding='utf-8'))   # gerado por src/clusters.py
 G = pd.DataFrame(S['grupos']).set_index('nome')
-z = pd.DataFrame(G.centro_z.tolist(), index=G.index).rename(columns=S['nomes_vars'])
+GK = G[G.centro_z.notna()]   # os Parados (D-070) não passam pelo K-means
+z = pd.DataFrame(GK.centro_z.tolist(), index=GK.index).rename(columns=S['nomes_vars'])
 fig, ax = plt.subplots(figsize=(8, 3.6))
 im = ax.imshow(z.values, cmap='RdYlGn', vmin=-2, vmax=2, aspect='auto')
 ax.set_xticks(range(z.shape[1]), z.columns, rotation=20, ha='right'); ax.set_yticks(range(len(z)), z.index)
@@ -346,7 +349,7 @@ axs[1].axhline(base, ls='--', color='k'); axs[1].text(4.4, base, f' média {pct(
 axs[1].yaxis.set_major_formatter(lambda v, _: f'{v:.0%}'); axs[1].set_title('Saída em 60 dias (31/05), com IC de 95%'); axs[1].tick_params(axis='x', rotation=15)
 plt.tight_layout(); plt.show()
 display(pd.DataFrame({'saída': H.taxa.map(pct), 'mensal': H.mensal_taxa.map(pct), 'anual': H.anual_taxa.map(pct), '% das saídas': H.pct_dos_desligamentos.map(pct), 'n (31/05)': H.n}))"""),
-    md("""**Para o negócio:** a saída vai de **10,5%** (treino em casa) a **19,0%** (novatos), e os intervalos de confiança dos extremos não se tocam: a diferença é real. Os novatos são 20% da base e 28% das saídas. A surpresa são os **intensos** (17,9%): treinar muito não garante ficar.
+    md("""**Para o negócio:** a saída vai de **10,5%** (treino em casa) a **19,0%** (novatos), e os intervalos de confiança dos extremos não se tocam: a diferença é real. Os novatos são 20% da base e 28% das saídas. A surpresa são os **intensos** (18,6%): treinar muito não garante ficar. Os **Parados** parecem fiéis (10,7%), mas a conta não mostra que 34,5% deles (254) já tinham desligado a renovação em 30/09, e quem já desligou fica fora das contas de saída (D-052).
 
 ### O que pesa na saída dentro de cada grupo
 
@@ -364,7 +367,7 @@ display(pd.DataFrame({'% base em 30/09': G.pct.map(pct), '% base em 31/05 (mesma
 
 ## 5. As 4 personas (D-055)
 
-**O que vamos ver:** os 5 grupos viram 4 personas ("O atleta" junta intensos e longões). Para cada uma, a saída, o peso e quantas pessoas estão **hoje** com o sinal de alerta da persona (sem quem já anunciou a saída)."""),
+**O que vamos ver:** os 5 grupos do K-means viram 4 personas ("O atleta" junta intensos e longões, D-055); os Parados ficam como grupo à parte, porque a régua não fala com eles (D-073). Para cada uma, a saída, o peso e quantas pessoas estão **hoje** com o sinal de alerta da persona (sem quem já anunciou a saída)."""),
     code("""PE = json.loads((SAIDAS / 'personas.json').read_text(encoding='utf-8'))   # gerado por src/personas.py
 tab = pd.DataFrame([{'persona': p['persona'], 'grupos': ' + '.join(p['grupos']), '% base': pct(p['pct']), 'saída 60d': pct(p['saida']),
                      '% das saídas': pct(p['pct_das_saidas']), '% receita mensal': pct(p['mrr_pct']), 'com gatilho hoje': p['gatilho']['n'],
