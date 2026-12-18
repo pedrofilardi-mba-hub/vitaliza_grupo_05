@@ -55,7 +55,7 @@ Os números do slide 35 da Aula 2 foram reproduzidos:
   - O resumo conta de 69% a 70% do detalhe, todo mês, de forma estável.
   - Em 60% dos pares pessoa-mês as contagens batem; nos outros 40%, o resumo tem menos. Em 1 de cada 4 pares, ele conta no máximo 27% dos treinos do detalhe.
   - Os minutos coincidem em menos de 1% dos casos.
-  - Testei 4 explicações, e nenhuma reproduz o resumo: só treinos do app; sem treinos de duração zero; sem as 9.383 duplicatas app × relógio da Aula 2; separando ar livre e vídeo.
+  - Testamos 4 explicações, e nenhuma reproduz o resumo: só treinos do app; sem treinos de duração zero; sem as 9.383 duplicatas app × relógio da Aula 2; separando ar livre e vídeo.
   - Há 2.205 pares pessoa-mês com treino no detalhe e sem linha no resumo.
   - O dicionário diz que o resumo "esconde o que aconteceu dentro do mês" e indica o detalhe como a fonte para 2026.
 - **Opções:**
