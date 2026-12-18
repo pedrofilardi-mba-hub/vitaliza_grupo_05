@@ -1,5 +1,7 @@
 # Vitaliza · Grupo 05 · Entrega de 15/11/2026 (semana 5)
 
+> **Nota de 09/12/2026:** esta pasta guarda o que foi entregue na parcial. Para não haver duas cópias que se desencontram, o notebook e o painel saíram daqui e ficam num lugar só: o notebook em `notebooks/eda_segmentacao.ipynb` e o painel em `docs/painel.html`. A versão exata entregue em 07/11 está marcada no repositório como `entrega-parcial-2026-11-07`.
+
 MBA em IA e Dados para Negócios (Inteli) · Módulo 2 · Segmentação e EDA.
 
 **Em uma frase:** os 14.753 assinantes ativos da Vitaliza se dividem em 5 grupos de comportamento, que viram 4 personas. Agir já sobre o novato e o atleta mira 56% das saídas, concentradas em 42% da base.
