@@ -1,4 +1,9 @@
-"""Efeito (uplift) de cada mensagem da campanha de 10/08/2026 sobre a saída (objetivo 6, D-038).
+"""HISTÓRICO: não roda mais e não alimenta o deck (D-068, D-075).
+Hoje, o efeito da campanha vem de src/campanha.py (D-056).
+Este arquivo é da primeira régua (D-064 e D-065, 01/12/2026) e usa uma versão do modelo de churn
+que não está no repositório (modelo_churn.base_do_corte, LightGBM). Fica guardado como registro.
+
+Efeito (uplift) de cada mensagem da campanha de 10/08/2026 sobre a saída (objetivo 6, D-038).
 
 Uso, da raiz do projeto (depois de src/limpeza.py): python src/uplift.py
 Gera saidas/uplift_campanha.csv e saidas/uplift_campanha.md.
@@ -114,6 +119,8 @@ def texto(t):
 
 
 if __name__ == "__main__":
+    sys.exit("Este arquivo é histórico (D-068, D-075) e não roda mais. "
+             "Hoje, o efeito da campanha vem de src/campanha.py (D-056).")
     sys.stdout.reconfigure(encoding="utf-8")
     d = dm.Dados()
     c = resultados(d)
