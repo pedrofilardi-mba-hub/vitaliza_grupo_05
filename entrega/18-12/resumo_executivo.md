@@ -74,7 +74,7 @@ Para empatar com A no cenário provável, B teria de evitar 116% dos desligament
 
 | Risco | Plano B |
 |---|---|
-| Dos 10% de maior nota, 23 em cada 100 saem (11 na base), e o modelo perde força com o tempo | Precisão medida na semana 5; se cair abaixo do limite fixado na semana 0 (proposta: 17%), volta à nota anterior |
+| Dos 10% de maior nota, 23 em cada 100 saem (11 na base), e o modelo perde força com o tempo | Precisão medida na semana 5; se cair abaixo de 17% (D-076), volta à nota anterior |
 | O WhatsApp não tem efeito | Decide na semana 9; os R$ 480 por mês vão para o resgate |
 | O desafio para de funcionar no mensal | Cupom de 30%, que também reduziu a saída em agosto |
 | O orçamento aperta | Corta o atendimento, depois o WhatsApp; push e e-mail ficam |

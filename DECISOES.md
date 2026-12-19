@@ -900,3 +900,14 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Alternativas consideradas: (A) recriar `base_do_corte` e adaptar os scripts ao modelo atual: descartada, porque produziria uma segunda régua com outros números; (B) apagar os scripts: descartada, porque o registro de quem fez o quê conta na avaliação.
 - Efeito na contagem: 0. Nenhum número do deck, do painel, do app ou da API usa esses scripts.
 - Impacto: `src/uplift.py`, `src/ranking_risco.py`, `src/regra_contato.py`; os arquivos já gerados em `saidas/` (uplift_campanha, ranking_risco, regra_contato, retorno_acao) ficam como registro.
+
+## D-076: o modelo volta à nota anterior se a precisão nos 10% de maior nota cair abaixo de 17%
+- Data: 2026-12-19 · Responsável: Henrique Barbosa · Status: aceita (confirmada pelo Henrique; Pedro e Felipe ao revisar o PR)
+- Participantes: proposta do Claude (documento `docs/validacao_e_premissas.md`, a partir de um apontamento do peer review do deck) · confirmação Henrique Barbosa · decidida em PR
+- Dimensão: — (monitoramento do modelo)
+- Contexto: o plano de 10 semanas (D-072) dizia que o modelo volta à nota anterior se a precisão nos 10% de maior nota "caiu muito abaixo de 22,7%", sem número. Sem limite, a regra não tinha como ser aplicada na semana 5.
+- Decisão: limite de **17%**. Na semana 5, com o modelo retreinado com outubro, se a precisão nos 10% de maior nota ficar abaixo de 17%, volta-se à nota anterior e investiga-se.
+- Motivo: 17% fica a meio caminho entre a taxa da base (11,3%, o que se acertaria sem modelo) e a precisão de hoje (22,7%). Abaixo disso, o topo da lista já perdeu mais da metade do ganho sobre a base.
+- Alternativas consideradas: (A) manter "muito abaixo de 22,7%": descartada, porque não dá para decidir com um número vago; (B) limite igual à taxa da base (11,3%): descartada, porque só dispararia depois de o modelo já ter deixado de ser útil.
+- Efeito na contagem: 0. Nenhum número do deck muda; só fixa o gatilho de uma regra do plano.
+- Impacto: `docs/plano_10_semanas.md` (plano B, semana 5); `entrega/18-12/resumo_executivo.md`; slide 6 do deck; `docs/validacao_e_premissas.md`.
