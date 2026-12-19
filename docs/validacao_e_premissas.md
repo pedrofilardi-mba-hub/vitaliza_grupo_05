@@ -89,12 +89,14 @@ Dados de treino e frequência pedem cuidado (LGPD, art. 11), e a nota é uma dec
 2. Confirmar a **necessidade de cada dado** que a IA recebe (hoje: primeiro nome, tipo de treino favorito e semanas de casa).
 3. Conferir o **texto de descadastro** e o caminho para pedir revisão da decisão.
 
-## 7. Texto sugerido para os slides
+## 7. Trocas feitas nos slides
 
-| Slide | Trocar | Por |
+Já aplicadas em `entrega/18-12/board_deck_vitaliza.pdf`. As páginas do PDF são imagens com uma camada de texto, então as linhas trocadas foram refeitas em Arial, parecida com a fonte original, mas não idêntica. Se o Felipe tiver o arquivo editável, vale reaplicar as trocas lá para manter a fonte.
+
+| Slide | Antes | Depois |
 |---|---|---|
-| 1 | "6,6% da base" | "6,6% ao mês: média de jan a set/2026 sobre a base de cada mês (cerca de 14 mil)" |
-| 4 e marcos | "os 1.500 recebem WhatsApp… WhatsApp para 1.200" | "1.500 elegíveis · 1.200 recebem WhatsApp · 300 sorteados ficam de controle" |
-| 6 | "O modelo acerta 1 em 5" | "Dos 10% de maior nota, 23 em 100 saem (11 em 100 na base)" |
-| 6 | "se cair, volta à nota anterior" | "se a precisão nos 10% de maior nota cair abaixo do limite fixado na semana 0 (proposta: 17%)" |
-| 6 | "LGPD: base legal clara" | "LGPD: base legal validada com o jurídico antes do primeiro envio" |
+| 1 | (nada sobre o denominador) | Nota: "o 6,6% é a média de jan a set/2026 sobre a base de cada mês (cerca de 14 mil assinantes); os 14.753 são a base de 30/09/2026" |
+| 4 | "os 1.500 ativos de maior risco recebem WhatsApp, e 300 sorteados ficam de controle" | "dos 1.500 ativos de maior risco, 1.200 recebem WhatsApp e 300 sorteados são o controle" (os marcos já diziam 1.200) |
+| 6 | "O modelo acerta 1 em 5 e perde força com o tempo" | "Perde força; no topo, 23 em 100 saem (11 na base)" |
+| 6 | "Precisão medida na semana 5; se cair, volta à nota anterior" | "Precisão na semana 5; abaixo de 17%, volta à nota anterior" (17% é proposta, a confirmar pelo grupo) |
+| 6 | "reter o assinante precisa de base legal clara" | "reter o assinante exige base legal validada pelo jurídico antes do envio" |
