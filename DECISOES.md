@@ -891,8 +891,8 @@ Decisões de qualidade de dados ("limpar é decidir": corrigir, remover ou marca
 - Impacto: Slide 5 (briefing completo e custo); Slide 6 (checagens de LGPD); app da atividade 4.5 (mostra a variante da persona); orçamento (custo da IA quase nulo, revisão humana fora da conta).
 
 ## D-075: os scripts da primeira régua (uplift.py, ranking_risco.py, regra_contato.py) ficam como histórico e param com aviso
-- Data: 2026-12-16 · Responsável: Pedro Filardi · Status: proposta
-- Participantes: proposta Pedro Filardi, preparada com o Claude, a partir de um aviso que chegou ao Pedro antes da entrega · revisão Henrique Barbosa (autor dos scripts) · decidida em: PR
+- Data: 2026-12-16 · Responsável: Pedro Filardi · Status: aceita (aprovada pelo Henrique no PR nº 15)
+- Participantes: proposta Pedro Filardi, preparada com o Claude, a partir de um aviso que chegou ao Pedro antes da entrega · revisão Henrique Barbosa (autor dos scripts; rodou os três scripts e conferiu o texto) · decidida em PR nº 15, 18/12/2026
 - Dimensão: — (reprodutibilidade do repositório)
 - Contexto: `src/uplift.py` e `src/ranking_risco.py` chamam `modelo_churn.base_do_corte`, que nunca entrou no repositório, e usam um LightGBM e um formato de `matriz` que não existem mais no `src/modelo_churn.py` (o modelo escolhido é o XGBoost, D-060). `src/regra_contato.py` depende das saídas dos dois. Quem roda qualquer um deles vê um erro.
 - Decisão: os três ficam no repositório como registro da primeira régua (D-064 e D-065), com um aviso no topo e uma parada logo no início, que diz qual arquivo os substituiu: `src/campanha.py` (efeito da campanha, D-056), `src/modelo_churn.py` (nota de risco, D-060) e `src/regua_contato.py` (régua e retorno, D-061 e D-068). As D-064 e D-065 passam a "substituída pela D-068", como a D-068 já dizia.

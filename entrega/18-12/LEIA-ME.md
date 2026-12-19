@@ -4,6 +4,7 @@ Atividades 3.5, 5.1 e 5.2 · dono: Felipe · revisor: Pedro (e cada colega confe
 
 - **Deck:** `board_deck_vitaliza.pdf` (6 slides).
 - **Resumo executivo:** `resumo_executivo.md` (2 páginas, atividade 5.2).
+- **Validação do modelo, premissas do retorno e reconciliação dos números:** `docs/validacao_e_premissas.md`, com o texto sugerido para ajustar os slides 1, 4 e 6.
 - **Versão editável:** https://claude.ai/artifact/UNNnmPDoQaCqaa8tFraNiY
 
 ## De onde vem cada slide
