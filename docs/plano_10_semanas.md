@@ -31,7 +31,7 @@ Quem executa: **CRM** (envios e listas), **Dados** (sorteios, retreino do modelo
 
 | Semana | Datas | O que acontece | Quem |
 |---|---|---|---|
-| 0 | até 30/10 | Lista da recuperação atualizada (sai quem já parou de pagar, entra quem desligou depois de 30/09). Sorteios, nesta ordem: 300 dos 1.500 sem WhatsApp; 10% dos demais ativos sem contato; grupos da régua de recuperação. Listas carregadas no CRM. **Antes do primeiro envio:** validar a base legal e a necessidade de cada dado com o jurídico ou o encarregado de dados, e fixar o limite de queda do modelo (`docs/validacao_e_premissas.md`) | Dados, CRM, jurídico |
+| 0 | até 30/10 | Lista da recuperação atualizada (sai quem já parou de pagar, entra quem desligou depois de 30/09). Sorteios, nesta ordem: 300 dos 1.500 sem WhatsApp; 10% dos demais ativos sem contato; grupos da régua de recuperação. Listas carregadas no CRM. **Antes do primeiro envio:** validar a base legal e a necessidade de cada dado com o jurídico ou o encarregado de dados, e registrar o limite de queda do modelo (17%, D-076) | Dados, CRM, jurídico |
 | 1 | 02/11 a 08/11 | **Onda 1 começa:** 1º push do desafio de 6 semanas e e-mail para os ativos; WhatsApp para 1.200. **Recuperação:** teste de resgate começa para os anuais que treinam (quem está sem treinar não recebe nada) | CRM, Atendimento |
 | 2 | 09/11 a 15/11 | 2º push do desafio. Recuperação: segue o teste; entra quem desligou a renovação na semana | CRM |
 | 3 | 16/11 a 22/11 | 3º push. Primeira leitura dos números (só acompanhamento, sem decidir) | CRM, Dados |
@@ -69,7 +69,7 @@ A métrica principal é **quem desligou a renovação**, a mesma coisa que o mod
 | | ficou no meio | Inconclusivo: segue em janeiro e decide com novembro e dezembro juntos, que dobram os grupos |
 | Recuperação (semana 4) | uma oferta trouxe mais gente de volta que o grupo sem contato, pagando o custo | Ela vira regra para todos que desligarem a renovação |
 | | nenhuma oferta pagou o custo | Fica só o lembrete por push e e-mail, que quase não custa |
-| Modelo (semana 5) | a precisão nos 10% de maior nota caiu abaixo do limite fixado na semana 0 (hoje 22,7%; proposta de limite: 17%) | Volta ao modelo anterior e investiga antes de usar a nova nota |
+| Modelo (semana 5) | a precisão nos 10% de maior nota caiu abaixo de 17% (hoje 22,7%; D-076) | Volta ao modelo anterior e investiga antes de usar a nova nota |
 | IA (fim da onda 2) | a mensagem da IA não reduz a saída em relação ao texto fixo | Fica o texto fixo, que é mais barato |
 
 **Por que cerca de 9 pontos:** com 1.200 contra 300, só o acaso já faz os grupos diferirem alguns pontos. Abaixo disso, não dá para separar efeito de sorte (conta em `saidas/nota_corte.md`).

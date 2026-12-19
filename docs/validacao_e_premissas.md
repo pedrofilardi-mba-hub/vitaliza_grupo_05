@@ -52,7 +52,7 @@ O XGBoost foi escolhido no empate técnico com a Random Forest (3 pessoas de dif
 
 - **Métrica:** a precisão nos 10% de maior nota, hoje de 22,7%, comparada com o grupo sem contato.
 - **Quando:** na semana 5 do plano, com o modelo retreinado com outubro (D-072).
-- **Limite:** o plano diz só "muito abaixo de 22,7%". **Falta o grupo fixar um número antes da semana 0.** Sugestão para decidir: voltar à nota anterior se a precisão cair abaixo de 17%, o ponto no meio entre a taxa da base (11,3%) e a de hoje (22,7%). É uma proposta, e não uma decisão.
+- **Limite:** 17%, decidido na D-076: se a precisão nos 10% de maior nota ficar abaixo disso na semana 5, volta-se à nota anterior. É o ponto no meio entre a taxa da base (11,3%) e a de hoje (22,7%).
 
 ## 4. Premissas das contas de retorno
 
@@ -98,5 +98,5 @@ Já aplicadas em `entrega/18-12/board_deck_vitaliza.pdf`. As páginas do PDF sã
 | 1 | (nada sobre o denominador) | Nota: "o 6,6% é a média de jan a set/2026 sobre a base de cada mês (cerca de 14 mil assinantes); os 14.753 são a base de 30/09/2026" |
 | 4 | "os 1.500 ativos de maior risco recebem WhatsApp, e 300 sorteados ficam de controle" | "dos 1.500 ativos de maior risco, 1.200 recebem WhatsApp e 300 sorteados são o controle" (os marcos já diziam 1.200) |
 | 6 | "O modelo acerta 1 em 5 e perde força com o tempo" | "Perde força; no topo, 23 em 100 saem (11 na base)" |
-| 6 | "Precisão medida na semana 5; se cair, volta à nota anterior" | "Precisão na semana 5; abaixo de 17%, volta à nota anterior" (17% é proposta, a confirmar pelo grupo) |
+| 6 | "Precisão medida na semana 5; se cair, volta à nota anterior" | "Precisão na semana 5; abaixo de 17%, volta à nota anterior" (17%, D-076) |
 | 6 | "reter o assinante precisa de base legal clara" | "reter o assinante exige base legal validada pelo jurídico antes do envio" |
