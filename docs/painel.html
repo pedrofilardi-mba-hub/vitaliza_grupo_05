@@ -871,79 +871,6 @@ details.deep[open]>summary::before{content:"－"}
 </footer>
 </div>
 
-<script type="text/plain" id="pKmeans">
-Você vai me ajudar a construir o modelo de churn do projeto Vitaliza (objetivo 4, entrega de 18/12), na pasta vitaliza_grupo_05. Explique cada passo em português simples e peça minha confirmação antes de gravar arquivos.
-
-Antes de começar:
-- Leia o AGENTS.md, as decisões D-052 a D-055 no DECISOES.md, saidas/dimensoes_leitura.md, saidas/motivos_leitura.md e src/dimensoes.py.
-- Atualize o projeto (git pull). Se a pasta dados/processados estiver vazia, rode com o Python do .venv, nesta ordem: src\limpeza.py, src\base_integrada.py, src\dimensoes.py, src\clusters.py.
-- Nunca altere nada em dados/brutos/. Não use e-mail nem data de nascimento. Nada medido depois da data de cada corte entra no modelo (nem o status de 01/10 do assinaturas.csv).
-
-Decisões do grupo:
-- Alvo: desligou a renovação ou cancelou pelo site nos 60 dias seguintes ao corte (D-053), só para quem ainda não tinha anunciado a saída (D-052).
-- Treino e teste: <<ex.: treina em base_corte_2026-05-31; testa em base_corte_2026-07-31 só no grupo de controle de campanha_ago26>>
-- Modelos: <<ex.: regressão logística (referência), árvore de decisão rasa e LightGBM>>
-- Como escolher o melhor: <<ex.: quantos desligamentos caem entre os 1.500 de maior risco e o lift contra a média, com o AUC ao lado>>
-- Fora do modelo: idade, sexo e qualquer identificador.
-
-Passos:
-1. Monte as bases de treino e teste e mostre o tamanho e a taxa do alvo em cada uma.
-2. Escolha as variáveis (contrato, uso, tendência do treino, rede, suporte e o grupo de dados/processados/clusters_2026-09-30.parquet, recalculado para cada corte com a régua de src/clusters.py) e explique por que cada bloco entra.
-3. Treine a logística, a árvore e o LightGBM só com o treino. Mostre, no teste: AUC, quantos desligamentos caem entre os 1.500 de maior risco, o lift e a comparação com ordenar só por plano e tempo de casa.
-4. Explique o que mais pesa no risco e se isso conversa com as personas de docs/personas.md.
-5. Retreine o escolhido com 31/05 + 31/07 e dê uma nota de risco a cada assinante de 30/09 sem saída anunciada. Grave a lista em dados/processados/risco_2026-09-30.parquet (user_id, risco, persona), sem dados pessoais.
-6. Grave o código em src/modelo_churn.py e um relatório em saidas/modelo_churn.md, e proponha uma decisão para o DECISOES.md. Não faça commit sem eu pedir.
-
-No final, me mostre a tabela de comparação dos modelos, o escolhido e por quê, e a distribuição do risco por persona.
-</script>
-<script type="text/plain" id="pSetup">
-Preciso preparar meu computador para um projeto em grupo do MBA (case Vitaliza). Faça o passo a passo abaixo comigo, explicando cada passo em português simples, em uma ou duas frases.
-
-Como trabalhar comigo:
-- Se você consegue rodar comandos no meu computador (por exemplo, Claude Code, Codex ou Cursor), rode você mesmo, mas peça minha autorização antes de instalar qualquer programa.
-- Se você é um chat e não consegue rodar comandos no meu computador (por exemplo, ChatGPT, Claude ou Gemini no navegador), me guie UM passo por vez: diga exatamente o que digitar e onde, e espere eu colar o resultado antes de seguir. Comece me ensinando a abrir o PowerShell (Windows) ou o Terminal (Mac) já dentro da minha pasta do projeto. Para copiar e renomear arquivos, pode me dar o comando ou me explicar como fazer pelo Explorador de Arquivos (Windows) ou pelo Finder (Mac).
-- Se algo der erro, me explique o que aconteceu e proponha a solução antes de tentar de novo.
-
-Minhas informações:
-- Meu sistema: <<Windows ou Mac>>
-- Minha pasta do projeto: <<ex.: C:\Projetos\MBA>>
-- Pasta onde estão os arquivos do case (dados, zips e PDFs): <<ex.: C:\Users\fulano\Downloads\Vitaliza>>
-- Meu nome para os commits: <<ex.: Maria Silva>>
-- Meu e-mail para os commits: <<ex.: maria.silva@mba.inteli.edu.br>>
-
-Passos:
-
-1. Verifique se o Git está instalado (git --version). Se não estiver, instale (Windows: winget install --id Git.Git -e; Mac: xcode-select --install). Depois de instalar, pode ser preciso fechar e abrir o PowerShell/Terminal de novo.
-
-2. Verifique se o Python 3.12 está instalado. O projeto usa Python 3.12. Se não estiver, instale (Windows: winget install --id Python.Python.3.12 -e; Mac: instalador do python.org). No Windows, cuidado: o comando "python" pode abrir a Microsoft Store em vez do Python de verdade; use "py -3.12" se precisar.
-
-3. Dentro da minha pasta do projeto, baixe o repositório do grupo:
-git clone https://github.com/pedrofilardi-mba-hub/vitaliza_grupo_05.git
-Depois entre na pasta vitaliza_grupo_05. Todos os passos seguintes acontecem dentro dela.
-
-4. Se você consegue ler arquivos, leia o README.md e o AGENTS.md do repositório, que têm as regras do projeto, e siga-as daqui em diante. Se não consegue, siga este roteiro.
-
-5. Configure meu nome e e-mail só para este repositório (git config user.name e git config user.email, sem --global).
-
-6. Crie o ambiente Python dentro da pasta do projeto, numa pasta chamada .venv, com o Python 3.12, e instale as bibliotecas com: pip install -r requirements.txt
-No Windows, se a ativação do .venv for bloqueada ("execução de scripts foi desabilitada"), NÃO mude configurações de segurança: use direto o Python do ambiente, .venv\Scripts\python.exe (por exemplo: .venv\Scripts\python.exe -m pip install -r requirements.txt).
-
-7. Copie os arquivos do case da minha pasta para o projeto:
-- Os 12 arquivos de dados (.csv e .parquet) vão para dados/brutos/, SEM o número no fim do nome. Exemplos: usuarios_9730.csv vira usuarios.csv; atividades_9938.parquet vira atividades.parquet. Os nomes finais devem ser: usuarios.csv, assinaturas.csv, amizades.csv, campanha_ago26.csv, eventos_assinatura.csv, pagamentos.csv, uso_mensal.csv, atividades.parquet, onboarding.csv, pesquisa_saida.csv, feed_posts.csv e tickets_suporte.csv.
-- Os 2 zips de mapas de calor vão para dados/brutos/heatmap/ e devem ser descompactados ali. Precisam surgir as pastas 2026-07-31/ (12.426 imagens .png) e 2026-09-30/ (13.047 imagens .png). Se aparecer uma pasta __MACOSX, apague-a: é lixo do Mac, não são mapas.
-- Os 2 PDFs vão para docs/case/.
-Copie, não mova: os originais ficam onde estão.
-
-8. Confira se tudo deu certo rodando o inventário com o Python do .venv:
-.venv\Scripts\python.exe src\inventario.py (no Mac: .venv/bin/python src/inventario.py)
-Depois mostre o começo do arquivo saidas/inventario.md e confira se a seção "Principais pontos" começa com "O data room está completo. 12 de 12 arquivos têm exatamente as linhas do dicionário". Se não começar, descubra qual arquivo está faltando ou com nome errado. Como o inventário regenera esse arquivo com a data de hoje, desfaça a mudança no final com: git restore saidas/inventario.md
-
-9. Rode git status e confirme que não há nada para enviar: os dados, o .venv e os PDFs precisam aparecer como ignorados, nunca como arquivos novos.
-
-10. Não faça commit nem push de nada nesta configuração.
-
-No final, me mostre um resumo: o que foi instalado, onde ficou a pasta do projeto, e como eu faço no dia a dia para abrir o Jupyter (com o comando exato para o meu sistema).
-</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 // As seções de gestão (percurso, pasta, pendências, prompts) saíram do painel em 09/12.
@@ -1103,8 +1030,7 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
         <li>Mande o seu usuário do GitHub para o Pedro e aceite o convite que chega por e-mail (vale 7 dias).</li>
         <li>Deixe numa mesma pasta os 12 arquivos de dados, os 2 zips de mapas de calor e os 2 PDFs do case.</li></ol>
         <p>Crie a pasta do projeto <b>fora do OneDrive, Google Drive ou iCloud</b> (ex.: <code>C:\\Projetos\\MBA</code>): sincronizadores atrapalham o Git. Abra a sua IA (Claude Code, Codex, Cursor ou um chat no navegador), cole o prompt abaixo e troque o que está entre <code>&lt;&lt; &gt;&gt;</code>.</p>`,
-      prompts: [{ t: 'Prompt de configuração (copie inteiro)', from: 'pSetup' },
-        { t: 'No dia a dia, ao começar', txt: 'Atualize o projeto Vitaliza com o que os colegas subiram (git pull).' },
+      prompts: [{ t: 'No dia a dia, ao começar', txt: 'Atualize o projeto Vitaliza com o que os colegas subiram (git pull).' },
         { t: 'No dia a dia, ao terminar', txt: 'Faça commit do que eu fiz no projeto Vitaliza, com uma mensagem clara em português, e envie para o GitHub.' }],
       fim: `<h5>Como a pasta do projeto é organizada</h5>` + tb(['Pasta', 'O que tem', 'Vai para o GitHub?'], [
         ['<code>dados/brutos/</code>', 'Os arquivos do case como vieram. Ninguém altera.', 'Não'],
@@ -1365,14 +1291,13 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
     ['Montar as bases de treino e teste', 'Uma linha por assinante sem saída anunciada em 31/05 (treino) e em 31/07 (teste), com as dimensões e o alvo da D-053.', 'Em 31/05 são 11.965 pessoas, das quais 14,8% desligaram em 60 dias.'],
     ['Escolher as variáveis', 'Contrato, uso, tendência do treino, rede, suporte e o grupo da segmentação; nada medido depois do corte; idade e sexo fora.', 'Renova nos próximos 60 dias, dias desde o último treino e queda do treino estão entre as que mais separaram.'],
     ['Treinar a referência', 'Regressão logística com as variáveis padronizadas.', 'Se ela já pega 2 vezes mais desligamentos no topo do que a média, o ponto de partida é bom.'],
-    ['Treinar a árvore e o boosting', 'Árvore rasa (que vira regras) e LightGBM, ajustados só com os dados de treino.', '"Mensal com até 2 meses de casa e treino em queda: risco alto" é uma regra que a árvore pode mostrar.'],
+    ['Treinar a árvore e o boosting', 'Árvore rasa (que vira regras) e XGBoost, ajustados só com os dados de treino.', '"Mensal com até 2 meses de casa e treino em queda: risco alto" é uma regra que a árvore pode mostrar.'],
     ['Testar no período que o modelo não viu', 'AUC e captura nos 1.500 de maior risco, em 31/07, no grupo de controle.', 'O modelo põe 30% dos futuros desligamentos entre 10% da base.'],
     ['Explicar a nota', 'O que mais pesa no risco (coeficientes, importância) e como isso conversa com as personas.', 'Queda do treino pesa mais nos veteranos; tempo de casa, nos novatos.'],
     ['Pontuar a base de hoje', 'Retreinar com 31/05 + 31/07 e dar uma nota de risco a cada um dos 12.503 de 30/09.', 'A lista ordenada por risco, com a persona de cada um, vai para a regra de contato.'],
   ];
   if (!document.getElementById('kmSteps')) return;
   document.getElementById('kmSteps').innerHTML = passos.map(([t, d, e]) => `<li><b>${t}.</b> ${d}<span class="eg">Exemplo: ${e}</span></li>`).join('');
-  document.getElementById('kmPrompt').textContent = (document.getElementById('pKmeans')?.textContent || '').trim();
 })();
 
 // ---------- qualidade e entregas

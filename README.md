@@ -116,6 +116,7 @@ Cada assunto tem um lugar só; os outros documentos apontam para ele.
 | [docs/playbook_regua.md](docs/playbook_regua.md) | A régua de contato: uma linha por segmento, com canal, oferta, custo e como medir (D-068) |
 | [docs/plano_10_semanas.md](docs/plano_10_semanas.md) | O plano de 10 semanas, com os pontos de decisão escritos antes (D-072) |
 | [docs/roteiro_mensagem.md](docs/roteiro_mensagem.md) · [saidas/custo_ia.md](saidas/custo_ia.md) | O roteiro da mensagem escrita pela IA e o custo dela (D-074) |
+| [docs/validacao_e_premissas.md](docs/validacao_e_premissas.md) | Como o modelo foi validado, as premissas das contas de retorno e a reconciliação das bases (WhatsApp, 6,6%, 920) |
 | [docs/api.md](docs/api.md) | O guia da API, com exemplos, erros e segurança |
 
 ## Pastas

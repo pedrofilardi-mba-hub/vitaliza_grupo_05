@@ -5,17 +5,17 @@ Base: 14.753 assinantes ativos em 30/09/2026. Números do case (versão 1); a fo
 
 ## O que a base revela
 
-- A Vitaliza perde **6,6% dos assinantes por mês**, e **novatos e atletas são 40% da base e 54% das saídas**.
+- A Vitaliza perde **6,6% dos assinantes por mês** (média de jan a set/2026), e **novatos e atletas são 40% da base e 54% das saídas**.
 - O teste de agosto mostra que **o desafio sem cupom reduz a saída**, e que **mandar mensagem para quem parou de treinar faz sair mais**.
 - Um modelo de risco acha **o dobro de quem sai** em comparação com o acaso, o que permite gastar o canal caro só nos 1.500 de maior risco.
 
 ## A decisão que pedimos à diretoria
 
-**Começar já o Caminho A: o desafio de 6 semanas por push e e-mail, sem cupom, para os 11.762 ativos, e testar o WhatsApp só nos 1.500 de maior risco (nota a partir de 26,7%), com 300 deles sem WhatsApp para medir o efeito.** Quem está há mais de 30 dias sem treinar não recebe nada. A régua custa R$ 718 por onda e preserva de R$ 21,3 mil a R$ 57,7 mil de margem.
+**Começar já o Caminho A: o desafio de 6 semanas por push e e-mail, sem cupom, para os 11.762 ativos, e testar o WhatsApp só nos 1.500 de maior risco (nota a partir de 26,7%), com 1.200 recebendo e 300 sorteados sem WhatsApp para medir o efeito.** Quem está há mais de 30 dias sem treinar não recebe nada. A régua custa R$ 718 por onda e preserva de R$ 21,3 mil a R$ 57,7 mil de margem.
 
 ## 1. O problema
 
-A Vitaliza perde **6,6% dos assinantes por mês**: 924 saídas por mês, em média, em 2026. Isso tira cerca de **R$ 27 mil por mês** de uma receita mensal líquida de R$ 410 mil, e repor quem sai custa cerca de **R$ 109 mil por mês** (R$ 118 de custo de aquisição por assinante).
+A Vitaliza perde **6,6% dos assinantes por mês**: 924 saídas por mês, em média, de jan a set/2026, sobre uma base média de cerca de 14 mil no início de cada mês (a base de 30/09 é de 14.753). Isso tira cerca de **R$ 27 mil por mês** de uma receita mensal líquida de R$ 410 mil, e repor quem sai custa cerca de **R$ 109 mil por mês** (R$ 118 de custo de aquisição por assinante).
 
 ## 2. Quem sai
 
@@ -74,11 +74,11 @@ Para empatar com A no cenário provável, B teria de evitar 116% dos desligament
 
 | Risco | Plano B |
 |---|---|
-| O modelo acerta 1 em cada 5 de quem sai e perde força com o tempo | Precisão medida na semana 5; se cair, volta à nota anterior |
+| Dos 10% de maior nota, 23 em cada 100 saem (11 na base), e o modelo perde força com o tempo | Precisão medida na semana 5; se cair abaixo do limite fixado na semana 0 (proposta: 17%), volta à nota anterior |
 | O WhatsApp não tem efeito | Decide na semana 9; os R$ 480 por mês vão para o resgate |
 | O desafio para de funcionar no mensal | Cupom de 30%, que também reduziu a saída em agosto |
 | O orçamento aperta | Corta o atendimento, depois o WhatsApp; push e e-mail ficam |
-| LGPD: dado de treino é sensível e a nota é decisão automática | Base legal clara, dado mínimo para a IA, direito de revisão (art. 20) e saída fácil |
+| LGPD: dado de treino é sensível e a nota é decisão automática | Base legal validada com o jurídico antes do primeiro envio, dado mínimo para a IA, direito de revisão (art. 20) e saída fácil |
 
 ---
 
